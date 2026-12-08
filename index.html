@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phân tích thị trường chứng khoán</title>
-<meta name="description" content="Dashboard thị trường chứng khoán Việt Nam cập nhật tự động sau mỗi phiên">
+<title>Market Pulse VN – Phân tích thị trường chứng khoán sau mỗi phiên</title>
+<meta name="description" content="Báo cáo thị trường chứng khoán Việt Nam cập nhật tự động sau mỗi phiên: chỉ số, ngành, dòng tiền, khối ngoại, thế giới và 10 mã đáng chú ý.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Market Pulse VN – Phân tích thị trường chứng khoán sau mỗi phiên">
+<meta property="og:description" content="Chỉ số, ngành, dòng tiền chủ động, khối ngoại và 10 mã đáng chú ý, cập nhật tự động sau mỗi phiên.">
+<meta property="og:url" content="https://nguyenchau2803.github.io/nhip-thi-truong/">
+<meta name="theme-color" content="#070b16">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.0.8/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.0.8/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.0.8/600.css">
@@ -283,6 +288,8 @@ code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.07);p
 .sub-h p{color:var(--t2);font-size:13.5px;max-width:880px;margin-top:4px}
 .sub-h{margin-top:8px}
 .sub-h p{color:var(--t2);font-size:13.5px;max-width:880px;margin-top:4px}
+.sub-h{margin-top:8px}
+.sub-h p{color:var(--t2);font-size:13.5px;max-width:880px;margin-top:4px}
 .sub-h{margin-top:8px}.sub-h p{color:var(--t2);font-size:13.5px;max-width:880px;margin-top:4px}
 .flow-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 #overview .grid{align-items:start}
@@ -327,9 +334,10 @@ code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.07);p
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </header>
-<div class="demo-banner" id="demo" hidden>DỮ LIỆU MẪU – số liệu giả lập để xem thử giao diện.</div>
+<div class="demo-banner" id="demo" hidden></div>
 <div class="ai-banner" id="aiBanner" hidden></div>
-<div class="loading" id="loading">Đang tải dữ liệu…</div>
+<div class="loading" id="loading">Đang tải số liệu phiên gần nhất…</div>
+<noscript><div class="loading">Trang cần bật JavaScript để hiển thị số liệu và biểu đồ.</div></noscript>
 
 <!-- ================= OVERVIEW ================= -->
 <section class="pane on" id="overview">
@@ -337,7 +345,7 @@ code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.07);p
     <div class="glass hero c12 reveal">
       <div>
         <div class="label"><span class="tag">VN-Index · HOSE</span> <span id="heroDay">–</span></div>
-        <div class="big num" id="heroVal" data-dec="2">0</div>
+        <div class="big num" id="heroVal" data-dec="2">–</div>
         <span class="delta num" id="heroDelta"></span>
         <div class="hero-meta" id="heroMeta"></div>
         <p style="margin-top:16px;color:var(--t2);max-width:560px" data-n="hero_lead"></p>
@@ -534,17 +542,17 @@ code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.07);p
     <article class="glass article c7 reveal">
       <h3>Quy trình mỗi ngày</h3>
       <ul>
-        <li><b>Sau 16:15 (máy tính của bạn):</b> lấy dữ liệu phiên gần nhất đã đóng cửa từ DNSE OpenAPI: giá, chỉ số, khớp lệnh/thoả thuận, độ rộng, khối ngoại, dòng tiền chủ động (phân bố khối lượng mua/bán chủ động theo giá), nến từng phút, phái sinh, giá tham chiếu và sự kiện quyền. Quét toàn bộ cổ phiếu HOSE và các mã bổ sung.</li>
-        <li><b>20:47 (Claude):</b> đọc số liệu, tra SSI (tỷ giá, lãi suất, tin doanh nghiệp) và báo chí (Phố Wall, tự doanh, nguyên nhân biến động), viết các nhận định trên trang và thẩm định từng mã trong danh sách. Có lần chạy dự phòng 15:38 hôm sau.</li>
+        <li><b>Sau 16:15:</b> hệ thống tự động lấy dữ liệu phiên gần nhất đã đóng cửa từ DNSE OpenAPI: giá, chỉ số, khớp lệnh/thoả thuận, độ rộng, khối ngoại, dòng tiền chủ động (phân bố khối lượng mua/bán chủ động theo giá), nến từng phút, phái sinh, giá tham chiếu và sự kiện quyền. Quét toàn bộ cổ phiếu HOSE và các mã bổ sung.</li>
+        <li><b>Buổi tối (Claude):</b> đọc số liệu, tra SSI (tỷ giá, lãi suất, tin doanh nghiệp) và báo chí (Phố Wall, tự doanh, nguyên nhân biến động), viết các nhận định trên trang và thẩm định từng mã trong danh sách. Nếu lỡ, có lần chạy dự phòng chiều hôm sau.</li>
         <li><b>Chủ nhật (Claude):</b> tổng kết tuần, đánh giá thành tích bộ lọc và cập nhật báo cáo tài chính khi có quý mới.</li>
       </ul>
       <h3>Mô hình chấm điểm 10 mã</h3>
       <ul>
-        <li><b>Định giá (25):</b> P/E so với trung vị P/E của ngành trong rổ (15) và mức P/E tuyệt đối (10).</li>
-        <li><b>Cơ bản (25):</b> ROE 4 quý gần nhất (12), tăng trưởng lợi nhuận (9), mức nợ (4).</li>
+        <li><b>Định giá (25):</b> P/E so với trung vị P/E của ngành trong rổ (15) và mức P/E tuyệt đối (10). Riêng ngân hàng, chứng khoán, bảo hiểm dùng P/B so với trung vị ngành (15) và tỷ lệ ROE/P/B (10).</li>
+        <li><b>Cơ bản (25):</b> ROE 4 quý gần nhất (12), tăng trưởng lợi nhuận (9), mức nợ (4; nhóm tài chính không bị trừ điểm vì đòn bẩy là đặc thù ngành).</li>
         <li><b>Kỹ thuật (25):</b> vị trí so với MA20/MA50, khoảng cách tới MA20, RSI(14), đà tăng 1 tháng, vị trí trong biên độ 3 tháng.</li>
         <li><b>Dòng tiền (25):</b> khối lượng so với trung bình, thanh khoản, khối ngoại 20 phiên, tỷ lệ mua chủ động 20 phiên.</li>
-        <li><b>Vùng mua:</b> từ 98,5% của min(giá, MA20) đến max(giá, MA20). <b>Mục tiêu:</b> trung bình của đỉnh 3 tháng và giá hợp lý (EPS × P/E trung vị ngành), giới hạn +8% đến +25%. <b>Cắt lỗ:</b> 7% dưới đáy vùng mua.</li>
+        <li><b>Vùng mua:</b> từ 98,5% của min(giá, MA20) đến max(giá, MA20). <b>Mục tiêu:</b> trung bình của đỉnh 3 tháng và giá hợp lý (EPS × P/E trung vị ngành), giới hạn +8% đến +25%. <b>Cắt lỗ:</b> 7% dưới đáy vùng mua. <b>Điều kiện cứng:</b> giá không thấp hơn MA50 quá 3%, RSI dưới 72, P/E dưới 40, ROE trên 5%, thanh khoản 20 phiên từ 10 tỷ.</li>
       </ul>
     </article>
     <article class="glass article c5 reveal src">
@@ -591,7 +599,7 @@ const D=await get('data/dashboard.json');
 if(!D){$('#loading').textContent='Chưa có dữ liệu (data/dashboard.json). Hãy chạy workflow cập nhật dữ liệu.';return;}
 const [AIraw,WK,MAC]=await Promise.all([get('data/analysis.json'),get('data/weekly.json'),get('data/macro.json')]);
 $('#loading').remove();
-if(D.demo)$('#demo').hidden=false;
+if(D.demo){$('#demo').hidden=false;$('#demo').textContent='DỮ LIỆU MẪU – số liệu giả lập để xem thử giao diện.';}
 const AI=AIraw&&AIraw.session===D.session?AIraw:null;      // only trust AI written for this session
 const AIold=AIraw&&!AI?AIraw:null;
 const I=D.indices||{},V=I.VNINDEX;
@@ -604,7 +612,7 @@ const N=Object.assign({},D.narr||{},(AI&&AI.narr)||{});
 const ses=dmy(D.session),sesS=dm(D.session);
 
 /* ---------- header ---------- */
-document.title='Phân tích thị trường chứng khoán phiên '+ses;
+document.title='Market Pulse VN – phiên '+ses;
 $('#hDate').textContent='phiên '+ses;
 $('#brandSub').textContent='Báo cáo phiên '+ses;
 const upd=D.updated?new Date(D.updated).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'–';
@@ -904,7 +912,7 @@ if(P.length){
  return `<div class="glass pick reveal" tabindex="0" data-i="${i}" style="transition-delay:${(i%3)*90}ms">
  <div class="ph"><div><div class="rank">#${i+1} · ${p.ex} · ${esc(p.sector)}</div><div class="tk2">${p.sym}</div><div class="nm">${esc(p.name)}</div></div>${ring(p.total)}</div>
  <div class="mini" id="mini${i}"></div>
- <div class="facts"><div>Giá ${sesS}<b>${vn(p.price)}</b></div><div>P/E<b>${vn(p.pe,1)}</b></div><div>ROE<b>${vn(p.roe,1)}%</b></div></div>
+ <div class="facts"><div>Giá ${sesS}<b>${vn(p.price)}</b></div>${p.pb_med?`<div>P/B<b>${vn(p.pb,2)}</b></div>`:`<div>P/E<b>${vn(p.pe,1)}</b></div>`}<div>ROE<b>${vn(p.roe,1)}%</b></div></div>
  <div class="zonebar"><div style="display:flex;justify-content:space-between"><span>Vùng mua <b class="num" style="color:var(--up)">${vn(p.zone[0])}–${vn(p.zone[1])}</b></span><span>Mục tiêu <b class="num" style="color:#9cc4ff">${vn(p.target)}</b></span></div>
   <div class="zb"><div class="z" style="left:${pos(p.zone[0])}%;width:${pos(p.zone[1])-pos(p.zone[0])}%"></div><div class="pt" style="left:${pos(p.price)}%" title="Giá hiện tại"></div><div class="pt" style="left:${pos(p.target)}%;background:#9cc4ff"></div><div class="pt" style="left:${pos(p.stop)}%;background:var(--down)"></div></div>
   <div class="zb-l"><span class="down">Cắt lỗ ${vn(p.stop)}</span><span class="up">${sgn(p.up,1)}% tiềm năng</span></div></div>
@@ -943,7 +951,7 @@ function openPick(i){const p=P[i],t=txt(p);
  <div class="dgrid"><div class="glass card" style="padding:14px"><h3>Giá 3 tháng &amp; các mốc hành động</h3><div class="sub">Cột dưới: khối ngoại ròng (tỷ đồng)</div><div id="dPrice" class="chart" style="height:340px"></div></div>
  <div class="glass card" style="padding:14px"><h3>Chấm điểm 4 trụ cột</h3><div class="sub">Tối đa 25 điểm mỗi trụ</div><div id="dRadar" class="chart" style="height:340px"></div></div></div>
  <div class="metrics" style="margin-top:16px;grid-template-columns:repeat(4,1fr)">
-  <div>P/E hiện tại<b>${vn(p.pe,1)}x</b></div><div>P/E trung vị ngành<b>${vn(p.pe_med,1)}x</b></div><div>P/B<b>${vn(p.pb,2)}x</b></div><div>ROE (4 quý)<b>${vn(p.roe,1)}%</b></div>
+  ${p.pb_med?`<div>P/B hiện tại<b>${vn(p.pb,2)}x</b></div><div>P/B trung vị ngành<b>${vn(p.pb_med,2)}x</b></div><div>P/E<b>${vn(p.pe,1)}x</b></div>`:`<div>P/E hiện tại<b>${vn(p.pe,1)}x</b></div><div>P/E trung vị ngành<b>${vn(p.pe_med,1)}x</b></div><div>P/B<b>${vn(p.pb,2)}x</b></div>`}<div>ROE (4 quý)<b>${vn(p.roe,1)}%</b></div>
   <div>Tăng trưởng LN<b class="${cls(p.g)}">${sgn(p.g,0)}%</b></div><div>RSI(14)<b>${vn(p.rsi,0)}</b></div><div>So với MA20 / MA50<b><span class="${cls(p.vs20)}">${sgn(p.vs20,1)}%</span> / <span class="${cls(p.vs50)}">${sgn(p.vs50,1)}%</span></b></div><div>NN ròng 20 phiên<b class="${cls(p.f20)}">${sgn(p.f20,0)} tỷ</b></div>
   <div>Hiệu suất 1 tháng<b class="${cls(p.r1m)}">${sgn(p.r1m,1)}%</b></div><div>Hiệu suất 3 tháng<b class="${cls(p.r3m)}">${sgn(p.r3m,1)}%</b></div><div>Cách đỉnh 3 tháng<b class="down">${sgn(p.dd,1)}%</b></div><div>Mua chủ động 20 phiên<b>${p.act20==null?'–':vn(p.act20,1)+'%'}</b></div></div>
  <div class="glass card" style="margin-top:16px"><h3>Luận điểm đầu tư · <span class="verdict ${t.v==='x'?'b':t.v}" style="margin:0">${vIcon(t.v)} ${esc(t.vt)}</span></h3>${aiNote(t)}<ul class="thesis" style="margin:10px 0 0 18px;color:#cfd6e6">${t.th.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>

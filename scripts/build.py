@@ -229,11 +229,26 @@ for s in stocks:
     if s["pe"] and s["pe"] < 60:
         _pe_sec.setdefault(s["sec"], []).append(s["pe"])
 _pe_all = st.median([x for v in _pe_sec.values() for x in v]) if _pe_sec else None
+# Nhóm tài chính (ngân hàng, chứng khoán, bảo hiểm) định giá bằng P/B thay cho P/E
+_pb_fin = {}
+for s in stocks:
+    if s["sec"] in FIN_SECTORS and s["pb"] and 0 < s["pb"] < 8:
+        _pb_fin.setdefault(s["sec"], []).append(s["pb"])
+_pb_fin_all = st.median([x for v in _pb_fin.values() for x in v]) if _pb_fin else None
 for s in stocks:
     arr = _pe_sec.get(s["sec"], [])
     s["peSec"] = rnd(st.median(arr), 1) if len(arr) >= 3 else (rnd(_pe_all, 1) if _pe_all else None)
     v = q = 0
-    if s["pe"] and s["peSec"]:
+    s["pbSec"] = None
+    if s["sec"] in FIN_SECTORS:
+        pa = _pb_fin.get(s["sec"], [])
+        s["pbSec"] = rnd(st.median(pa), 2) if len(pa) >= 3 else (rnd(_pb_fin_all, 2) if _pb_fin_all else None)
+    if s["pbSec"] and s["pb"]:
+        r = s["pb"] / s["pbSec"]
+        v += clip((1.4 - r) / 0.8 * 15, 0, 15)                 # P/B rẻ hơn trung vị ngành
+        if s["roe"]:
+            v += clip((s["roe"] / s["pb"] - 5) / 10 * 10, 0, 10)  # lợi suất trên giá sổ sách: ROE/PB 5% -> 15%
+    elif s["pe"] and s["peSec"]:
         r = s["pe"] / s["peSec"]
         v += clip((1.4 - r) / 0.8 * 15, 0, 15)                 # rẻ hơn trung vị ngành
         v += clip((25 - s["pe"]) / 17 * 10, 0, 10)             # P/E tuyệt đối thấp
@@ -252,13 +267,19 @@ picks = sorted(eligible, key=lambda s: -s["score"])[:10]
 for s in picks:
     lo = min(s["ma20"], s["p"]) * .985
     hi = max(s["p"] * 1.005, s["ma20"])
-    fair = s["eps"] * s["peSec"] if s.get("eps") and s["peSec"] else s["hi3"]
+    if s.get("pbSec") and s["pb"]:
+        fair = s["p"] / s["pb"] * s["pbSec"]          # tài chính: giá sổ sách × P/B trung vị ngành
+    else:
+        fair = s["eps"] * s["peSec"] if s.get("eps") and s["peSec"] else s["hi3"]
     target = clip((max(s["hi3"], s["p"] * 1.08) + max(fair, s["p"])) / 2, s["p"] * 1.08, s["p"] * 1.25)
     s["zone"] = [round(lo, -1), round(hi, -1)]
     s["target"], s["stop"] = round(target, -1), round(lo * .93, -1)
     s["fair"] = round(fair, -1) if fair else None
     why = []
-    if s["pe"] and s["peSec"] and s["pe"] < s["peSec"]:
+    if s.get("pbSec") and s["pb"]:
+        if s["pb"] < s["pbSec"]:
+            why.append(f"P/B {s['pb']:.2f} thấp hơn trung vị ngành {s['pbSec']:.2f}".replace(".", ","))
+    elif s["pe"] and s["peSec"] and s["pe"] < s["peSec"]:
         why.append(f"P/E {s['pe']:.1f} thấp hơn trung vị ngành {s['peSec']:.1f}".replace(".", ","))
     if s["roe"] and s["roe"] >= 15:
         why.append(f"ROE {s['roe']:.0f}% – sinh lời tốt")
@@ -593,11 +614,14 @@ for x in picks:
         risks.append(f"nợ phải trả gấp {fmt(x['de'], 1)} lần vốn chủ")
     if x["g"] is not None and x["g"] < 0:
         risks.append(f"lợi nhuận 4 quý giảm {fmt(-x['g'], 0)}% so với hai quý trước")
-    if x["pe"] and x["peSec"] and x["pe"] >= x["peSec"]:
+    if x.get("pbSec") and x["pb"]:
+        if x["pb"] >= x["pbSec"]:
+            risks.append("P/B không còn rẻ hơn ngành")
+    elif x["pe"] and x["peSec"] and x["pe"] >= x["peSec"]:
         risks.append("P/E không còn rẻ hơn ngành")
     picksX.append({
         "sym": x["s"], "ex": x["ex"], "sector": x["sec"], "name": x["n"], "price": x["p"], "pe": x["pe"], "pb": x["pb"],
-        "pe_med": x["peSec"], "roe": x["roe"], "g": x["g"], "sv": x["vScore"], "sq": x["qScore"], "st": x["tScore"],
+        "pe_med": x["peSec"], "pb_med": x.get("pbSec"), "roe": x["roe"], "g": x["g"], "sv": x["vScore"], "sq": x["qScore"], "st": x["tScore"],
         "sf": x["fScore"], "total": x["score"], "zone": x["zone"], "target": x["target"], "stop": x["stop"],
         "up": rnd(up_, 1), "rsi": x["rsi"], "vs20": rnd((x["p"] / x["ma20"] - 1) * 100, 1),
         "vs50": rnd((x["p"] / x["ma50"] - 1) * 100, 1), "f20": x["f20"], "fdays": x["fdays"], "fn": x["fn"],
