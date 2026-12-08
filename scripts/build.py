@@ -9,11 +9,22 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 VN = timezone(timedelta(hours=7))
 
-raw = json.loads((DATA / "raw.json").read_text("utf-8"))
+_raw_p = ROOT / "cache" / "raw.json"
+raw = json.loads((_raw_p if _raw_p.exists() else DATA / "raw.json").read_text("utf-8"))
 uni = json.loads((ROOT / "universe.json").read_text("utf-8"))
 hist_p = DATA / "foreign_history.json"
 fhist = json.loads(hist_p.read_text("utf-8")) if hist_p.exists() else {}
-meta = {s["symbol"]: s for s in uni["stocks"]}
+_sec_p = DATA / "sectors.json"
+meta = {k: {"name": v[1], "sector": v[0], "exchange": v[2]}
+        for k, v in (json.loads(_sec_p.read_text("utf-8")) if _sec_p.exists() else {}).items()}
+meta.update({s["symbol"]: s for s in uni["stocks"]})
+
+
+def fval(f, side):
+    """Tiền khối ngoại (đồng) – chấp nhận cả định dạng cũ (buyVal/sellVal) và mới (b/s)."""
+    if not f:
+        return None
+    return f.get(side) if f.get(side) is not None else f.get("buyVal" if side == "b" else "sellVal")
 
 
 # ---------- tiện ích ----------
@@ -75,7 +86,7 @@ def _breadth(mi):
 
 
 vni = raw["indices"]["VNINDEX"]
-session = vni[-1][0]
+session = raw.get("session") or vni[-1][0]
 indices = {}
 for name, rows in raw["indices"].items():
     if len(rows) < 2:
@@ -122,9 +133,30 @@ for sym, rows in raw["stocks"].items():
     val = [r[4] * scale * r[5] / 1e9 for r in rows]  # tỷ đồng (xấp xỉ theo giá đóng cửa)
     hi3, lo3 = max(r[2] for r in rows[-63:]) * scale, min(r[3] for r in rows[-63:]) * scale
     f = raw.get("foreign", {}).get(sym)
-    fnet = ty((f["buyVal"] - f["sellVal"])) if f else None
-    f20 = [ty(fhist[d][sym]["b"] - fhist[d][sym]["s"]) for d in dates_f if sym in fhist[d]]
+    fnet = ty(fval(f, "b") - fval(f, "s")) if f and fval(f, "b") is not None else None
+    f20 = [ty(fhist[d][sym]["b"] - fhist[d][sym]["s"]) for d in dates_f
+           if sym in fhist[d] and fhist[d][sym].get("b") is not None]
+    # dòng tiền chủ động: hiệu chỉnh đơn vị khối lượng của volume-profile theo giá trị giao dịch thật
+    vp = raw.get("vp", {}).get(sym) or []
+    act = actv = None
+    vp_out = None
+    if vp:
+        tot_pv = sum((b_ + s_ + u_) * pr for pr, b_, s_, u_ in vp)
+        k_ = (val[-1] * 1e9) / (tot_pv * 1000 * scale / 1000) if tot_pv else 0
+        ab_, as_ = sum(x[1] for x in vp), sum(x[2] for x in vp)
+        if ab_ + as_ > 0:
+            act = ab_ / (ab_ + as_) * 100
+            actv = sum((b_ - s_) * pr for pr, b_, s_, u_ in vp) * 1000 * scale / 1000 * k_ / 1e9
+        vp_out = [[rnd(pr * scale, 0), round(b_ * k_), round(s_ * k_), round(u_ * k_)] for pr, b_, s_, u_ in vp]
+    a20 = [(fhist[d][sym]["ab"], fhist[d][sym]["as"]) for d in dates_f
+           if sym in fhist[d] and fhist[d][sym].get("ab") is not None]
+    act20 = (sum(a for a, _ in a20) / sum(a + b_ for a, b_ in a20) * 100) if a20 and sum(a + b_ for a, b_ in a20) else None
     m = meta.get(sym, {})
+    ex_ = m.get("exchange", "")
+    pct_ = ret(c, 1) or 0
+    band = {"HOSE": 6.7, "HNX": 9.5, "UPCOM": 14.0}.get(ex_, 6.7)
+    flag = "ce" if pct_ >= band else "fl" if pct_ <= -band else ""
+    sd = raw.get("secdef", {}).get(sym) or {}
     stocks.append({
         "s": sym, "n": m.get("name", ""), "sec": m.get("sector", "Khác"), "ex": m.get("exchange", ""),
         "p": rnd(c[-1], 0), "chg": rnd(c[-1] - c[-2], 0), "pct": rnd(ret(c, 1)),
@@ -136,6 +168,11 @@ for sym, rows in raw["stocks"].items():
         "fnet": rnd(fnet, 1), "f20": rnd(sum(f20), 1) if f20 else None,
         "fdays": sum(1 for x in f20 if x > 0), "fn": len(f20),
         "spark": [rnd(x, 0) for x in c[-60:]],
+        "act": rnd(act, 1), "actv": rnd(actv, 1), "act20": rnd(act20, 1), "an": len(a20), "flag": flag,
+        "ref": rnd(sd["ref"] * scale, 0) if sd.get("ref") else None,
+        "ceil": rnd(sd["ceil"] * scale, 0) if sd.get("ceil") else None,
+        "floor": rnd(sd["floor"] * scale, 0) if sd.get("floor") else None,
+        "room": f.get("room") if f else None, "_vp": vp_out,
     })
 
 # ---------- chấm điểm: định giá 25 + cơ bản 25 + kỹ thuật 25 + dòng tiền 25 ----------
@@ -153,16 +190,19 @@ for s in stocks:
     if s["r1m"] is not None:
         t += clip(s["r1m"] / 2 + 4, 0, 8)
     t += 6 if s["pos"] is not None and 40 <= s["pos"] <= 85 else 2
-    fl = 0
+    fl = 0                                                                    # tối đa 40, quy về 25
     if s["volr"]:
-        fl += clip((s["volr"] - .7) * 12, 0, 12)
+        fl += clip((s["volr"] - .7) * 10, 0, 8)                                # khối lượng so với TB20
     if s["adv20"]:
-        fl += clip(s["adv20"] / 25, 0, 8)                                      # thanh khoản
+        fl += clip(s["adv20"] / 25, 0, 6)                                      # thanh khoản
     if s["f20"] is not None and s["adv20"]:
-        fl += clip(s["f20"] / (s["adv20"] * 20) * 400 + 6, 0, 12)              # khối ngoại 20 phiên
-        fl += clip((s["fdays"] / max(s["fn"], 1)) * 8, 0, 8)
+        fl += clip(s["f20"] / (s["adv20"] * 20) * 300 + 5, 0, 10)              # khối ngoại 20 phiên
+        fl += clip((s["fdays"] / max(s["fn"], 1)) * 6, 0, 6)
     elif s["fnet"] is not None and s["adv20"]:
-        fl += clip(s["fnet"] / s["adv20"] * 60 + 10, 0, 20)
+        fl += clip(s["fnet"] / s["adv20"] * 50 + 8, 0, 16)
+    a_ = s["act20"] if s["act20"] is not None else s["act"]
+    if a_ is not None:
+        fl += clip((a_ - 45) / 15 * 10, 0, 10)                                 # mua chủ động 45% -> 60%
     s["tScore"], s["fScore"] = round(t * 25 / 60), round(fl * 25 / 40)
 
 # ---------- cơ bản & định giá (từ data/fundamentals.json, cập nhật mỗi quý) ----------
@@ -232,6 +272,8 @@ for s in picks:
         why.append(f"RSI {s['rsi']:.0f} – còn dư địa, chưa quá mua")
     if s["volr"] and s["volr"] > 1.2:
         why.append(f"khối lượng gấp {s['volr']:.1f} lần trung bình 20 phiên".replace(".", ","))
+    if s["act20"] and s["act20"] >= 52:
+        why.append(f"mua chủ động chiếm {s['act20']:.0f}% trong {s['an']} phiên".replace(".", ","))
     if s["f20"] and s["f20"] > 0:
         why.append(f"khối ngoại mua ròng {s['f20']:,.0f} tỷ trong {s['fn']} phiên".replace(",", "."))
     s["why"] = why
@@ -247,21 +289,117 @@ for name, arr in secs.items():
     sectors.append({"name": name, "n": len(arr), "pct": rnd(w), "avg": rnd(st.mean(x["pct"] or 0 for x in arr)),
                     "val": rnd(tv, 0), "up": sum(1 for x in arr if (x["pct"] or 0) > 0),
                     "down": sum(1 for x in arr if (x["pct"] or 0) < 0),
-                    "fnet": rnd(sum(x["fnet"] or 0 for x in arr), 1)})
+                    "fnet": rnd(sum(x["fnet"] or 0 for x in arr), 1),
+                    "actv": rnd(sum(x["actv"] or 0 for x in arr), 1),
+                    "act": rnd(st.mean([x["act"] for x in arr if x["act"] is not None]), 1) if any(x["act"] is not None for x in arr) else None})
 sectors.sort(key=lambda x: -x["pct"])
 
 # ---------- khối ngoại ----------
 fx = [s for s in stocks if s["fnet"] is not None]
 fdaily = []
+adaily = []
 for d in sorted(fhist)[-30:]:
-    fdaily.append([d, rnd(sum(ty(x["b"] - x["s"]) for x in fhist[d].values()), 1)])
+    xs = [x for x in fhist[d].values() if x.get("b") is not None]
+    if xs:
+        fdaily.append([d, rnd(sum(ty(x["b"] - x["s"]) for x in xs), 1), len(xs)])
+    ys = [x for x in fhist[d].values() if x.get("ab") is not None]
+    if ys and sum(x["ab"] + x["as"] for x in ys):
+        adaily.append([d, rnd(sum(x["ab"] for x in ys) / sum(x["ab"] + x["as"] for x in ys) * 100, 1), len(ys)])
 foreign = {
-    "net": rnd(sum(s["fnet"] for s in fx), 1), "buy": rnd(sum(ty(raw["foreign"][s["s"]]["buyVal"]) for s in fx), 1),
-    "sell": rnd(sum(ty(raw["foreign"][s["s"]]["sellVal"]) for s in fx), 1), "n": len(fx),
+    "net": rnd(sum(s["fnet"] for s in fx), 1), "buy": rnd(sum(ty(fval(raw["foreign"][s["s"]], "b")) for s in fx), 1),
+    "sell": rnd(sum(ty(fval(raw["foreign"][s["s"]], "s")) for s in fx), 1), "n": len(fx),
     "topBuy": [{"s": s["s"], "v": s["fnet"]} for s in sorted(fx, key=lambda s: -s["fnet"])[:10] if s["fnet"] > 0],
     "topSell": [{"s": s["s"], "v": s["fnet"]} for s in sorted(fx, key=lambda s: s["fnet"])[:10] if s["fnet"] < 0],
-    "daily": fdaily,
+    "daily": fdaily, "actDaily": adaily,
 }
+
+# ---------- dòng tiền chủ động ----------
+ax = [x for x in stocks if x["actv"] is not None]
+flow = {
+    "n": len(ax),
+    "net": rnd(sum(x["actv"] for x in ax), 0),
+    "ratio": rnd(st.mean([x["act"] for x in ax]), 1) if ax else None,
+    "topBuy": [{"s": x["s"], "v": x["actv"], "a": x["act"]} for x in sorted(ax, key=lambda x: -x["actv"])[:12] if x["actv"] > 0],
+    "topSell": [{"s": x["s"], "v": x["actv"], "a": x["act"]} for x in sorted(ax, key=lambda x: x["actv"])[:12] if x["actv"] < 0],
+}
+
+# ---------- trong phiên, khớp lệnh / thoả thuận, phái sinh ----------
+intraday = {k: [[r[0][11:16], rnd(r[4]), int(r[5])] for r in v] for k, v in (raw.get("intraday") or {}).items()}
+mi_v = (raw.get("marketIndex") or {}).get("VNINDEX") or {}
+matching = None
+if mi_v.get("contauctAccTrdVal") is not None:
+    matching = {"match": rnd(float(mi_v["contauctAccTrdVal"]), 0), "deal": rnd(float(mi_v.get("blkTrdAccTrdVal") or 0), 0)}
+deriv = None
+dv, v30 = (raw.get("deriv") or {}).get("VN30F1M"), (raw.get("indices") or {}).get("VN30")
+if dv and v30:
+    m30 = {r[0]: r[4] for r in v30}
+    ser = [[r[0], rnd(r[4], 1), rnd(r[4] - m30[r[0]], 1)] for r in dv if r[0] in m30][-60:]
+    if ser:
+        deriv = {"close": ser[-1][1], "basis": ser[-1][2], "series": ser,
+                 "chg": rnd(ser[-1][1] - ser[-2][1], 1) if len(ser) > 1 else None, "vol": int(dv[-1][5])}
+
+# ---------- sự kiện quyền sắp tới ----------
+events = []
+for e in raw.get("events") or []:
+    if (e.get("exDate") or "") >= session and e.get("symbol") in meta:
+        events.append({"s": e["symbol"], "n": meta[e["symbol"]].get("name", ""), "t": e.get("name"),
+                       "ex": e.get("exDate"), "rec": e.get("recordDate"), "pay": e.get("processDate"),
+                       "d": (e.get("description") or "")[:140]})
+events.sort(key=lambda e: e["ex"])
+
+# ---------- thành tích bộ lọc ----------
+log_p = DATA / "picks_log.json"
+plog = json.loads(log_p.read_text("utf-8")) if log_p.exists() else {}
+if picks and not raw.get("demo"):
+    plog[session] = [[x["s"], x["p"]] for x in picks]
+log_p.write_text(json.dumps(plog, ensure_ascii=False, separators=(",", ":")), "utf-8")
+closes = {}
+for sym, rows in raw["stocks"].items():
+    sc = 1000 if rows and st.median(r[4] for r in rows[-20:]) < 1000 else 1
+    closes[sym] = {r[0]: r[4] * sc for r in rows}
+vdates = [r[0] for r in vni]
+vclose = {r[0]: r[4] for r in vni}
+
+
+def fwd(sym, d0, n):
+    if d0 not in vdates:
+        return None, None
+    i = vdates.index(d0)
+    if i + n >= len(vdates):
+        return None, None
+    d1 = vdates[i + n]
+    c0, c1 = closes.get(sym, {}).get(d0), closes.get(sym, {}).get(d1)
+    if not c0 or not c1:
+        return None, None
+    return (c1 / c0 - 1) * 100, (vclose[d1] / vclose[d0] - 1) * 100
+
+
+track = {"days": [], "h5": None, "h20": None}
+for horizon, key in ((5, "h5"), (20, "h20")):
+    rs = []
+    for d, lst in plog.items():
+        for sym, _ in lst:
+            r_, b_ = fwd(sym, d, horizon)
+            if r_ is not None:
+                rs.append((r_, b_))
+    if rs:
+        track[key] = {"n": len(rs), "avg": rnd(st.mean(r for r, _ in rs), 2), "bench": rnd(st.mean(b for _, b in rs), 2),
+                      "win": rnd(sum(1 for r, _ in rs if r > 0) / len(rs) * 100, 0),
+                      "beat": rnd(sum(1 for r, b in rs if r > b) / len(rs) * 100, 0)}
+for d in sorted(plog)[-15:][::-1]:
+    row = {"d": d, "picks": []}
+    for sym, px in plog[d]:
+        r5, _ = fwd(sym, d, 5)
+        cur = closes.get(sym, {}).get(session)
+        row["picks"].append([sym, rnd(r5, 1), rnd((cur / px - 1) * 100, 1) if cur and px else None])
+    track["days"].append(row)
+
+# chỉ giữ volume profile cho 60 mã thanh khoản cao nhất + mã được chọn
+_keep = {x["s"] for x in sorted(stocks, key=lambda x: -(x["val"] or 0))[:60]} | {x["s"] for x in picks}
+for x in stocks:
+    x["vp"] = x.pop("_vp") if x["s"] in _keep else None
+    if x["s"] not in _keep and (x["val"] or 0) < 5:
+        x["spark"] = x["spark"][-30:]
 
 # ---------- nhận định tự động ----------
 V = indices["VNINDEX"]
@@ -289,7 +427,22 @@ if V.get("volRatio"):
 b = V.get("breadth") or {}
 if b.get("up") is not None:
     p1 += f" Trên HOSE có {b['up']} mã tăng, {b['down']} mã giảm và {b['flat']} mã đứng giá."
+if matching:
+    p1 += f" Giá trị khớp lệnh trên HOSE đạt {f2(matching['match'], 0)} tỷ, giao dịch thoả thuận {f2(matching['deal'], 0)} tỷ."
 text.append({"h": "Diễn biến phiên", "p": p1})
+if flow["n"]:
+    fb_ = ", ".join(x["s"] for x in flow["topBuy"][:4]) or "không có"
+    fs_ = ", ".join(x["s"] for x in flow["topSell"][:4]) or "không có"
+    lead_a = sorted([x for x in sectors if x.get("actv") is not None], key=lambda x: -x["actv"])
+    txt = (f"Tỷ lệ mua chủ động bình quân {f2(flow['ratio'], 1)}% trên {flow['n']} mã; tổng giá trị mua chủ động ròng "
+           f"{'+' if flow['net'] >= 0 else '−'}{f2(flow['net'], 0)} tỷ đồng. Tiền chủ động vào mạnh nhất: {fb_}. Bị bán chủ động mạnh nhất: {fs_}.")
+    if lead_a:
+        txt += f" Theo ngành, {lead_a[0]['name']} hút tiền chủ động nhiều nhất, {lead_a[-1]['name']} bị rút mạnh nhất."
+    text.append({"h": "Dòng tiền chủ động", "p": txt})
+if deriv:
+    text.append({"h": "Phái sinh", "p": f"VN30F1M đóng cửa {f2(deriv['close'], 1)} điểm, "
+                 f"{'cao' if deriv['basis'] >= 0 else 'thấp'} hơn VN30 {f2(deriv['basis'], 1)} điểm "
+                 f"({'basis dương – tâm lý ngắn hạn lạc quan' if deriv['basis'] > 0 else 'basis âm – giới đầu cơ phái sinh nghiêng về kịch bản giảm'})."})
 
 trend = []
 if V["ma20"] and V["ma50"]:
@@ -329,6 +482,7 @@ dash = {
     "foreign": foreign, "picks": [s["s"] for s in picks], "text": text,
     "counts": {"up": up_n, "down": dn_n, "flat": len(stocks) - up_n - dn_n, "n": len(stocks)},
     "fundPeriod": FUND.get("period"),
+    "flow": flow, "intraday": intraday, "matching": matching, "deriv": deriv, "events": events[:60], "track": track,
     "errors": raw.get("errors", [])[:30],
     "debug": raw.get("debug"),
 }

@@ -258,6 +258,13 @@ tbody tr:hover{background:rgba(106,168,255,.07)}
 code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px}
 tbody tr{cursor:pointer}
 .pl-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--t3);margin-top:5px}
+.deriv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.deriv-row div{font-size:11.5px;color:var(--t3);display:flex;flex-direction:column;gap:2px}
+.deriv-row b{font-size:15px;color:var(--t1)}
+.deriv-row span{font-size:11px}
+.pill.c{background:rgba(192,139,255,.16);color:var(--ceil)}.pill.f{background:rgba(53,208,240,.14);color:var(--floor)}
+.tp{display:inline-flex;gap:6px;align-items:center;margin:3px 12px 3px 0;cursor:pointer}.tp i{color:var(--t3);font-style:normal}
+#ov .grid{align-items:start}
 </style>
 </head>
 <body>
@@ -271,7 +278,9 @@ tbody tr{cursor:pointer}
     <button data-t="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Tổng quan</button>
     <button data-t="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>Ngành &amp; cổ phiếu</button>
     <button data-t="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Khối ngoại</button>
+    <button data-t="mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Dòng tiền</button>
     <button data-t="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Mã đáng theo dõi</button>
+    <button data-t="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sự kiện</button>
     <button data-t="an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Nhận định</button>
     <button data-t="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Phương pháp</button>
   </nav>
@@ -317,6 +326,18 @@ tbody tr{cursor:pointer}
       <div class="legend-mini" style="margin-top:14px"><span><i style="background:var(--ceil)"></i>Trần</span><span><i style="background:var(--up)"></i>Tăng</span><span><i style="background:var(--ref)"></i>Đứng</span><span><i style="background:var(--down)"></i>Giảm</span><span><i style="background:var(--floor)"></i>Sàn</span></div>
       <h3 style="margin-top:22px">Điểm nhấn</h3><div class="highlights" id="hls" style="margin-top:10px"></div>
     </div>
+    <div class="glass card c8 reveal">
+      <div class="card-head"><div><h3>Diễn biến trong phiên</h3><div class="sub" id="intraSub">Theo từng phút, so với tham chiếu</div></div>
+        <div class="seg" id="segIntra"><button data-k="VNINDEX" class="on">VN-Index</button><button data-k="VN30">VN30</button></div></div>
+      <div class="chart tall" id="chIntra"></div>
+    </div>
+    <div class="glass card c4 reveal">
+      <h3>Khớp lệnh và thoả thuận</h3><div class="sub">Giá trị giao dịch HOSE, tỷ đồng</div>
+      <div class="chart sm" id="chMatch"></div>
+      <h3 style="margin-top:14px">Phái sinh VN30F1M</h3><div class="sub" id="derivSub">Basis = VN30F1M − VN30</div>
+      <div class="deriv-row" id="derivRow"></div>
+      <div class="chart sm" id="chBasis"></div>
+    </div>
   </div>
 </section>
 
@@ -336,7 +357,7 @@ tbody tr{cursor:pointer}
         <th data-k="s" class="l">Mã<span class="ar">↕</span></th><th data-k="sec" class="l">Ngành<span class="ar">↕</span></th>
         <th data-k="p">Giá<span class="ar">↕</span></th><th data-k="pct">%<span class="ar">↕</span></th><th data-k="r1w">1 tuần<span class="ar">↕</span></th>
         <th data-k="r1m">1 tháng<span class="ar">↕</span></th><th data-k="val">GTGD (tỷ)<span class="ar">↕</span></th><th data-k="volr">KL/TB20<span class="ar">↕</span></th>
-        <th data-k="pe">P/E<span class="ar">↕</span></th><th data-k="roe">ROE<span class="ar">↕</span></th><th data-k="rsi">RSI<span class="ar">↕</span></th><th data-k="fnet">NN ròng (tỷ)<span class="ar">↕</span></th><th data-k="score">Điểm<span class="ar">↕</span></th>
+        <th data-k="pe">P/E<span class="ar">↕</span></th><th data-k="roe">ROE<span class="ar">↕</span></th><th data-k="rsi">RSI<span class="ar">↕</span></th><th data-k="act">Mua CĐ %<span class="ar">↕</span></th><th data-k="fnet">NN ròng (tỷ)<span class="ar">↕</span></th><th data-k="score">Điểm<span class="ar">↕</span></th>
       </tr></thead><tbody></tbody></table></div>
     </div>
   </div>
@@ -353,10 +374,29 @@ tbody tr{cursor:pointer}
   </div>
 </section>
 
+<!-- ============ DÒNG TIỀN CHỦ ĐỘNG ============ -->
+<section class="pane" id="mf">
+  <div class="pane-head"><div><div class="eyebrow">Dòng tiền chủ động</div><h2>Ai đang chủ động mua?</h2></div>
+    <p>Mua chủ động là lệnh khớp do bên mua chấp nhận giá chào bán, bán chủ động là ngược lại. Tỷ lệ trên 50% nghĩa là bên mua đang sốt ruột hơn bên bán.</p></div>
+  <div class="grid g12">
+    <div class="c12 flow-cards" id="mfCards"></div>
+    <div class="glass card c6 reveal"><h3>Mua / bán chủ động ròng mạnh nhất</h3><div class="sub">Tỷ đồng, phiên gần nhất</div><div class="chart tall" id="chMfTop"></div></div>
+    <div class="glass card c6 reveal"><h3>Dòng tiền chủ động theo ngành</h3><div class="sub">Mua chủ động ròng, tỷ đồng</div><div class="chart tall" id="chMfSec"></div></div>
+    <div class="glass card c12 reveal"><h3>Tỷ lệ mua chủ động toàn thị trường</h3><div class="sub">% khối lượng mua chủ động trên tổng chủ động, các phiên gần nhất</div><div class="chart" id="chMfDaily"></div></div>
+  </div>
+</section>
+
+<!-- ============ SỰ KIỆN ============ -->
+<section class="pane" id="ev">
+  <div class="pane-head"><div><div class="eyebrow">Lịch sự kiện</div><h2>Quyền sắp tới</h2></div><p>Các sự kiện có ngày giao dịch không hưởng quyền từ phiên gần nhất trở đi, nguồn DNSE.</p></div>
+  <div class="glass card reveal"><div class="tbl-wrap"><table id="evTbl"><thead><tr><th class="l">Ngày GDKHQ</th><th class="l">Mã</th><th class="l">Sự kiện</th><th class="l">Chi tiết</th><th class="l">Ngày thực hiện</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
 <!-- ============ MÃ ĐÁNG THEO DÕI ============ -->
 <section class="pane" id="pk">
   <div class="pane-head"><div><div class="eyebrow">Bộ lọc tự động</div><h2>10 mã đáng theo dõi</h2></div>
     <p>Chấm 4 trụ, mỗi trụ 25 điểm: định giá, cơ bản, kỹ thuật và dòng tiền. Chỉ giữ mã có lãi, P/E dưới 40, ROE trên 5%, thanh khoản từ 10 tỷ/phiên, RSI dưới 72 và giá không thủng MA50.</p></div>
+  <div class="glass card reveal" id="trackCard" style="margin-bottom:18px"><h3>Thành tích bộ lọc</h3><div class="sub">Lãi/lỗ của các mã từng được chọn, tính từ giá đóng cửa ngày chọn, so với VN-Index cùng kỳ</div><div id="track"></div></div>
   <div class="picks" id="picks"></div>
   <div class="disclaimer">Kết quả lọc máy móc từ dữ liệu giá, khối lượng và báo cáo tài chính quý gần nhất, chỉ để tham khảo, không phải khuyến nghị mua bán. Vùng theo dõi, mục tiêu và cắt lỗ được tính theo công thức cố định ở mục Phương pháp.</div>
 </section>
@@ -372,7 +412,7 @@ tbody tr{cursor:pointer}
   <div class="pane-head"><div><div class="eyebrow">Phương pháp &amp; nguồn</div><h2>Số liệu được tính thế nào</h2></div></div>
   <div class="glass article reveal">
     <h3>Nguồn dữ liệu</h3>
-    <p>Giá, khối lượng, chỉ số và giao dịch khối ngoại lấy từ <b>DNSE OpenAPI</b> sau mỗi phiên. EPS, giá trị sổ sách, ROE, nợ/vốn lấy từ báo cáo tài chính quý gần nhất (nguồn SSI, chỉ số 4 quý gần nhất), cập nhật mỗi quý; P/E và P/B được tính lại hằng ngày theo giá đóng cửa. Danh sách mã theo dõi và phân ngành nằm trong tệp <code>universe.json</code>, có thể sửa tuỳ ý.</p>
+    <p>Giá, khối lượng, chỉ số, khối ngoại, dòng tiền chủ động (phân bố khối lượng mua/bán chủ động theo giá), diễn biến trong phiên, phái sinh và sự kiện quyền lấy từ <b>DNSE OpenAPI</b> sau mỗi phiên. Bộ lọc quét toàn bộ cổ phiếu HOSE và các mã bổ sung; điểm định giá và cơ bản chỉ có ở các mã có dữ liệu tài chính. EPS, giá trị sổ sách, ROE, nợ/vốn lấy từ báo cáo tài chính quý gần nhất (nguồn SSI, chỉ số 4 quý gần nhất), cập nhật mỗi quý; P/E và P/B được tính lại hằng ngày theo giá đóng cửa. Danh sách mã theo dõi và phân ngành nằm trong tệp <code>universe.json</code>, có thể sửa tuỳ ý.</p>
     <h3>Chỉ báo</h3>
     <ul><li>MA20, MA50: trung bình giá đóng cửa 20 và 50 phiên.</li><li>RSI(14) theo cách làm mượt của Wilder.</li>
       <li>KL/TB20: khối lượng phiên chia trung bình 20 phiên trước đó.</li><li>Giá trị giao dịch của từng mã ước tính bằng giá đóng cửa nhân khối lượng.</li>
@@ -381,7 +421,7 @@ tbody tr{cursor:pointer}
     <ul><li><b>Định giá (25):</b> P/E so với trung vị P/E của ngành trong rổ theo dõi (15) và mức P/E tuyệt đối (10).</li>
       <li><b>Cơ bản (25):</b> ROE (12), tăng trưởng lợi nhuận 4 quý gần nhất so với hai quý trước (9), mức nợ trên vốn chủ (4; ngân hàng, chứng khoán, bảo hiểm tính cố định).</li>
       <li><b>Kỹ thuật (25):</b> giá so với MA20/MA50, độ dốc MA, khoảng cách tới MA20, RSI, đà tăng 1 tháng, vị trí trong biên độ 3 tháng.</li>
-      <li><b>Dòng tiền (25):</b> khối lượng so với trung bình, thanh khoản bình quân, khối ngoại mua ròng và số phiên mua ròng trong 20 phiên.</li>
+      <li><b>Dòng tiền (25):</b> khối lượng so với trung bình, thanh khoản bình quân, khối ngoại mua ròng và số phiên mua ròng trong 20 phiên, tỷ lệ mua chủ động 20 phiên.</li>
       <li><b>Vùng theo dõi:</b> từ 98,5% của min(giá, MA20) đến max(giá, MA20). <b>Cắt lỗ:</b> thấp hơn đáy vùng 7%. <b>Mục tiêu:</b> trung bình của đỉnh 3 tháng và giá hợp lý (EPS × P/E trung vị ngành), giới hạn +8% đến +25%.</li></ul>
     <h3>Giới hạn</h3>
     <p id="limits">Chỉ phản ánh rổ mã theo dõi, không phải toàn thị trường. Lịch sử khối ngoại chỉ có từ ngày bắt đầu chạy. Không có dữ liệu tự doanh. Số liệu tài chính chỉ đổi khi có báo cáo quý mới, nên giữa hai kỳ báo cáo P/E chỉ phản ánh biến động giá.</p>
@@ -523,9 +563,9 @@ function renderTbl(){const q=$('#q').value.trim().toUpperCase(),fs=$('#fSec').va
  const rows=S.filter(s=>(!q||s.s.includes(q)||s.n.toUpperCase().includes(q))&&(!fs||s.sec===fs)).sort((a,b)=>{const x=a[sortK],y=b[sortK];if(typeof x==='string')return x.localeCompare(y)*sortD;return((x??-1e18)-(y??-1e18))*sortD;});
  $('#tblCount').textContent=rows.length+' mã';
  $('#tbl tbody').innerHTML=rows.map(s=>`<tr data-s="${s.s}"><td><b class="sym">${s.s}</b> <span class="tag">${s.ex}</span></td><td class="l" style="color:var(--t2);max-width:180px;overflow:hidden;text-overflow:ellipsis">${esc(s.sec)}</td>
-  <td class="num">${vn(s.p)}</td><td><span class="pill ${s.pct>0?'u':s.pct<0?'d':'e'}">${sgn(s.pct)}%</span></td><td class="num ${cls(s.r1w)}">${sgn(s.r1w,1)}%</td><td class="num ${cls(s.r1m)}">${sgn(s.r1m,1)}%</td>
+  <td class="num">${vn(s.p)}</td><td><span class="pill ${s.flag==='ce'?'c':s.flag==='fl'?'f':s.pct>0?'u':s.pct<0?'d':'e'}">${sgn(s.pct)}%</span></td><td class="num ${cls(s.r1w)}">${sgn(s.r1w,1)}%</td><td class="num ${cls(s.r1m)}">${sgn(s.r1m,1)}%</td>
   <td class="num">${vn(s.val,1)}</td><td class="num">${vn(s.volr,2)}</td><td class="num">${vn(s.pe,1)}</td><td class="num">${s.roe==null?'–':vn(s.roe,1)+'%'}</td><td class="num" style="color:${s.rsi>70?'var(--ceil)':s.rsi<30?'var(--floor)':'inherit'}">${vn(s.rsi,0)}</td>
-  <td class="num ${cls(s.fnet)}">${s.fnet==null?'–':sgn(s.fnet,1)}</td><td class="num"><b>${s.score}</b></td></tr>`).join('');
+  <td class="num ${s.act==null?'':s.act>=50?'up':'down'}">${s.act==null?'–':vn(s.act,1)}</td><td class="num ${cls(s.fnet)}">${s.fnet==null?'–':sgn(s.fnet,1)}</td><td class="num"><b>${s.score}</b></td></tr>`).join('');
  $$('#tbl th').forEach(th=>th.classList.toggle('sorted',th.dataset.k===sortK));}
 $$('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=k===sortK?-sortD:(['s','sec'].includes(k)?1:-1);sortK=k;renderTbl();});
 $('#q').oninput=renderTbl;$('#fSec').onchange=renderTbl;renderTbl();
@@ -573,6 +613,64 @@ P.forEach(s=>chartInit['mini_'+s.s]=()=>{const sp=s.spark;mk('mini_'+s.s,{grid:{
   markArea:{silent:true,itemStyle:{color:'rgba(47,210,122,.10)'},data:[[{yAxis:s.zone[0]},{yAxis:s.zone[1]}]]}}]});});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pick'))openDrawer(e.target.dataset.s);if(e.key==='Escape')closeDrawer();});
 
+/* ===== TRONG PHIÊN, KHỚP/THOẢ THUẬN, PHÁI SINH ===== */
+const ID=D.intraday||{};
+function intra(k){const a=ID[k]||[];const ref=I[k]?I[k].close-I[k].chg:null;if(!a.length){$('#intraSub').textContent='Chưa có dữ liệu trong phiên';return;}
+ mk('chIntra',{grid:{left:8,right:56,top:14,bottom:6,containLabel:true},tooltip:Object.assign({trigger:'axis',formatter:p=>`<b>${p[0].name}</b><br>${NAMES[k]}: <b class="${cls(p[0].value-ref)}">${vn(p[0].value,2)}</b> (${sgn((p[0].value/ref-1)*100)}%)`+(p[1]?`<br>KL: ${vn(p[1].value/1e6,1)} tr`:'')},TT),
+  xAxis:ax({type:'category',data:a.map(r=>r[0]),axisLabel:{interval:29,hideOverlap:true}},{splitLine:{show:false}}),
+  yAxis:[ax({type:'value',scale:true,position:'right'}),{type:'value',show:false,max:v=>v.max*4}],
+  series:[{name:NAMES[k],type:'line',data:a.map(r=>r[1]),symbol:'none',lineStyle:{width:2,color:(a[a.length-1][1]>=ref)?C.up:C.down},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:(a[a.length-1][1]>=ref)?'rgba(47,210,122,.25)':'rgba(255,90,103,.25)'},{offset:1,color:'rgba(0,0,0,0)'}])},
+    markLine:ref?{silent:true,symbol:'none',lineStyle:{color:C.ref,type:'dashed',width:1},label:{color:C.ref,formatter:'TC '+vn(ref,2),position:'insideStartTop'},data:[{yAxis:ref}]}:undefined},
+   {name:'KL',type:'bar',yAxisIndex:1,data:a.map(r=>r[2]),itemStyle:{color:'rgba(106,168,255,.35)'},barMaxWidth:3}]});}
+chartInit.chIntra=()=>intra('VNINDEX');
+$$('#segIntra button').forEach(b=>b.onclick=()=>{$$('#segIntra button').forEach(x=>x.classList.toggle('on',x===b));intra(b.dataset.k);});
+chartInit.chMatch=()=>{const m=D.matching;if(!m)return;mk('chMatch',{tooltip:Object.assign({formatter:p=>`${p.marker}${p.name}: <b>${vn(p.value)} tỷ</b> (${vn(p.percent,1)}%)`},TT),
+ legend:{bottom:0,textStyle:{color:C.t2},itemWidth:10,itemHeight:10},
+ series:[{type:'pie',radius:['52%','78%'],center:['50%','44%'],itemStyle:{borderColor:'rgba(10,15,30,.9)',borderWidth:2},label:{show:true,position:'center',formatter:()=>vn(m.match+m.deal)+'\ntỷ',color:C.t1,fontFamily:'JetBrains Mono',fontSize:14,lineHeight:18},
+  data:[{name:'Khớp lệnh',value:m.match,itemStyle:{color:C.s1}},{name:'Thoả thuận',value:m.deal,itemStyle:{color:C.s7}}]}]});};
+if(D.deriv){const d=D.deriv;$('#derivRow').innerHTML=`<div>VN30F1M<b class="num">${vn(d.close,1)}</b><span class="num ${cls(d.chg)}">${sgn(d.chg,1)}</span></div><div>Basis<b class="num ${cls(d.basis)}">${sgn(d.basis,1)}</b><span>điểm</span></div><div>KL<b class="num">${vn(d.vol)}</b><span>HĐ</span></div>`;
+ chartInit.chBasis=()=>mk('chBasis',{grid:{left:4,right:4,top:8,bottom:4},tooltip:Object.assign({trigger:'axis',formatter:p=>`${dmy(p[0].name)}<br>Basis: <b class="${cls(p[0].value)}">${sgn(p[0].value,1)}</b>`},TT),
+  xAxis:{type:'category',show:false,data:d.series.map(r=>r[0])},yAxis:{type:'value',show:false},
+  series:[{type:'bar',data:d.series.map(r=>({value:r[2],itemStyle:{color:r[2]>=0?C.up:C.down,borderRadius:2}})),barMaxWidth:6}]});}
+else{$('#derivSub').textContent='Chưa có dữ liệu phái sinh';}
+
+/* ===== DÒNG TIỀN CHỦ ĐỘNG ===== */
+const MF=D.flow||{};
+if(MF.n){const ad=(D.foreign&&D.foreign.actDaily)||[];const strong=S.filter(x=>x.act!=null&&x.act>=55).length;
+ $('#mfCards').innerHTML=[['Tỷ lệ mua chủ động',MF.ratio,'% bình quân '+MF.n+' mã','',1],['Mua chủ động ròng',MF.net,'tỷ đồng',cls(MF.net),0],['Mã mua chủ động mạnh',strong,'tỷ lệ từ 55% trở lên','',0],['Phiên có dữ liệu',ad.length,'tải bù dần đến 20 phiên','',0]]
+  .map(([a,b,c,k,dec],i)=>`<div class="fc"><small>${a}</small><div class="v num ${k}" data-count="${b}" data-dec="${dec}" ${i===1?'data-plus="1"':''}>0</div><div class="s">${c}</div></div>`).join('');
+ chartInit.chMfTop=()=>{const a=[...MF.topSell.slice(0,8),...MF.topBuy.slice(0,8)].sort((x,y)=>x.v-y.v);
+  mk('chMfTop',{grid:{left:8,right:60,top:6,bottom:6,containLabel:true},tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>{const x=a[p[0].dataIndex];return `<b>${x.s}</b><br>Mua CĐ ròng: <b class="${cls(x.v)}">${sgn(x.v,1)} tỷ</b><br>Tỷ lệ mua CĐ: ${vn(x.a,1)}%`}},TT),
+  xAxis:ax({type:'value'}),yAxis:ax({type:'category',data:a.map(x=>x.s),axisLabel:{color:C.t1,fontWeight:600,fontFamily:'Be Vietnam Pro'}},{splitLine:{show:false}}),
+  series:[{type:'bar',data:a.map(x=>({value:x.v,itemStyle:{color:x.v>=0?C.up:C.down,borderRadius:x.v>=0?[0,4,4,0]:[4,0,0,4]}})),barMaxWidth:14,label:{show:true,position:'right',formatter:p=>sgn(p.value,1),color:C.t2,fontSize:10.5,fontFamily:'JetBrains Mono'}}]});};
+ chartInit.chMfSec=()=>{const s2=sec.filter(x=>x.actv!=null).sort((a,b)=>a.actv-b.actv);
+  mk('chMfSec',{grid:{left:8,right:60,top:6,bottom:6,containLabel:true},tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>{const x=s2[p[0].dataIndex];return `<b>${esc(x.name)}</b><br>Mua CĐ ròng: <b class="${cls(x.actv)}">${sgn(x.actv,1)} tỷ</b><br>Tỷ lệ mua CĐ bình quân: ${vn(x.act,1)}%<br>Giá ngành: ${sgn(x.pct)}%`}},TT),
+  xAxis:ax({type:'value'}),yAxis:ax({type:'category',data:s2.map(x=>x.name),axisLabel:{color:C.t2,fontSize:11.5,width:170,overflow:'truncate',fontFamily:'Be Vietnam Pro'}},{splitLine:{show:false}}),
+  series:[{type:'bar',data:s2.map(x=>({value:x.actv,itemStyle:{color:x.actv>=0?C.up:C.down,borderRadius:x.actv>=0?[0,4,4,0]:[4,0,0,4]}})),barMaxWidth:14,label:{show:true,position:'right',formatter:p=>sgn(p.value,0),color:C.t2,fontSize:10.5,fontFamily:'JetBrains Mono'}}]});};
+ chartInit.chMfDaily=()=>{const vi=Object.fromEntries(V.series.map(r=>[r[0],r[2]]));
+  mk('chMfDaily',{grid:{left:8,right:8,top:30,bottom:6,containLabel:true},legend:{top:0,textStyle:{color:C.t2},data:['Tỷ lệ mua chủ động','VN-Index']},
+  tooltip:Object.assign({trigger:'axis',formatter:p=>`<b>${dmy(p[0].name)}</b><br>`+p.map(x=>`${x.marker}${x.seriesName}: <b>${x.seriesIndex===0?vn(x.value,1)+'%':vn(x.value,2)}</b>`).join('<br>')},TT),
+  xAxis:ax({type:'category',data:ad.map(d=>d[0]),axisLabel:{formatter:v=>v.slice(8,10)+'/'+v.slice(5,7)}},{splitLine:{show:false}}),
+  yAxis:[ax({type:'value',scale:true,axisLabel:{formatter:v=>v+'%'}}),ax({type:'value',scale:true,position:'right'},{splitLine:{show:false}})],
+  series:[{name:'Tỷ lệ mua chủ động',type:'bar',data:ad.map(d=>({value:d[1],itemStyle:{color:d[1]>=50?C.up:C.down,borderRadius:3}})),barMaxWidth:18,
+    markLine:{silent:true,symbol:'none',lineStyle:{color:C.ref,type:'dashed'},label:{color:C.ref,formatter:'50%',position:'insideStartTop'},data:[{yAxis:50}]}},
+   {name:'VN-Index',type:'line',yAxisIndex:1,data:ad.map(d=>vi[d[0]]??null),smooth:true,symbol:'circle',symbolSize:5,lineStyle:{width:2,color:C.s7},itemStyle:{color:C.s7}}]});};
+}else{$('#mfCards').innerHTML='<div class="glass card">Chưa có dữ liệu dòng tiền chủ động trong lần cập nhật này.</div>';}
+
+/* ===== SỰ KIỆN ===== */
+const EV=D.events||[];
+$('#evTbl tbody').innerHTML=EV.length?EV.map(e=>`<tr data-s="${BY[e.s]?e.s:''}"><td class="l num">${dmy(e.ex)}</td><td class="l"><b class="sym">${e.s}</b> <span style="color:var(--t3);font-size:12px">${esc(e.n)}</span></td><td class="l">${esc(e.t)}</td><td class="l" style="color:var(--t2);max-width:420px">${esc(e.d)}</td><td class="l num">${dmy(e.pay)}</td></tr>`).join('')
+ :'<tr><td class="l" colspan="5" style="color:var(--t2)">Không có sự kiện sắp tới.</td></tr>';
+
+/* ===== THÀNH TÍCH BỘ LỌC ===== */
+(function(){const T=D.track||{};const box=$('#track');
+ if(!T.days||!T.days.length){box.innerHTML='<p style="color:var(--t2);margin-top:8px">Bắt đầu ghi nhận từ hôm nay. Sau 5 phiên sẽ có kết quả đầu tiên.</p>';return;}
+ const stat=(h,lbl)=>h?`<div class="fc"><small>${lbl}</small><div class="v num ${cls(h.avg)}">${sgn(h.avg)}%</div><div class="s">VN-Index ${sgn(h.bench)}% · thắng ${h.win}% · vượt chỉ số ${h.beat}% · ${h.n} lượt</div></div>`:`<div class="fc"><small>${lbl}</small><div class="v">–</div><div class="s">chưa đủ số phiên</div></div>`;
+ box.innerHTML=`<div class="flow-cards" style="margin:12px 0">${stat(T.h5,'Sau 5 phiên')}${stat(T.h20,'Sau 20 phiên')}</div>
+ <div class="tbl-wrap"><table><thead><tr><th class="l">Ngày chọn</th><th class="l">Các mã · % sau 5 phiên (hoặc đến nay)</th></tr></thead><tbody>${T.days.map(r=>`<tr><td class="l num">${dmy(r.d)}</td><td class="l">${r.picks.map(([sy,r5,now])=>{const v=r5!=null?r5:now;return `<span class="tp" data-s="${BY[sy]?sy:''}"><b>${sy}</b> <span class="num ${cls(v)}">${v==null?'–':sgn(v,1)+'%'}</span>${r5==null?'<i>*</i>':''}</span>`}).join('')}</td></tr>`).join('')}</tbody></table></div>
+ <div class="sub" style="margin-top:8px">* chưa đủ 5 phiên, hiển thị lãi/lỗ đến phiên gần nhất.</div>`;})();
+
 /* ===== NHẬN ĐỊNH ===== */
 $('#article').innerHTML=D.text.map((t,i)=>`<h3>${esc(t.h)}</h3><p class="${i===0?'dropcap':''}">${esc(t.p)}</p>`).join('')+
  `<div class="disclaimer">Văn bản được sinh tự động theo quy tắc từ số liệu phiên ${dmy(D.session)}, không phải khuyến nghị đầu tư.</div>`;
@@ -581,8 +679,8 @@ if(D.errors&&D.errors.length)$('#errs').innerHTML=`<h3>Cảnh báo khi lấy d�
 /* ===== DRAWER ===== */
 function openDrawer(sym){const s=BY[sym];if(!s)return;const ip=D.picks.indexOf(sym);
  $('#dbody').innerHTML=`<div class="eyebrow">${esc(s.sec)} · ${s.ex}</div><h2 style="font-size:30px;letter-spacing:.01em">${s.s} <span class="num ${cls(s.pct)}" style="font-size:18px">${vn(s.p)} · ${sgn(s.pct)}%</span></h2><div style="color:var(--t2)">${esc(s.n)}</div>
- <div class="dgrid"><div class="glass card"><h3>Giá 60 phiên</h3><div class="sub">Đóng cửa, MA20${s.zone?', vùng theo dõi':''}</div><div class="chart" id="chDrawer"></div></div>
- <div><div class="metrics">${[['P/E',vn(s.pe,1)],['P/E ngành',vn(s.peSec,1)],['P/B',vn(s.pb,2)],['ROE',vn(s.roe,1)+'%'],['LN 4 quý',s.g==null?'–':sgn(s.g,1)+'%'],['Nợ/vốn',vn(s.de,2)+'×'],['MA20',vn(s.ma20)],['MA50',vn(s.ma50)],['RSI(14)',vn(s.rsi,1)],['Vị trí biên 3T',vn(s.pos)+'%'],['Đỉnh 3T',vn(s.hi3)],['Đáy 3T',vn(s.lo3)],['1 tuần',sgn(s.r1w,1)+'%'],['3 tháng',sgn(s.r3m,1)+'%'],['GTGD phiên',vn(s.val,1)+' tỷ'],['KL/TB20',vn(s.volr,2)+'×'],['NN phiên',s.fnet==null?'–':sgn(s.fnet,1)+' tỷ'],['Điểm',s.score+'/100']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>
+ <div class="dgrid"><div class="glass card"><h3>Giá 60 phiên</h3><div class="sub">Đóng cửa, MA20${s.zone?', vùng theo dõi':''}</div><div class="chart" id="chDrawer"></div>${s.vp?`<h3 style="margin-top:16px">Khối lượng theo giá (phiên gần nhất)</h3><div class="sub">Mua chủ động · bán chủ động ở từng mức giá</div><div class="chart" id="chVP"></div>`:''}</div>
+ <div><div class="metrics">${[['P/E',vn(s.pe,1)],['P/E ngành',vn(s.peSec,1)],['P/B',vn(s.pb,2)],['ROE',vn(s.roe,1)+'%'],['LN 4 quý',s.g==null?'–':sgn(s.g,1)+'%'],['Nợ/vốn',vn(s.de,2)+'×'],['MA20',vn(s.ma20)],['MA50',vn(s.ma50)],['RSI(14)',vn(s.rsi,1)],['Vị trí biên 3T',vn(s.pos)+'%'],['Đỉnh 3T',vn(s.hi3)],['Đáy 3T',vn(s.lo3)],['1 tuần',sgn(s.r1w,1)+'%'],['3 tháng',sgn(s.r3m,1)+'%'],['GTGD phiên',vn(s.val,1)+' tỷ'],['KL/TB20',vn(s.volr,2)+'×'],['NN phiên',s.fnet==null?'–':sgn(s.fnet,1)+' tỷ'],['Mua CĐ phiên',s.act==null?'–':vn(s.act,1)+'%'],['Mua CĐ 20 phiên',s.act20==null?'–':vn(s.act20,1)+'%'],['Tham chiếu phiên tới',vn(s.ref)],['Trần · Sàn',s.ceil?vn(s.ceil)+' · '+vn(s.floor):'–'],['Điểm',s.score+'/100']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>
  ${s.why&&s.why.length?`<h3 style="margin:16px 0 6px;font-size:15px">Lý do lọt bộ lọc${ip>=0?' (#'+(ip+1)+')':''}</h3><ul class="thesis" style="margin-left:18px;color:#cfd6e6;font-size:13.5px">${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
  ${s.fair?`<div class="risk" style="margin-bottom:8px">Giá hợp lý theo P/E ngành: <b>${vn(s.fair)}</b> (EPS 4 quý × P/E trung vị ngành).</div>`:''}${s.zone?`<div class="risk">Vùng theo dõi ${vn(s.zone[0])}–${vn(s.zone[1])} · mục tiêu ${vn(s.target)} (${sgn((s.target/s.p-1)*100,1)}%) · cắt lỗ ${vn(s.stop)} (${sgn((s.stop/s.p-1)*100,1)}%). Chỉ là mốc kỹ thuật tham khảo.</div>`:''}</div></div>`;
  $('#scrim').classList.add('on');$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
@@ -592,7 +690,13 @@ function openDrawer(sym){const s=BY[sym];if(!s)return;const ip=D.picks.indexOf(s
   xAxis:ax({type:'category',data:dates,axisLabel:Object.assign({},AX.axisLabel,{formatter:v=>v.slice(8,10)+'/'+v.slice(5,7)})},{splitLine:{show:false}}),yAxis:ax({type:'value',scale:true}),
   series:[{name:'Giá',type:'line',data:sp,symbol:'none',smooth:true,lineStyle:{width:2,color:C.s1},areaStyle:{color:'rgba(51,140,237,.12)'},
    markArea:s.zone?{silent:true,itemStyle:{color:'rgba(47,210,122,.12)'},data:[[{yAxis:s.zone[0]},{yAxis:s.zone[1]}]]}:undefined},
-   {name:'MA20',type:'line',data:m,symbol:'none',smooth:true,lineStyle:{width:1.6,color:C.s4,type:'dashed'}}]});},120);}
+   {name:'MA20',type:'line',data:m,symbol:'none',smooth:true,lineStyle:{width:1.6,color:C.s4,type:'dashed'}}]});
+  if(s.vp){if(charts.chVP){charts.chVP.dispose();delete charts.chVP;}const vp=s.vp;
+   mk('chVP',{grid:{left:8,right:16,top:24,bottom:6,containLabel:true},legend:{top:0,textStyle:{color:C.t2},itemWidth:10,itemHeight:10},
+    tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>`Giá <b>${vn(+p[0].name)}</b><br>`+p.map(x=>`${x.marker}${x.seriesName}: <b>${vn(Math.abs(x.value))}</b> CP`).join('<br>')},TT),
+    xAxis:ax({type:'value',axisLabel:{formatter:v=>vn(Math.abs(v)/1e3)+'k'}}),yAxis:ax({type:'category',data:vp.map(r=>r[0]),axisLabel:{formatter:v=>vn(+v)}},{splitLine:{show:false}}),
+    series:[{name:'Bán chủ động',type:'bar',stack:'v',data:vp.map(r=>-r[2]),itemStyle:{color:C.down,borderRadius:[4,0,0,4]},barMaxWidth:12},
+     {name:'Mua chủ động',type:'bar',stack:'v',data:vp.map(r=>r[1]),itemStyle:{color:C.up,borderRadius:[0,4,4,0]},barMaxWidth:12}]});}},120);}
 function closeDrawer(){$('#scrim').classList.remove('on');$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');}
 $('#dx').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
 
