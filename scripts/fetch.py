@@ -93,6 +93,34 @@ def check_connection():
                  "Nhiều khả năng DNSE chặn kết nối từ máy chủ nước ngoài.")
 
 
+def raw_call(path, query=None):
+    """Gọi 1 lần, trả (mã HTTP, cấu trúc phản hồi rút gọn) để chẩn đoán."""
+    try:
+        return {"q": query, "ok": True, "shape": shape(call(path, query, retries=1))}
+    except Exception as e:
+        return {"q": query, "ok": False, "err": str(e)[:300]}
+
+
+def diagnose():
+    now = int(time.time())
+    today = datetime.now(VN).strftime("%Y-%m-%d")
+    d0 = int(datetime.now(VN).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    out = {}
+    for name, path, qs in [
+        ("foreign", "/price/HPG/foreign-trading", [None, {"boardId": "G1"}, {"boardId": "G1", "limit": 5},
+                                                   {"from": d0, "to": now}, {"boardId": "G1", "from": d0, "to": now},
+                                                   {"from": today, "to": today}, {"from": d0 * 1000, "to": now * 1000}]),
+        ("mindex", "/price/VNINDEX/market-index", [None, {"limit": 5}, {"from": d0, "to": now},
+                                                   {"from": today, "to": today}, {"from": d0 * 1000, "to": now * 1000}]),
+        ("close", "/price/HPG/close", [None]),
+        ("latestTrade", "/price/HPG/trades/latest", [None]),
+        ("vniClose", "/price/VNINDEX/close", [None]),
+        ("ohlcTail", "/price/ohlc", [{"type": "INDEX", "symbol": "VNINDEX", "resolution": "1D", "from": now - 5 * 86400, "to": now + 86400}]),
+    ]:
+        out[name] = [raw_call(path, q) for q in qs]
+    return out
+
+
 def records(payload):
     """Tìm danh sách bản ghi trong phản hồi, bất kể nó được bọc trong khóa nào."""
     if isinstance(payload, list):
@@ -176,7 +204,7 @@ def foreign(symbol):
 
 def shape(x, depth=0):
     """Mô tả cấu trúc JSON (không in giá trị dài) để gửi khi cần gỡ lỗi."""
-    if depth > 3:
+    if depth > 4:
         return "…"
     if isinstance(x, dict):
         return {k: shape(v, depth + 1) for k, v in list(x.items())[:25]}
@@ -239,6 +267,11 @@ def main():
             out["errors"].append(f"{sym} khối ngoại: {e}")
         if i % 10 == 0:
             print(f"  … {i}/{len(syms)} mã", flush=True)
+
+    try:
+        out["debug"] = diagnose()
+    except Exception as e:
+        out["debug"] = {"error": str(e)[:300]}
 
     if not out["indices"].get("VNINDEX"):
         sys.exit("Không lấy được VNINDEX – dừng để không ghi đè dữ liệu cũ.\n" + "\n".join(out["errors"][:10]))

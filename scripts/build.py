@@ -271,6 +271,7 @@ dash = {
     "foreign": foreign, "picks": [s["s"] for s in picks], "text": text,
     "counts": {"up": up_n, "down": dn_n, "flat": len(stocks) - up_n - dn_n, "n": len(stocks)},
     "errors": raw.get("errors", [])[:30],
+    "debug": raw.get("debug"),
 }
 (DATA / "dashboard.json").write_text(json.dumps(dash, ensure_ascii=False, separators=(",", ":")), "utf-8")
 print(f"dashboard.json: phiên {session}, {len(stocks)} mã, {len(picks)} mã chọn lọc.")
