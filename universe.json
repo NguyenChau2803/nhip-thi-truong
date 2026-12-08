@@ -1,0 +1,612 @@
+{
+ "note": "Danh sách mã theo dõi. Thêm/bớt mã tùy ý; sector dùng cho nhóm ngành.",
+ "indices": [
+  "VNINDEX",
+  "VN30",
+  "HNX",
+  "UPCOM",
+  "HNX30"
+ ],
+ "stocks": [
+  {
+   "symbol": "ACB",
+   "name": "ACB",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VIC",
+   "name": "VinGroup",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VHM",
+   "name": "Vinhomes",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "FPT",
+   "name": "FPT Corp",
+   "sector": "Công nghệ Thông tin",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "SHB",
+   "name": "SHB",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VIX",
+   "name": "Chứng khoán VIX",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VND",
+   "name": "Chứng khoán VNDIRECT",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "SSI",
+   "name": "Chứng khoán SSI",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "STB",
+   "name": "NH Sài Gòn Tài Lộc (SACOMBANK)",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "TCB",
+   "name": "Techcombank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GEX",
+   "name": "Tập đoàn Gelex",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "SHS",
+   "name": "Chứng khoán SG - HN",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "MWG",
+   "name": "Thế giới di động",
+   "sector": "Bán lẻ",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VPB",
+   "name": "VPBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VCB",
+   "name": "Vietcombank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PLX",
+   "name": "Petrolimex",
+   "sector": "Dầu khí",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HPG",
+   "name": "Hòa Phát",
+   "sector": "Tài nguyên Cơ bản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VNM",
+   "name": "VINAMILK",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MBB",
+   "name": "MBBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BSR",
+   "name": "Lọc Hoá dầu Việt Nam",
+   "sector": "Dầu khí",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VCI",
+   "name": "Chứng khoán Vietcap",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VRE",
+   "name": "Vincom Retail",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VJC",
+   "name": "Vietjet Air",
+   "sector": "Du lịch và Giải trí",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HDB",
+   "name": "HDBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BID",
+   "name": "BIDV",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GAS",
+   "name": "PV Gas",
+   "sector": "Điện, nước & xăng dầu khí đốt",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GEE",
+   "name": "Công nghiệp Gelex",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "NVL",
+   "name": "Novaland",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "CTG",
+   "name": "VietinBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MSN",
+   "name": "Tập đoàn Masan",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GMD",
+   "name": "Tập đoàn Gemadept",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VCK",
+   "name": "Chứng Khoán VPS",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "OCB",
+   "name": "Ngân hàng Phương Đông",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "TPB",
+   "name": "TPBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VIB",
+   "name": "VIBBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "CII",
+   "name": "Hạ tầng Kỹ thuật TP.HCM",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GVR",
+   "name": "Tập đoàn CN Cao su VN",
+   "sector": "Hóa chất",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "EIB",
+   "name": "Eximbank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PVS",
+   "name": "DVKT Dầu khí PTSC",
+   "sector": "Dầu khí",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "PVT",
+   "name": "Vận tải Dầu khí PVTrans",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VPI",
+   "name": "Đầu tư Văn Phú - Invest",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VSC",
+   "name": "VICONSHIP",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MSB",
+   "name": "MSB Bank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VGI",
+   "name": "Đầu tư Quốc tế Viettel",
+   "sector": "Viễn thông",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "POW",
+   "name": "Điện lực Dầu khí Việt Nam",
+   "sector": "Điện, nước & xăng dầu khí đốt",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PDR",
+   "name": "BĐS Phát Đạt",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PVD",
+   "name": "Khoan Dầu khí PVDrilling",
+   "sector": "Dầu khí",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "LPB",
+   "name": "LPBank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MBS",
+   "name": "Chứng khoán MB",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "CEO",
+   "name": "Tập đoàn CEO",
+   "sector": "Bất động sản",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "HCM",
+   "name": "Chứng khoán HSC",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VPL",
+   "name": "Vinpearl",
+   "sector": "Du lịch và Giải trí",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MCH",
+   "name": "Hàng Tiêu Dùng MaSan",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HAH",
+   "name": "Vận tải và Xếp dỡ Hải An",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "FRT",
+   "name": "Bán lẻ FPT",
+   "sector": "Bán lẻ",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VCG",
+   "name": "VINACONEX",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "DXG",
+   "name": "Bluemarq Group",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BAF",
+   "name": "Nông nghiệp BAF Việt Nam",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PHR",
+   "name": "Cao su Phước Hòa",
+   "sector": "Hóa chất",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "GEL",
+   "name": "Hạ tầng GELEX",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "SSB",
+   "name": "SeABank",
+   "sector": "Ngân hàng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "DCM",
+   "name": "Đạm Cà Mau",
+   "sector": "Hóa chất",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "DBC",
+   "name": "Tập đoàn DABACO",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MSR",
+   "name": "Masan High-Tech Materials",
+   "sector": "Tài nguyên Cơ bản",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "HDG",
+   "name": "Tập đoàn Hà Đô",
+   "sector": "Điện, nước & xăng dầu khí đốt",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "CTR",
+   "name": "Công trình Viettel",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PNJ",
+   "name": "Vàng Phú Nhuận",
+   "sector": "Hàng cá nhân & Gia dụng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "PC1",
+   "name": "Tập đoàn PC1",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "TCH",
+   "name": "ĐT DV Tài chính Hoàng Huy",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "TCX",
+   "name": "Chứng khoán TCBS",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "IDC",
+   "name": "IDICO",
+   "sector": "Bất động sản",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "KBC",
+   "name": "TCT Đô thị Kinh Bắc",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "DIG",
+   "name": "DIC Corp",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VFS",
+   "name": "Chứng khoán Nhất Việt",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "DPM",
+   "name": "Tổng Công ty Phân bón và Hóa chất Dầu khí",
+   "sector": "Hóa chất",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BCM",
+   "name": "Becamex Group",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VC3",
+   "name": "Tập đoàn Nam Mê Kông",
+   "sector": "Bất động sản",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "THD",
+   "name": "Công ty Thaiholdings",
+   "sector": "Bất động sản",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "KSF",
+   "name": "Tập đoàn Sunshine",
+   "sector": "Bất động sản",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "KDC",
+   "name": "Tập đoàn KIDO",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "F88",
+   "name": "Đầu tư F88",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "PET",
+   "name": "Dịch vụ Tổng hợp Dầu khí",
+   "sector": "Bán lẻ",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "CTD",
+   "name": "Xây dựng Coteccons",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "SAB",
+   "name": "SABECO",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "KDH",
+   "name": "Nhà Khang Điền",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BVH",
+   "name": "Tập đoàn Bảo Việt",
+   "sector": "Bảo hiểm",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HSG",
+   "name": "Tập đoàn Hoa Sen",
+   "sector": "Tài nguyên Cơ bản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HUT",
+   "name": "Tasco- CTCP",
+   "sector": "Ô tô và phụ tùng",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "VVS",
+   "name": "Đầu tư Phát triển Máy Việt Nam",
+   "sector": "Ô tô và phụ tùng",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VTP",
+   "name": "Bưu chính Viettel",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "NAF",
+   "name": "Nafoods Group",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "ACV",
+   "name": "Cảng Hàng không VN",
+   "sector": "Hàng & Dịch vụ Công nghiệp",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "ABB",
+   "name": "Ngân hàng An Bình",
+   "sector": "Ngân hàng",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "C69",
+   "name": "Xây dựng 1369",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "VPX",
+   "name": "Chứng khoán VPBank",
+   "sector": "Dịch vụ tài chính",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HNG",
+   "name": "Nông nghiệp Quốc tế HAGL",
+   "sector": "Thực phẩm và đồ uống",
+   "exchange": "UPCOM"
+  },
+  {
+   "symbol": "VTZ",
+   "name": "Nhựa Việt Thành",
+   "sector": "Hóa chất",
+   "exchange": "HNX"
+  },
+  {
+   "symbol": "HHV",
+   "name": "Đầu tư Hạ tầng Giao thông Đèo Cả",
+   "sector": "Xây dựng và Vật liệu",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "HQC",
+   "name": "Địa ốc Hoàng Quân",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "NLG",
+   "name": "BĐS Nam Long",
+   "sector": "Bất động sản",
+   "exchange": "HOSE"
+  }
+ ]
+}
