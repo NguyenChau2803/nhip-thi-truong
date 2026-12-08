@@ -102,24 +102,58 @@ def raw_call(path, query=None):
 
 
 def diagnose():
+    """Chẩn đoán các API mở rộng (chạy 1 lần để xem DNSE trả gì)."""
     now = int(time.time())
-    today = datetime.now(VN).strftime("%Y-%m-%d")
-    d0 = int(datetime.now(VN).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
-    out = {}
-    for name, path, qs in [
-        ("foreign", "/price/HPG/foreign-trading", [None, {"boardId": "G1"}, {"boardId": "G1", "limit": 5},
-                                                   {"from": d0, "to": now}, {"boardId": "G1", "from": d0, "to": now},
-                                                   {"from": today, "to": today}, {"from": d0 * 1000, "to": now * 1000}]),
-        ("mindex", "/price/VNINDEX/market-index", [None, {"limit": 5}, {"from": d0, "to": now},
-                                                   {"from": today, "to": today}, {"from": d0 * 1000, "to": now * 1000}]),
-        ("close", "/price/HPG/close", [None]),
-        ("latestTrade", "/price/HPG/trades/latest", [None]),
-        ("vniClose", "/price/VNINDEX/close", [None]),
-        ("ohlcTail", "/price/ohlc", [{"type": "INDEX", "symbol": "VNINDEX", "resolution": "1D", "from": now - 5 * 86400, "to": now + 86400}]),
-    ]:
-        out[name] = [raw_call(path, q) for q in qs]
+    vn_now = datetime.now(VN)
+    t0 = int(vn_now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    p0, p1 = t0 - 86400, t0 - 1                    # hôm qua (theo lịch, có thể là ngày nghỉ)
+    w0 = t0 - 3 * 86400                             # 3 ngày gần nhất
+    T = [
+        ("workingDates", "/market/working-dates", None),
+        ("tradingSession", "/market/trading-session", None),
+        ("foreignPrevDay", "/price/HPG/foreign-trading", {"boardId": "G1", "from": p0, "to": p1}),
+        ("foreign3d", "/price/HPG/foreign-trading", {"boardId": "G1", "from": w0, "to": now, "limit": 3}),
+        ("mindexPrevDay", "/price/VNINDEX/market-index", {"from": p0, "to": p1}),
+        ("mindex3d", "/price/VNINDEX/market-index", {"from": w0, "to": now, "limit": 3}),
+        ("tradesToday", "/price/HPG/trades", {"boardId": "G1", "from": t0, "to": now, "limit": 3}),
+        ("tradesPrevDay", "/price/HPG/trades", {"boardId": "G1", "from": p0, "to": p1, "limit": 3}),
+        ("trades3d", "/price/HPG/trades", {"boardId": "G1", "from": w0, "to": now, "limit": 3}),
+        ("tradesBig", "/price/HPG/trades", {"boardId": "G1", "from": w0, "to": now, "limit": 1000}),
+        ("vpEpoch", "/price/HPG/trades/volume-profile", {"time": t0, "boardId": "G1"}),
+        ("vpDate", "/price/HPG/trades/volume-profile", {"time": vn_now.strftime("%Y-%m-%d"), "boardId": "G1"}),
+        ("quoteLatest", "/price/HPG/quotes/latest", {"boardId": "G1"}),
+        ("quotes3d", "/price/HPG/quotes", {"boardId": "G1", "from": w0, "to": now, "limit": 2}),
+        ("expected3d", "/price/HPG/expected-price", {"boardId": "G1", "from": w0, "to": now, "limit": 3}),
+        ("secdef", "/price/HPG/secdef", {"boardId": "G1"}),
+        ("instrAll", "/market/instruments", {"limit": 3}),
+        ("instrSTO", "/market/instruments", {"marketId": "STO", "limit": 1000}),
+        ("instrVN30", "/market/instruments", {"indexName": "VN30", "limit": 50}),
+        ("corpActions", "/market/corporate-actions", {"page": 1, "page_size": 3}),
+        ("ohlc1mIdx", "/price/ohlc", {"type": "INDEX", "symbol": "VNINDEX", "resolution": "1", "from": w0, "to": now}),
+        ("ohlc5mIdx", "/price/ohlc", {"type": "INDEX", "symbol": "VNINDEX", "resolution": "5", "from": w0, "to": now}),
+        ("deriv1", "/price/ohlc", {"type": "DERIVATIVE", "symbol": "VN30F1M", "resolution": "1D", "from": now - 20 * 86400, "to": now}),
+        ("deriv2", "/price/ohlc", {"type": "FUTURE", "symbol": "VN30F1M", "resolution": "1D", "from": now - 20 * 86400, "to": now}),
+        ("derivLatest", "/price/VN30F1M/trades/latest", None),
+        ("instrDeriv", "/market/instruments", {"marketId": "DVX", "limit": 20}),
+    ]
+    out = {"_runAt": vn_now.isoformat(timespec="seconds")}
+    for name, path, q in T:
+        r = raw_call(path, q)
+        if r.get("ok"):
+            # đếm số phần tử thật của danh sách đầu tiên
+            try:
+                full = call(path, q, retries=1) if name in ("tradesBig", "instrSTO", "instrVN30") else None
+                if full is not None:
+                    recs = records(full)
+                    r["count"] = len(recs)
+                    if recs:
+                        r["firstTime"], r["lastTime"] = _ts(recs[0]), _ts(recs[-1])
+                    if isinstance(full, dict):
+                        r["keys"] = list(full.keys())[:10]
+            except Exception as e:
+                r["countErr"] = str(e)[:200]
+        out[name] = r
     return out
-
 
 def records(payload):
     """Tìm danh sách bản ghi trong phản hồi, bất kể nó được bọc trong khóa nào."""
@@ -297,7 +331,7 @@ def main():
         if i % 10 == 0:
             print(f"  … {i}/{len(syms)} mã", flush=True)
 
-    if os.getenv("DNSE_DIAG"):
+    if True:  # chẩn đoán API mở rộng – sẽ tắt ở bản sau
         try:
             out["debug"] = diagnose()
         except Exception as e:

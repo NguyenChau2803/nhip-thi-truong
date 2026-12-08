@@ -138,7 +138,7 @@ for sym, rows in raw["stocks"].items():
         "spark": [rnd(x, 0) for x in c[-60:]],
     })
 
-# ---------- chấm điểm (kỹ thuật 60 + dòng tiền 40) ----------
+# ---------- chấm điểm: định giá 25 + cơ bản 25 + kỹ thuật 25 + dòng tiền 25 ----------
 for s in stocks:
     p, m20, m50, r = s["p"], s["ma20"], s["ma50"], s["rsi"]
     t = 0
@@ -163,18 +163,65 @@ for s in stocks:
         fl += clip((s["fdays"] / max(s["fn"], 1)) * 8, 0, 8)
     elif s["fnet"] is not None and s["adv20"]:
         fl += clip(s["fnet"] / s["adv20"] * 60 + 10, 0, 20)
-    s["tScore"], s["fScore"] = round(t), round(fl)
-    s["score"] = round(t + fl)
+    s["tScore"], s["fScore"] = round(t * 25 / 60), round(fl * 25 / 40)
 
-eligible = [s for s in stocks if (s["adv20"] or 0) >= 10 and s["rsi"] and s["rsi"] < 72 and s["ma20"] and s["p"] >= s["ma50"] * .97]
+# ---------- cơ bản & định giá (từ data/fundamentals.json, cập nhật mỗi quý) ----------
+fund_p = DATA / "fundamentals.json"
+FUND = json.loads(fund_p.read_text("utf-8")) if fund_p.exists() else {"stocks": {}}
+FIN_SECTORS = {"Ngân hàng", "Dịch vụ tài chính", "Bảo hiểm"}
+for s in stocks:
+    f = FUND["stocks"].get(s["s"])
+    s["pe"] = s["pb"] = s["roe"] = s["g"] = s["de"] = None
+    if f:
+        if f.get("eps") and f["eps"] > 0:
+            s["pe"] = rnd(s["p"] / f["eps"], 1)
+        if f.get("bv") and f["bv"] > 0:
+            s["pb"] = rnd(s["p"] / f["bv"], 2)
+        s["roe"] = rnd(f["roe"] * 100, 1) if f.get("roe") is not None else None
+        s["g"] = rnd(f["g"] * 100, 1) if f.get("g") is not None else None
+        s["de"] = f.get("de")
+        s["eps"] = f.get("eps")
+# P/E trung vị theo ngành (chỉ mã có lãi, P/E < 60)
+_pe_sec = {}
+for s in stocks:
+    if s["pe"] and s["pe"] < 60:
+        _pe_sec.setdefault(s["sec"], []).append(s["pe"])
+_pe_all = st.median([x for v in _pe_sec.values() for x in v]) if _pe_sec else None
+for s in stocks:
+    arr = _pe_sec.get(s["sec"], [])
+    s["peSec"] = rnd(st.median(arr), 1) if len(arr) >= 3 else (rnd(_pe_all, 1) if _pe_all else None)
+    v = q = 0
+    if s["pe"] and s["peSec"]:
+        r = s["pe"] / s["peSec"]
+        v += clip((1.4 - r) / 0.8 * 15, 0, 15)                 # rẻ hơn trung vị ngành
+        v += clip((25 - s["pe"]) / 17 * 10, 0, 10)             # P/E tuyệt đối thấp
+    if s["roe"] is not None:
+        q += clip((s["roe"] - 5) / 20 * 12, 0, 12)             # ROE 5% -> 25%
+    if s["g"] is not None:
+        q += clip((s["g"] + 20) / 50 * 9, 0, 9)                # LN 4 quý: -20% -> +30%
+    if s["de"] is not None:
+        q += 2 if s["sec"] in FIN_SECTORS else clip((3 - s["de"]) / 2 * 4, 0, 4)
+    s["vScore"], s["qScore"] = round(v), round(q)
+    s["score"] = s["vScore"] + s["qScore"] + s["tScore"] + s["fScore"]
+
+eligible = [s for s in stocks if (s["adv20"] or 0) >= 10 and s["rsi"] and s["rsi"] < 72 and s["ma20"]
+            and s["p"] >= s["ma50"] * .97 and s["pe"] and s["pe"] < 40 and (s["roe"] or 0) > 5]
 picks = sorted(eligible, key=lambda s: -s["score"])[:10]
 for s in picks:
     lo = min(s["ma20"], s["p"]) * .985
     hi = max(s["p"] * 1.005, s["ma20"])
-    target = clip(max(s["hi3"], s["p"] * 1.08), s["p"] * 1.08, s["p"] * 1.2)
+    fair = s["eps"] * s["peSec"] if s.get("eps") and s["peSec"] else s["hi3"]
+    target = clip((max(s["hi3"], s["p"] * 1.08) + max(fair, s["p"])) / 2, s["p"] * 1.08, s["p"] * 1.25)
     s["zone"] = [round(lo, -1), round(hi, -1)]
     s["target"], s["stop"] = round(target, -1), round(lo * .93, -1)
+    s["fair"] = round(fair, -1) if fair else None
     why = []
+    if s["pe"] and s["peSec"] and s["pe"] < s["peSec"]:
+        why.append(f"P/E {s['pe']:.1f} thấp hơn trung vị ngành {s['peSec']:.1f}".replace(".", ","))
+    if s["roe"] and s["roe"] >= 15:
+        why.append(f"ROE {s['roe']:.0f}% – sinh lời tốt")
+    if s["g"] is not None and s["g"] > 5:
+        why.append(f"lợi nhuận 4 quý gần nhất tăng {s['g']:.0f}% so với hai quý trước")
     if s["p"] > s["ma20"] > s["ma50"]:
         why.append("xu hướng tăng: giá trên MA20 và MA20 trên MA50")
     elif s["p"] > s["ma50"]:
@@ -273,7 +320,7 @@ if fx:
                  f"{f2(foreign['net'],0)} tỷ đồng. Mua ròng mạnh nhất: {fb}. Bán ròng mạnh nhất: {fs}."})
 if picks:
     text.append({"h": "Mã đáng theo dõi", "p": "Bộ lọc kỹ thuật và dòng tiền chọn ra: " + ", ".join(p["s"] for p in picks)
-                 + ". Đây là kết quả lọc tự động, không xét định giá hay báo cáo tài chính."})
+                 + f". Bộ lọc chấm 4 trụ: định giá, cơ bản (báo cáo tài chính {FUND.get('period', '')}), kỹ thuật và dòng tiền."})
 
 dash = {
     "session": session, "updated": raw.get("fetchedAt"), "demo": bool(raw.get("demo")), "source": raw.get("source"),
@@ -281,6 +328,7 @@ dash = {
     "indices": indices, "stocks": sorted(stocks, key=lambda s: -(s["val"] or 0)), "sectors": sectors,
     "foreign": foreign, "picks": [s["s"] for s in picks], "text": text,
     "counts": {"up": up_n, "down": dn_n, "flat": len(stocks) - up_n - dn_n, "n": len(stocks)},
+    "fundPeriod": FUND.get("period"),
     "errors": raw.get("errors", [])[:30],
     "debug": raw.get("debug"),
 }
