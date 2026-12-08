@@ -107,6 +107,7 @@ for name, rows in raw["indices"].items():
         "r1w": rnd(ret(c, 5)), "r1m": rnd(ret(c, 21)), "r3m": rnd(ret(c, 63)), "r1y": rnd(ret(c, 250)),
         "hi52": rnd(max(r[2] for r in rows[-250:])), "lo52": rnd(min(r[3] for r in rows[-250:])),
         "volRatio": rnd(vol[-1] / (sum(vol[-21:-1]) / 20), 2) if len(vol) > 21 and sum(vol[-21:-1]) else None,
+        "volBasis": ((raw.get("volCheck") or {}).get(name) or {}).get("used"),
         "valueRaw": mi.get("grossTradeAmount"),
         "breadth": _breadth(mi) if mi else None,
         "series": [[r[0], rnd(r[1]), rnd(r[4]), rnd(r[3]), rnd(r[2]), int(r[5])] for r in rows[-260:]],
@@ -453,7 +454,7 @@ text = []
 p1 = (f"VN-Index {sgn(V['chg'])} {f2(V['chg'])} điểm ({pc(V['pct'])}) lên {f2(V['close'])} điểm."
       if V['chg'] >= 0 else f"VN-Index {sgn(V['chg'])} {f2(V['chg'])} điểm ({pc(V['pct'])}) xuống {f2(V['close'])} điểm.")
 if V.get("volRatio"):
-    p1 += (f" Khối lượng khớp bằng {f2(V['volRatio'] * 100, 0)}% trung bình 20 phiên"
+    p1 += (f" Khối lượng {'khớp lệnh' if (V.get('volBasis') or '').startswith('khớp') else 'giao dịch'} bằng {f2(V['volRatio'] * 100, 0)}% trung bình 20 phiên"
            + (", thanh khoản cải thiện." if V["volRatio"] > 1.1 else ", thanh khoản suy yếu." if V["volRatio"] < .9 else ", ở mức bình thường."))
 b = V.get("breadth") or {}
 if b.get("up") is not None:
@@ -683,6 +684,7 @@ dash = {
     "flow": flow, "intraday": intraday, "matching": matching, "deriv": deriv, "events": events[:60], "track": track,
     "errors": raw.get("errors", [])[:30],
     "debug": raw.get("debug"),
+    "volCheck": raw.get("volCheck"),
 }
 (DATA / "dashboard.json").write_text(json.dumps(dash, ensure_ascii=False, separators=(",", ":")), "utf-8")
 print(f"dashboard.json: phiên {session}, {len(stocks)} mã, {len(picks)} mã chọn lọc.")

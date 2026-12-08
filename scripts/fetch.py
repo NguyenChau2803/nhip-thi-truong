@@ -352,14 +352,34 @@ def main():
         try:
             rows = [r for r in ohlc("INDEX", name) if r[0] <= session]
             mi = market_index(name, session)
+            vol_today = float((mi or {}).get("totalVolumeTraded") or 0)
+            if name in ("VNINDEX", "VN30"):
+                out["intraday"][name] = [r[:5] + [r[5]] for r in ohlc("INDEX", name, "1", f, t)]
+                # Nến ngày của DNSE có gồm thoả thuận không? So nến ngày phiên trước với tổng nến 1 phút cùng phiên
+                # (nến phút chỉ có khớp lệnh). Nếu khớp nhau -> nến ngày chỉ là khớp lệnh, dùng tổng nến phút cho hôm nay.
+                try:
+                    prev = [r for r in rows if r[0] < session]
+                    if prev and out["intraday"][name]:
+                        pf, pt = day_range(prev[-1][0])
+                        m_prev = sum(r[5] or 0 for r in ohlc("INDEX", name, "1", pf, pt))
+                        m_today = sum(r[5] or 0 for r in out["intraday"][name])
+                        k = prev[-1][5] / m_prev if m_prev else None
+                        out.setdefault("volCheck", {})[name] = {"prevDay": prev[-1][0], "prevDaily": prev[-1][5],
+                                                                "prevMinuteSum": m_prev, "todayMinuteSum": m_today,
+                                                                "todayTotal": vol_today}
+                        if k and 0.95 <= k <= 1.05 and m_today:
+                            vol_today = m_today
+                            out["volCheck"][name]["used"] = "khớp lệnh (tổng nến phút)"
+                        else:
+                            out["volCheck"][name]["used"] = "totalVolumeTraded"
+                except Exception as e:
+                    errors.append(f"kiểm tra khối lượng {name}: {e}")
             if mi:
                 out["marketIndex"][name] = mi
                 v = float(mi["valueIndexes"])
                 append_bar(rows, [session, rows[-1][4] if rows else v, float(mi.get("highestValueIndexes") or v),
-                                  float(mi.get("lowestValueIndexes") or v), v, float(mi.get("totalVolumeTraded") or 0)])
+                                  float(mi.get("lowestValueIndexes") or v), v, vol_today])
             out["indices"][name] = rows
-            if name in ("VNINDEX", "VN30"):
-                out["intraday"][name] = [r[:5] + [r[5]] for r in ohlc("INDEX", name, "1", f, t)]
         except Exception as e:
             errors.append(f"chỉ số {name}: {e}")
     if not out["indices"].get("VNINDEX"):
