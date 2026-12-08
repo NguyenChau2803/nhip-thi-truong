@@ -123,20 +123,30 @@ def _ts(rec):
 
 
 # ---------------- ngày phiên ----------------
-def pick_session(wd_payload):
-    """Phiên gần nhất đã đóng cửa + danh sách các phiên trước đó (mới -> cũ)."""
-    days = sorted({d for d in (wd_payload or {}).get("workingDates", []) if isinstance(d, str)})
+def pick_session(wd_payload, vni_rows):
+    """Phiên gần nhất đã đóng cửa + các phiên trước đó (mới -> cũ).
+    working-dates của DNSE chỉ liệt kê các ngày giao dịch từ hôm nay trở đi, nên lịch sử lấy từ nến VN-Index."""
+    upcoming = {d for d in (wd_payload or {}).get("workingDates", []) if isinstance(d, str)}
     now = datetime.now(VN)
     today = now.strftime("%Y-%m-%d")
     closed = now.hour * 60 + now.minute >= 15 * 60 + 5
-    done = [d for d in days if d < today or (d == today and closed)]
-    if not done:                                     # dự phòng nếu API không trả lịch
-        d = now - timedelta(days=0 if closed else 1)
+    past = sorted({r[0] for r in vni_rows if r[0] < today}, reverse=True)
+    if today in upcoming and closed:
+        session = today
+    else:
+        # ngày làm việc gần nhất trước hôm nay; nến ngày của DNSE có thể chưa có, nên hỏi market-index để xác nhận
+        d = now - timedelta(days=1)
         while d.weekday() >= 5:
             d -= timedelta(days=1)
-        done = [d.strftime("%Y-%m-%d")]
-    done.sort(reverse=True)
-    return done[0], done
+        cand = d.strftime("%Y-%m-%d")
+        session = past[0] if past else cand
+        if cand > session:
+            try:
+                if market_index("VNINDEX", cand):
+                    session = cand
+            except Exception:
+                pass
+    return session, [session] + [d for d in past if d < session]
 
 
 def day_range(day):
@@ -285,7 +295,7 @@ def shape(x, depth=0):
 
 def probe():
     wd = check_connection()
-    session, _ = pick_session(wd)
+    session, _ = pick_session(wd, ohlc("INDEX", "VNINDEX"))
     f, t = day_range(session)
     print("Phiên gần nhất đã đóng:", session)
     for name, path, q in [
@@ -308,7 +318,7 @@ def main():
         return probe()
     t_start = time.time()
     wd = check_connection()
-    session, done_days = pick_session(wd)
+    session, done_days = pick_session(wd, ohlc("INDEX", "VNINDEX"))
     print(f"Phiên cần lấy: {session}", flush=True)
     DATA.mkdir(exist_ok=True)
     CACHE.mkdir(exist_ok=True)

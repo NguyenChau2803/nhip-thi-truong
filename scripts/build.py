@@ -442,7 +442,7 @@ if flow["n"]:
 if deriv:
     text.append({"h": "Phái sinh", "p": f"VN30F1M đóng cửa {f2(deriv['close'], 1)} điểm, "
                  f"{'cao' if deriv['basis'] >= 0 else 'thấp'} hơn VN30 {f2(deriv['basis'], 1)} điểm "
-                 f"({'basis dương – tâm lý ngắn hạn lạc quan' if deriv['basis'] > 0 else 'basis âm – giới đầu cơ phái sinh nghiêng về kịch bản giảm'})."})
+                 f"({'basis dương rõ – tâm lý ngắn hạn lạc quan' if deriv['basis'] >= 3 else 'basis âm rõ – giới đầu cơ phái sinh nghiêng về kịch bản giảm' if deriv['basis'] <= -3 else 'basis gần 0 – tâm lý phái sinh trung tính'})."})
 
 trend = []
 if V["ma20"] and V["ma50"]:
