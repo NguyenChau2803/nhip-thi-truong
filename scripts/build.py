@@ -262,7 +262,7 @@ for s in stocks:
     s["score"] = s["vScore"] + s["qScore"] + s["tScore"] + s["fScore"]
 
 eligible = [s for s in stocks if (s["adv20"] or 0) >= 10 and s["rsi"] and s["rsi"] < 72 and s["ma20"]
-            and s["p"] >= s["ma50"] * .97 and s["pe"] and s["pe"] < 40 and (s["roe"] or 0) > 5]
+            and s["ma50"] and s["p"] >= s["ma50"] * .97 and s["pe"] and s["pe"] < 40 and (s["roe"] or 0) > 5]
 picks = sorted(eligible, key=lambda s: -s["score"])[:10]
 for s in picks:
     lo = min(s["ma20"], s["p"]) * .985
@@ -325,8 +325,11 @@ adaily = []
 _sets = [set(k for k, v in fhist[d].items() if v.get("ab") is not None) for d in sorted(fhist)[-30:]]
 _sets = [x for x in _sets if len(x) >= 20]
 _core = set.intersection(*_sets) if _sets else set()
+_fsets = [set(k for k, v in fhist[d].items() if v.get("b") is not None) for d in sorted(fhist)[-60:]]
+_fsets = [x for x in _fsets if len(x) >= 20]
+_fcore = set.intersection(*_fsets) if _fsets else set()
 for d in sorted(fhist)[-60:]:
-    xs = [x for x in fhist[d].values() if x.get("b") is not None]
+    xs = [v for k, v in fhist[d].items() if v.get("b") is not None and k in _fcore]
     if xs:
         fdaily.append([d, rnd(sum(ty(x["b"] - x["s"]) for x in xs), 1), len(xs)])
     ys = [v for k, v in fhist[d].items() if v.get("ab") is not None and k in _core]
@@ -345,7 +348,8 @@ ax = [x for x in stocks if x["actv"] is not None]
 flow = {
     "n": len(ax),
     "net": rnd(sum(x["actv"] for x in ax), 0),
-    "ratio": rnd(st.mean([x["act"] for x in ax]), 1) if ax else None,
+    "ratio": (rnd(sum(x["act"] * (x["val"] or 0) for x in ax if x["act"] is not None) / sum((x["val"] or 0) for x in ax if x["act"] is not None), 1)
+              if ax and sum((x["val"] or 0) for x in ax if x["act"] is not None) else None),   # bình quân theo giá trị giao dịch
     "topBuy": [{"s": x["s"], "v": x["actv"], "a": x["act"]} for x in sorted(ax, key=lambda x: -x["actv"])[:12] if x["actv"] > 0],
     "topSell": [{"s": x["s"], "v": x["actv"], "a": x["act"]} for x in sorted(ax, key=lambda x: x["actv"])[:12] if x["actv"] < 0],
 }
@@ -489,8 +493,8 @@ if V.get("r1m") is not None:
 text.append({"h": "Xu hướng kỹ thuật", "p": " ".join(trend)})
 
 if sectors:
-    lead = ", ".join(f"{x['name']} ({pc(x['pct'],1)})" for x in sectors[:3])
-    lag = ", ".join(f"{x['name']} ({pc(x['pct'],1)})" for x in sectors[-3:][::-1])
+    lead = ", ".join(f"{x['name']} ({pc(x['pct'],1)})" for x in sectors[:3] if x["pct"] > 0) or "không có ngành nào tăng"
+    lag = ", ".join(f"{x['name']} ({pc(x['pct'],1)})" for x in sectors[-3:][::-1] if x["pct"] < 0) or "không có ngành nào giảm"
     text.append({"h": "Nhóm ngành", "p": f"Trong rổ {len(stocks)} mã theo dõi có {up_n} mã tăng và {dn_n} mã giảm. "
                  f"Nhóm dẫn dắt: {lead}. Nhóm kém nhất: {lag}."})
 if fx:
@@ -594,16 +598,23 @@ for x in picks:
         fn = ty(fh["b"] - fh["s"]) if fh.get("b") is not None else 0
         hist.append([dm(r[0]), rnd(r[4] * sc, 0), rnd(r[4] * sc * r[5] / 1e9, 1), rnd(fn, 1)])
     up_ = (x["target"] / x["p"] - 1) * 100
-    inzone = x["zone"][0] <= x["p"] <= x["zone"][1] * 1.01
-    if x["p"] >= x["ma20"] >= x["ma50"] and inzone:
+    rr = (x["target"] - x["p"]) / (x["p"] - x["stop"]) if x["p"] > x["stop"] else None   # tỷ lệ lời/lỗ
+    near20 = x["ma20"] * .97 <= x["p"] <= x["ma20"] * 1.02
+    if rr is not None and rr < 1.5:
+        v_, vt_ = "b", "Lời/lỗ chưa hấp dẫn"
+    elif x["ma20"] >= x["ma50"] and near20:
         v_, vt_ = "a", "Vùng mua"
-    elif (x["f20"] or 0) > 0 and x["p"] >= x["ma20"]:
+    elif (x["f20"] or 0) > 0 and x["p"] >= x["ma20"] and near20:
         v_, vt_ = "a", "Vùng mua theo dòng tiền"
     elif x["vScore"] >= 20:
         v_, vt_ = "b", "Tích lũy giá trị"
     else:
         v_, vt_ = "b", "Mua dần, chờ xác nhận"
     risks = []
+    if rr is not None and rr < 1.5:
+        risks.append(f"tỷ lệ lời/lỗ chỉ {fmt(rr, 1)} lần (mục tiêu so với cắt lỗ)")
+    if x.get("fair") and x["fair"] < x["p"]:
+        risks.append(f"giá đã cao hơn giá hợp lý theo định giá ngành ({fmt(x['fair'], 0)})")
     if x["p"] < x["ma50"]:
         risks.append(f"giá dưới MA50 ({fmt(x['ma50'], 0)})")
     if x["rsi"] and x["rsi"] < 40:
@@ -623,12 +634,12 @@ for x in picks:
         "sym": x["s"], "ex": x["ex"], "sector": x["sec"], "name": x["n"], "price": x["p"], "pe": x["pe"], "pb": x["pb"],
         "pe_med": x["peSec"], "pb_med": x.get("pbSec"), "roe": x["roe"], "g": x["g"], "sv": x["vScore"], "sq": x["qScore"], "st": x["tScore"],
         "sf": x["fScore"], "total": x["score"], "zone": x["zone"], "target": x["target"], "stop": x["stop"],
-        "up": rnd(up_, 1), "rsi": x["rsi"], "vs20": rnd((x["p"] / x["ma20"] - 1) * 100, 1),
+        "up": rnd(up_, 1), "rr": rnd(rr, 2) if rr is not None else None, "rsi": x["rsi"], "vs20": rnd((x["p"] / x["ma20"] - 1) * 100, 1),
         "vs50": rnd((x["p"] / x["ma50"] - 1) * 100, 1), "f20": x["f20"], "fdays": x["fdays"], "fn": x["fn"],
         "r1m": x["r1m"], "r3m": x["r3m"], "dd": rnd((x["p"] / x["hi3"] - 1) * 100, 1), "ma20": x["ma20"],
         "ma50": x["ma50"], "hi3m": x["hi3"], "lo3m": x["lo3"], "act20": x["act20"], "hist": hist,
         "auto": {"v": v_, "vt": vt_, "th": [w[0].upper() + w[1:] + "." for w in x["why"][:4]] or ["Điểm tổng hợp cao trong rổ theo dõi."],
-                 "rk": ("; ".join(risks[:3]) + ".").capitalize() if risks else "Theo dõi diễn biến chung của thị trường."},
+                 "rk": (lambda t: t[:1].upper() + t[1:])("; ".join(risks[:3]) + ".") if risks else "Theo dõi diễn biến chung của thị trường."},
     })
 
 # lời bình tự động (Claude ghi đè bằng analysis.json "narr" khi có)
@@ -646,7 +657,7 @@ narr = {
     "index_lead": f"Biểu đồ nến ngày kèm MA20/MA50 và khối lượng. Vùng hỗ trợ gần: {', '.join(fmt(x, 0) for x in levels['support'][-2:]) or '–'}; kháng cự gần: {', '.join(fmt(x, 0) for x in levels['resistance'][:2]) or '–'}.",
     "candle_note": f"{_trend} (MA20 {fmt(V['ma20'], 0)}, MA50 {fmt(V['ma50'], 0)}), RSI(14) {fmt(V['rsi'] or 0, 0)}. Đáy gần nhất trong 40 phiên là <b>{fmt(lo40[4], 0)}</b> ngày {dm(lo40[0])}.",
     "compare_note": "Trong 3 tháng: " + ", ".join(f"{NAMES_} {pc(indices[k]['r3m'] or 0, 1)}" for k, NAMES_ in (("VNINDEX", "VN-Index"), ("VN30", "VN30"), ("HNX", "HNX-Index"), ("UPCOM", "UPCoM")) if k in indices) + ".",
-    "monthly_note": f"Tháng gần nhất đã kết thúc: {monthly[-2][0] if len(monthly) > 1 else '–'} {pc(monthly[-2][1], 1) if len(monthly) > 1 else ''}. Từ đầu năm: {pc((vni[-1][4] / next(r[4] for r in vni if r[0][:4] == session[:4]) - 1) * 100, 1)} (tính từ phiên đầu năm có dữ liệu).",
+    "monthly_note": f"Tháng gần nhất đã kết thúc: {monthly[-2][0] if len(monthly) > 1 else '–'} {pc(monthly[-2][1], 1) if len(monthly) > 1 else ''}. Từ đầu năm: {pc((vni[-1][4] / ([r[4] for r in vni if r[0][:4] < session[:4]] or [r[4] for r in vni])[-1] - 1) * 100, 1)} (so với giá đóng cửa cuối năm trước).",
     "sector_title": (f"{sectors[0]['name']} dẫn dắt, {sectors[-1]['name']} yếu nhất" if sectors else "Ngành & độ rộng"),
     "sector_article": {"title": "Phân hóa giữa các nhóm ngành", "paras": [t["p"] for t in text if t["h"] == "Nhóm ngành"]},
     "stocks_title": "Ai dẫn dắt, ai kéo lùi",
