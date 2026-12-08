@@ -469,6 +469,7 @@ try{const r=await fetch('data/dashboard.json?v='+Date.now());if(!r.ok)throw new 
 catch(e){$('#loading').textContent='Chưa có dữ liệu (data/dashboard.json). Hãy chạy workflow cập nhật dữ liệu.';return;}
 $('#loading').remove();
 let AI=null;try{const r=await fetch('data/analysis.json?v='+Date.now());if(r.ok)AI=await r.json();}catch(e){}
+let WK=null;try{const r=await fetch('data/weekly.json?v='+Date.now());if(r.ok)WK=await r.json();}catch(e){}
 if(D.demo)$('#demo').hidden=false;
 const S=D.stocks,BY=Object.fromEntries(S.map(s=>[s.s,s])),I=D.indices,V=I.VNINDEX;
 const NAMES={VNINDEX:'VN-Index',VN30:'VN30',HNX:'HNX-Index',UPCOM:'UPCoM',HNX30:'HNX30'};
@@ -700,6 +701,7 @@ if(AI){const cur=AI.session===D.session;
  if(AI.sources&&AI.sources.length)L.push(`<div class="glass card reveal" style="margin-top:18px"><h3>Nguồn</h3><ul class="src">${AI.sources.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||x.u)}</a></li>`).join('')}</ul></div>`);
  $('#aiBlock').innerHTML=L.join('');
  $('#article').insertAdjacentHTML('beforebegin','<h3 style="margin:22px 0 10px">Số liệu tự động</h3>');}
+if(WK&&WK.headline){$('#aiBlock').insertAdjacentHTML('afterend',`<div class="glass article reveal" style="margin-top:18px"><div class="eyebrow">Tổng kết tuần · đến ${dmy(WK.week_end)}</div><h3 style="margin-top:6px">${esc(WK.headline)}</h3><p>${esc(WK.summary||'')}</p>${(WK.sections||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join('')}${WK.sources&&WK.sources.length?`<ul class="src">${WK.sources.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||x.u)}</a></li>`).join('')}</ul>`:''}</div>`);}
 $('#article').innerHTML=D.text.map((t,i)=>`<h3>${esc(t.h)}</h3><p class="${i===0?'dropcap':''}">${esc(t.p)}</p>`).join('')+
  `<div class="disclaimer">Văn bản được sinh tự động theo quy tắc từ số liệu phiên ${dmy(D.session)}, không phải khuyến nghị đầu tư.</div>`;
 if(D.errors&&D.errors.length)$('#errs').innerHTML=`<h3>Cảnh báo khi lấy dữ liệu (${D.errors.length})</h3><ul>${D.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`;
