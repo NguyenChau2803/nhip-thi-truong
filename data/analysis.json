@@ -1,0 +1,56 @@
+{
+ "session": "2026-12-08",
+ "written_at": "2026-12-08T22:35:00+07:00",
+ "mode": "daily",
+ "headline": "Bên bán áp đảo, VN-Index rơi về 1.643 điểm; khối ngoại và tự doanh cùng xả mạnh qua thoả thuận",
+ "summary": "VN-Index mất 14,84 điểm (−0,90%) xuống 1.642,96, đóng cửa thấp hơn cả MA20 (1.689) lẫn MA50 (1.717), RSI 36,7. Thanh khoản HOSE vọt lên 20.804 tỷ, nhưng gần một nửa (10.083 tỷ) là giao dịch thoả thuận, phần lớn ở MCH. Khớp lệnh thật sự chỉ khoảng 10.720 tỷ. Dòng tiền chủ động là tín hiệu đáng lo nhất: tỷ lệ mua chủ động của rổ 150 mã chỉ còn 37%, thấp nhất 10 phiên, cho thấy bên bán sẵn sàng đạp giá trong khi bên mua đứng chờ.",
+ "sections": [
+  {"h": "Dòng tiền", "p": "Áp lực bán lan rộng ở ngân hàng và chứng khoán: VCB giảm 3,93%, SSI, VCI, VIX, VND giảm 3–4,4% và cũng là nhóm bị bán chủ động ròng mạnh nhất. Ngành Dịch vụ tài chính bị rút khoảng 810 tỷ tiền chủ động. Ngược dòng, FPT tăng 1,27%, vừa được mua chủ động ròng vừa được khối ngoại mua ròng 223 tỷ; công nghệ là ngành duy nhất tăng rõ."},
+  {"h": "Khối ngoại và tự doanh", "p": "Khối ngoại bán ròng khoảng 2.000 tỷ, nhưng gần như toàn bộ đến từ MCH (khoảng 1.880 tỷ) qua các lệnh thoả thuận lớn; nếu bỏ MCH, khối ngoại chỉ bán ròng nhẹ. Tự doanh bán ròng đột biến gần 1.900 tỷ trên HOSE, tập trung ở GEE, MCH, GEX, chủ yếu cũng qua thoả thuận. Đây là các giao dịch tái cơ cấu sở hữu, ít mang tính tín hiệu thị trường, nhưng làm tâm lý nặng nề hơn."},
+  {"h": "Bối cảnh bên ngoài", "p": "Phố Wall giảm phiên thứ hai liên tiếp ngày 7/12 (S&P 500 −1,02%, Nasdaq −1,49%) do cổ phiếu công nghệ và chip suy yếu, VIX tăng lên trên 23. Thị trường toàn cầu đang chờ quyết định của Fed vào thứ Tư, với kỳ vọng tăng lãi suất. Tỷ giá USD/VND tại Vietcombank đi ngang ở 26.230 đồng (bán ra), đã hạ nhiệt so với 26.490 đồng hôm 3/12."},
+  {"h": "Đánh giá", "p": "Xu hướng ngắn hạn tiêu cực: chỉ số đã gãy vùng 1.650–1.660 và chỉ còn cách đáy cục bộ quanh 1.630–1.634 một khoảng ngắn. Thanh khoản khớp lệnh tăng khi giảm điểm là dấu hiệu bán ra thật, không chỉ là co hẹp giao dịch. Trước phiên Fed, giữ tỷ trọng thấp và chỉ quan sát nhóm có dòng tiền chủ động dương (công nghệ, một vài mã điện, dầu khí) là hợp lý hơn việc bắt đáy diện rộng."}
+ ],
+ "world": [
+  {"name": "S&P 500 (7/12)", "value": "7.222,54", "chg_pct": -1.02},
+  {"name": "Nasdaq Composite (7/12)", "value": "23.826,04", "chg_pct": -1.49},
+  {"name": "Dow Jones (7/12)", "value": "50.420,61", "chg_pct": -0.67},
+  {"name": "VIX (7/12)", "value": "23,26", "chg_pct": 7.34, "note": "Mức sợ hãi tăng trước cuộc họp Fed thứ Tư"}
+ ],
+ "macro": [
+  {"name": "USD/VND bán ra – Vietcombank", "value": "26.230", "chg_pct": 0.0, "note": "Đi ngang so với 7/12, thấp hơn đỉnh 26.490 ngày 3/12"},
+  {"name": "Fed", "value": "Họp thứ Tư 9/12", "chg_pct": null, "note": "Thị trường Mỹ kỳ vọng Fed tăng lãi suất"}
+ ],
+ "prop": {"text": "Tự doanh công ty chứng khoán bán ròng khoảng 1.870 tỷ trên HOSE, gấp hơn hai lần phiên trước. Bị bán mạnh nhất: GEE (khoảng 850 tỷ), MCH (708 tỷ), GEX (616 tỷ), chủ yếu qua thoả thuận; chiều mua nổi bật là KBC (hơn 500 tỷ)."},
+ "movers": [
+  {"s": "MCH", "why": "Giảm sàn 6,99% về 130.500 đồng sau hai phiên tăng. Có khoảng 4.170 tỷ cổ phiếu sang tay qua 13 lệnh thoả thuận; khối ngoại bán ròng gần 1.900 tỷ và tự doanh bán ròng hơn 700 tỷ tại mã này.", "src": [{"t": "Thời báo Tài chính", "u": "https://thoibaotaichinhvietnam.vn/khoi-ngoai-ban-rong-co-phieu-masan-consumer-thu-ve-gan-1-900-ty-dong-208174.html"}, {"t": "Người Quan sát", "u": "https://nguoiquansat.vn/hose-giao-dich-gan-31-000-ty-mot-ma-vn30-giam-san-voi-13-lenh-thoa-thuan-khung-332374.html"}]},
+  {"s": "VCB", "why": "Giảm 3,93%, là mã gây áp lực lớn nhất lên chỉ số; bị bán chủ động ròng khoảng 200 tỷ và khối ngoại bán ròng 60 tỷ, nằm trong làn sóng bán nhóm ngân hàng.", "src": [{"t": "Công luận", "u": "https://congluan.vn/chung-khoan-hom-nay-8122026-ap-luc-ban-tang-manh-vn-index-giam-gan-15-diem-post370378.html"}]},
+  {"s": "VCI", "why": "Dẫn đầu nhịp giảm của nhóm chứng khoán (−4,4%), cùng SSI, VIX, VND giảm hơn 3% khi thanh khoản chung chuyển sang thế bán.", "src": [{"t": "Vietnam.vn", "u": "https://www.vietnam.vn/chung-khoan-phien-8-12-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so"}]},
+  {"s": "FPT", "why": "Ngược dòng tăng 1,27%, dẫn đầu danh sách khối ngoại mua ròng (223 tỷ) và có dòng tiền mua chủ động ròng dương.", "src": [{"t": "Vietstock", "u": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-0812-tu-doanh-va-khoi-ngoai-ban-rong-hon-4-ngan-ty-dong-830-1522040.htm"}]},
+  {"s": "KLB", "why": "Tăng trần phiên thứ 9 liên tiếp, là điểm sáng hiếm hoi; mức tăng mang tính đầu cơ, rủi ro đảo chiều cao.", "src": [{"t": "Tiền Phong", "u": "https://tienphong.vn/hon-20000-ty-dong-do-vao-thi-truong-chung-khoan-post1901242.tpo"}]}
+ ],
+ "picks": [
+  {"s": "IDC", "verdict": "Giữ", "note": "Định giá rẻ so với ngành (P/E 8,2 so với 14,1), ROE 27%, khối ngoại mua ròng 119 tỷ trong 20 phiên, đứng giá trong phiên giảm. Chưa đối chiếu tin doanh nghiệp trong bản thử đầu tiên."},
+  {"s": "FRT", "verdict": "Cảnh báo", "note": "Cơ bản tốt (LN tăng mạnh, ROE 29%) nhưng P/E đã ngang trung vị ngành và giảm 3,2% trong phiên; chỉ nên chờ giá về đáy vùng theo dõi."},
+  {"s": "VNM", "verdict": "Giữ", "note": "P/E 10,1 thấp hơn ngành, ROE 35%, khối ngoại mua ròng 319 tỷ trong 20 phiên; nhóm tiêu dùng chịu áp lực từ MCH nên cần kiên nhẫn."},
+  {"s": "POW", "verdict": "Giữ", "note": "P/E 5,5, lợi nhuận 4 quý tăng mạnh, khối ngoại mua ròng 168 tỷ; nhưng tỷ lệ mua chủ động 20 phiên chỉ 44%, cần xác nhận dòng tiền."},
+  {"s": "ABB", "verdict": "Cảnh báo", "note": "Định giá rẻ và lợi nhuận tăng, nhưng thanh khoản mỏng, khối ngoại gần như không tham gia; ngân hàng là nhóm bị bán mạnh nhất phiên."},
+  {"s": "SAB", "verdict": "Giữ", "note": "Kỹ thuật tốt nhất nhóm (điểm kỹ thuật 24/25), mua chủ động 55% trong 20 phiên; lợi nhuận đi ngang nên tiềm năng tăng giới hạn."},
+  {"s": "TPB", "verdict": "Cảnh báo", "note": "P/E 4,6 rất rẻ nhưng nằm trong nhóm ngân hàng đang bị bán; chờ ngân hàng ngừng giảm rồi mới xem xét."},
+  {"s": "CTG", "verdict": "Loại", "note": "Điểm kỹ thuật chỉ 9/25, RSI 42 và mua chủ động 20 phiên 41%; trong bối cảnh ngân hàng bị bán, chưa có điểm vào."},
+  {"s": "PC1", "verdict": "Cảnh báo", "note": "Tăng 1,2% ngược thị trường nhưng khối ngoại bán ròng 20 phiên và lợi nhuận giảm nhẹ; điểm dòng tiền thấp (7/25)."},
+  {"s": "HDG", "verdict": "Loại", "note": "Giảm 4% trong phiên, thủng vùng theo dõi; điểm tổng thấp nhất danh sách, nên chờ ổn định lại."}
+ ],
+ "scenario": {
+  "levels": {"support": [1634.4, 1629.7, 1600], "resistance": [1650, 1689.2, 1706.2]},
+  "base": "Giằng co trong vùng 1.630–1.660 trước quyết định của Fed, thanh khoản khớp lệnh giảm dần.",
+  "bull": "Giữ được 1.630 và lấy lại 1.650 với mua chủ động trên 50%: có thể hồi về MA20 quanh 1.689.",
+  "bear": "Thủng 1.630 kèm bán chủ động tiếp tục áp đảo: rủi ro lùi về vùng 1.600, nhất là nếu Fed tăng lãi suất mạnh tay."
+ },
+ "sources": [
+  {"t": "Công luận – Chứng khoán hôm nay 8/12/2026", "u": "https://congluan.vn/chung-khoan-hom-nay-8122026-ap-luc-ban-tang-manh-vn-index-giam-gan-15-diem-post370378.html"},
+  {"t": "Vietstock – Theo dấu dòng tiền cá mập 08/12", "u": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-0812-tu-doanh-va-khoi-ngoai-ban-rong-hon-4-ngan-ty-dong-830-1522040.htm"},
+  {"t": "Người Quan sát – Tự doanh bán ròng gần 1.900 tỷ", "u": "https://nguoiquansat.vn/tu-doanh-ban-rong-dot-bien-gan-1-900-ty-dong-trong-phien-8-12-tap-trung-vao-nhom-gelex-332407.html"},
+  {"t": "Stock Market Watch – Market Digest 7/12/2026", "u": "https://stockmarketwatch.com/digest/2026-12-07"},
+  {"t": "SSI – tỷ giá Vietcombank", "u": "https://iboard.ssi.com.vn/analysis/market-overview"}
+ ]
+}
