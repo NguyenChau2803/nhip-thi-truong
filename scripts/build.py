@@ -298,11 +298,15 @@ sectors.sort(key=lambda x: -x["pct"])
 fx = [s for s in stocks if s["fnet"] is not None]
 fdaily = []
 adaily = []
+# cùng một rổ mã cho mọi phiên (giao của các phiên có dữ liệu) để tỷ lệ so sánh được
+_sets = [set(k for k, v in fhist[d].items() if v.get("ab") is not None) for d in sorted(fhist)[-30:]]
+_sets = [x for x in _sets if len(x) >= 20]
+_core = set.intersection(*_sets) if _sets else set()
 for d in sorted(fhist)[-30:]:
     xs = [x for x in fhist[d].values() if x.get("b") is not None]
     if xs:
         fdaily.append([d, rnd(sum(ty(x["b"] - x["s"]) for x in xs), 1), len(xs)])
-    ys = [x for x in fhist[d].values() if x.get("ab") is not None]
+    ys = [v for k, v in fhist[d].items() if v.get("ab") is not None and k in _core]
     if ys and sum(x["ab"] + x["as"] for x in ys):
         adaily.append([d, rnd(sum(x["ab"] for x in ys) / sum(x["ab"] + x["as"] for x in ys) * 100, 1), len(ys)])
 foreign = {
@@ -474,6 +478,41 @@ if fx:
 if picks:
     text.append({"h": "Mã đáng theo dõi", "p": "Bộ lọc kỹ thuật và dòng tiền chọn ra: " + ", ".join(p["s"] for p in picks)
                  + f". Bộ lọc chấm 4 trụ: định giá, cơ bản (báo cáo tài chính {FUND.get('period', '')}), kỹ thuật và dòng tiền."})
+
+# ---------- file tóm tắt cho AI (Phần 2) ----------
+def _lv(rows, n=60):
+    """Hỗ trợ/kháng cự đơn giản: đáy/đỉnh cục bộ trong n phiên gần nhất."""
+    r = rows[-n:]
+    lows = sorted({round(r[i][3], 1) for i in range(2, len(r) - 2) if r[i][3] == min(x[3] for x in r[i - 2:i + 3])})
+    highs = sorted({round(r[i][2], 1) for i in range(2, len(r) - 2) if r[i][2] == max(x[2] for x in r[i - 2:i + 3])})
+    c = r[-1][4]
+    return {"support": [x for x in lows if x < c][-3:], "resistance": [x for x in highs if x > c][:3]}
+
+
+_liq = [x for x in stocks if (x["val"] or 0) >= 20]
+brief = {
+    "session": session, "updated": raw.get("fetchedAt"),
+    "indices": {k: {kk: v.get(kk) for kk in ("close", "chg", "pct", "value", "ma20", "ma50", "rsi", "r1m", "volRatio")}
+                for k, v in indices.items()},
+    "breadthHOSE": V.get("breadth"), "matching": matching,
+    "levelsVNINDEX": _lv(vni), "deriv": deriv and {k: deriv[k] for k in ("close", "basis", "chg")},
+    "flow": {k: flow[k] for k in ("ratio", "net")} | {"topBuy": [x["s"] for x in flow["topBuy"][:6]],
+                                                       "topSell": [x["s"] for x in flow["topSell"][:6]]},
+    "actRatioDaily": adaily[-10:], "foreignDaily": [[d, v] for d, v, *_ in fdaily[-10:]],
+    "foreign": {"net": foreign["net"], "topBuy": [[x["s"], x["v"]] for x in foreign["topBuy"][:6]],
+                "topSell": [[x["s"], x["v"]] for x in foreign["topSell"][:6]]},
+    "sectorsBest": [[x["name"], x["pct"], x.get("actv")] for x in sectors[:4]],
+    "sectorsWorst": [[x["name"], x["pct"], x.get("actv")] for x in sectors[-4:]],
+    "gainers": [[x["s"], x["pct"], x["val"]] for x in sorted(_liq, key=lambda x: -(x["pct"] or 0))[:8]],
+    "losers": [[x["s"], x["pct"], x["val"]] for x in sorted(_liq, key=lambda x: (x["pct"] or 0))[:8]],
+    "picks": [{k: x.get(k) for k in ("s", "n", "sec", "p", "pct", "pe", "peSec", "roe", "g", "rsi", "act20", "f20",
+                                      "score", "vScore", "qScore", "tScore", "fScore", "zone", "target", "stop")}
+              for x in picks],
+    "eventsNext10d": [e for e in events if e["ex"] <= (datetime.strptime(session, "%Y-%m-%d") + timedelta(days=10)).strftime("%Y-%m-%d")][:15],
+    "track": {k: track[k] for k in ("h5", "h20")},
+    "fundPeriod": FUND.get("period"),
+}
+(DATA / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 dash = {
     "session": session, "updated": raw.get("fetchedAt"), "demo": bool(raw.get("demo")), "source": raw.get("source"),

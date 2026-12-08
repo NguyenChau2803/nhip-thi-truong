@@ -265,6 +265,15 @@ tbody tr{cursor:pointer}
 .pill.c{background:rgba(192,139,255,.16);color:var(--ceil)}.pill.f{background:rgba(53,208,240,.14);color:var(--floor)}
 .tp{display:inline-flex;gap:6px;align-items:center;margin:3px 12px 3px 0;cursor:pointer}.tp i{color:var(--t3);font-style:normal}
 #ov .grid{align-items:start}
+.ai-banner{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(106,168,255,.14),rgba(152,135,239,.10));border:1px solid rgba(106,168,255,.3);font-size:13.5px;color:#dbe4f7}
+.ai-banner a{color:#8fbaff;margin-left:6px}
+.vd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+.vd.g{background:rgba(47,210,122,.16);color:var(--up)}.vd.w{background:rgba(245,179,1,.16);color:var(--ref)}.vd.x{background:rgba(255,90,103,.16);color:var(--down)}
+.ai-note{border-color:rgba(106,168,255,.35)!important;background:rgba(106,168,255,.08)!important;margin-bottom:8px}.ai-note a,.mv a,.src a{color:#8fbaff;font-size:12px}
+.ml2{display:grid;grid-template-columns:1fr auto 70px;gap:10px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}.ml2n{font-size:12px;color:var(--t3);padding:2px 4px 6px}
+.movers{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}.mv{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--stroke);cursor:pointer}.mv p{font-size:13px;color:#cfd6e6;margin:6px 0}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}.scen div{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--stroke)}.scen p{font-size:13px;color:#cfd6e6;margin-top:6px}
+.src{margin:8px 0 0 18px;font-size:13px}
 </style>
 </head>
 <body>
@@ -298,6 +307,7 @@ tbody tr{cursor:pointer}
   <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
 </header>
 <div class="demo-banner" id="demo" hidden>DỮ LIỆU MẪU – số liệu giả lập để xem thử giao diện. Trang sẽ hiện dữ liệu thật sau lần chạy đầu tiên với key DNSE.</div>
+<div class="ai-banner" id="aiBanner" hidden></div>
 <div class="loading" id="loading">Đang tải dữ liệu…</div>
 
 <!-- ============ TỔNG QUAN ============ -->
@@ -403,7 +413,8 @@ tbody tr{cursor:pointer}
 
 <!-- ============ NHẬN ĐỊNH ============ -->
 <section class="pane" id="an">
-  <div class="pane-head"><div><div class="eyebrow">Nhận định</div><h2>Tóm tắt phiên</h2></div></div>
+  <div class="pane-head"><div><div class="eyebrow">Nhận định</div><h2 id="anTitle">Tóm tắt phiên</h2></div><p id="anMeta"></p></div>
+  <div id="aiBlock"></div>
   <div class="glass article reveal" id="article"></div>
 </section>
 
@@ -457,6 +468,7 @@ let D;
 try{const r=await fetch('data/dashboard.json?v='+Date.now());if(!r.ok)throw new Error(r.status);D=await r.json();}
 catch(e){$('#loading').textContent='Chưa có dữ liệu (data/dashboard.json). Hãy chạy workflow cập nhật dữ liệu.';return;}
 $('#loading').remove();
+let AI=null;try{const r=await fetch('data/analysis.json?v='+Date.now());if(r.ok)AI=await r.json();}catch(e){}
 if(D.demo)$('#demo').hidden=false;
 const S=D.stocks,BY=Object.fromEntries(S.map(s=>[s.s,s])),I=D.indices,V=I.VNINDEX;
 const NAMES={VNINDEX:'VN-Index',VN30:'VN30',HNX:'HNX-Index',UPCOM:'UPCoM',HNX30:'HNX30'};
@@ -596,9 +608,11 @@ else{
 }
 
 /* ===== MÃ ĐÁNG THEO DÕI ===== */
+const AIP=AI&&AI.session===D.session?Object.fromEntries((AI.picks||[]).map(x=>[x.s,x])):{};
+function verdict(sym){const v=AIP[sym];if(!v)return'';const k=v.verdict==='Giữ'?'g':v.verdict==='Loại'?'x':'w';return ` <span class="vd ${k}" title="${esc(v.note||'')}">${esc(v.verdict)}</span>`;}
 const P=D.picks.map(s=>BY[s]).filter(Boolean);
 $('#picks').innerHTML=P.length?P.map((s,i)=>{const R=26,L=2*Math.PI*R,f=s.score/100;const lo=s.zone[0],hi=s.zone[1],mn=Math.min(lo,s.stop)*0.99,mx=Math.max(hi,s.target)*1.01,X=v=>((v-mn)/(mx-mn)*100).toFixed(1)+'%';
- return `<div class="glass pick reveal" tabindex="0" data-s="${s.s}"><div class="ph"><div><div class="rank">#${i+1} · ${esc(s.sec)}</div><div class="tk2">${s.s}</div><div class="nm">${esc(s.n)}</div></div>
+ return `<div class="glass pick reveal" tabindex="0" data-s="${s.s}"><div class="ph"><div><div class="rank">#${i+1} · ${esc(s.sec)}${verdict(s.s)}</div><div class="tk2">${s.s}</div><div class="nm">${esc(s.n)}</div></div>
  <div class="ring"><svg width="62" height="62"><circle cx="31" cy="31" r="${R}" stroke="rgba(255,255,255,.08)" stroke-width="5" fill="none"/><circle cx="31" cy="31" r="${R}" stroke="url(#gr)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-f)}"/></svg><div class="rv">${s.score}<small>/100</small></div></div></div>
  <div class="chart mini" id="mini_${s.s}"></div>
  <div class="facts"><div>Giá<b>${vn(s.p)}</b></div><div>Phiên<b class="${cls(s.pct)}">${sgn(s.pct)}%</b></div><div>P/E · ngành<b>${vn(s.pe,1)} · ${vn(s.peSec,1)}</b></div><div>ROE<b>${vn(s.roe,1)}%</b></div><div>RSI<b>${vn(s.rsi,0)}</b></div><div>NN 20 phiên<b class="${cls(s.f20)}">${s.f20==null?'–':sgn(s.f20,0)+' tỷ'}</b></div></div>
@@ -672,6 +686,20 @@ $('#evTbl tbody').innerHTML=EV.length?EV.map(e=>`<tr data-s="${BY[e.s]?e.s:''}">
  <div class="sub" style="margin-top:8px">* chưa đủ 5 phiên, hiển thị lãi/lỗ đến phiên gần nhất.</div>`;})();
 
 /* ===== NHẬN ĐỊNH ===== */
+if(AI){const cur=AI.session===D.session;
+ $('#anTitle').textContent=AI.headline||'Nhận định phiên';
+ $('#anMeta').textContent=`Claude viết lúc ${AI.written_at?new Date(AI.written_at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'–'} · phiên ${dmy(AI.session)}`+(cur?'':' (chưa có bài cho phiên mới nhất)');
+ if(cur&&AI.headline){const bn=$('#aiBanner');bn.hidden=false;bn.innerHTML=`<b>Nhận định của Claude:</b> ${esc(AI.headline)} <a href="#an" onclick="document.querySelector('[data-t=an]').click();return false">Đọc tiếp →</a>`;}
+ const L=[];
+ if(AI.summary)L.push(`<div class="glass article reveal"><p class="dropcap">${esc(AI.summary)}</p>${(AI.sections||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join('')}</div>`);
+ const tbl=(rows,h)=>rows&&rows.length?`<div class="glass card reveal c6"><h3>${h}</h3><div class="mini-list" style="margin-top:8px">${rows.map(x=>`<div class="ml2"><span>${esc(x.name)}</span><span class="num">${esc(x.value??'')}</span><span class="num ${cls(x.chg_pct)}">${x.chg_pct==null?'':sgn(x.chg_pct)+'%'}</span></div>${x.note?`<div class="ml2n">${esc(x.note)}</div>`:''}`).join('')}</div></div>`:'';
+ L.push(`<div class="grid g12" style="margin-top:18px">${tbl(AI.world,'Thị trường thế giới')}${tbl(AI.macro,'Vĩ mô &amp; tỷ giá')}</div>`);
+ if(AI.prop&&AI.prop.text)L.push(`<div class="glass card reveal" style="margin-top:18px"><h3>Tự doanh công ty chứng khoán</h3><p style="margin-top:8px;color:#cfd6e6">${esc(AI.prop.text)}</p></div>`);
+ if(AI.movers&&AI.movers.length)L.push(`<div class="glass card reveal" style="margin-top:18px"><h3>Vì sao tăng / giảm</h3><div class="movers">${AI.movers.map(m=>{const st=BY[m.s];return `<div class="mv" data-s="${BY[m.s]?m.s:''}"><div><b class="sym">${esc(m.s)}</b> ${st?`<span class="num ${cls(st.pct)}">${sgn(st.pct)}%</span>`:''}</div><p>${esc(m.why)}</p>${(m.src||[]).map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||'Nguồn')}</a>`).join(' · ')}</div>`}).join('')}</div></div>`);
+ if(AI.scenario)L.push(`<div class="glass card reveal" style="margin-top:18px"><h3>Kịch bản phiên tới</h3>${AI.scenario.levels?`<div class="sub">Hỗ trợ ${(AI.scenario.levels.support||[]).map(v=>vn(v,1)).join(' · ')||'–'} | Kháng cự ${(AI.scenario.levels.resistance||[]).map(v=>vn(v,1)).join(' · ')||'–'}</div>`:''}<div class="scen">${[['Cơ sở','base',''],['Tích cực','bull','up'],['Tiêu cực','bear','down']].filter(x=>AI.scenario[x[1]]).map(([a,k,c])=>`<div><b class="${c}">${a}</b><p>${esc(AI.scenario[k])}</p></div>`).join('')}</div></div>`);
+ if(AI.sources&&AI.sources.length)L.push(`<div class="glass card reveal" style="margin-top:18px"><h3>Nguồn</h3><ul class="src">${AI.sources.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||x.u)}</a></li>`).join('')}</ul></div>`);
+ $('#aiBlock').innerHTML=L.join('');
+ $('#article').insertAdjacentHTML('beforebegin','<h3 style="margin:22px 0 10px">Số liệu tự động</h3>');}
 $('#article').innerHTML=D.text.map((t,i)=>`<h3>${esc(t.h)}</h3><p class="${i===0?'dropcap':''}">${esc(t.p)}</p>`).join('')+
  `<div class="disclaimer">Văn bản được sinh tự động theo quy tắc từ số liệu phiên ${dmy(D.session)}, không phải khuyến nghị đầu tư.</div>`;
 if(D.errors&&D.errors.length)$('#errs').innerHTML=`<h3>Cảnh báo khi lấy dữ liệu (${D.errors.length})</h3><ul>${D.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`;
@@ -681,7 +709,7 @@ function openDrawer(sym){const s=BY[sym];if(!s)return;const ip=D.picks.indexOf(s
  $('#dbody').innerHTML=`<div class="eyebrow">${esc(s.sec)} · ${s.ex}</div><h2 style="font-size:30px;letter-spacing:.01em">${s.s} <span class="num ${cls(s.pct)}" style="font-size:18px">${vn(s.p)} · ${sgn(s.pct)}%</span></h2><div style="color:var(--t2)">${esc(s.n)}</div>
  <div class="dgrid"><div class="glass card"><h3>Giá 60 phiên</h3><div class="sub">Đóng cửa, MA20${s.zone?', vùng theo dõi':''}</div><div class="chart" id="chDrawer"></div>${s.vp?`<h3 style="margin-top:16px">Khối lượng theo giá (phiên gần nhất)</h3><div class="sub">Mua chủ động · bán chủ động ở từng mức giá</div><div class="chart" id="chVP"></div>`:''}</div>
  <div><div class="metrics">${[['P/E',vn(s.pe,1)],['P/E ngành',vn(s.peSec,1)],['P/B',vn(s.pb,2)],['ROE',vn(s.roe,1)+'%'],['LN 4 quý',s.g==null?'–':sgn(s.g,1)+'%'],['Nợ/vốn',vn(s.de,2)+'×'],['MA20',vn(s.ma20)],['MA50',vn(s.ma50)],['RSI(14)',vn(s.rsi,1)],['Vị trí biên 3T',vn(s.pos)+'%'],['Đỉnh 3T',vn(s.hi3)],['Đáy 3T',vn(s.lo3)],['1 tuần',sgn(s.r1w,1)+'%'],['3 tháng',sgn(s.r3m,1)+'%'],['GTGD phiên',vn(s.val,1)+' tỷ'],['KL/TB20',vn(s.volr,2)+'×'],['NN phiên',s.fnet==null?'–':sgn(s.fnet,1)+' tỷ'],['Mua CĐ phiên',s.act==null?'–':vn(s.act,1)+'%'],['Mua CĐ 20 phiên',s.act20==null?'–':vn(s.act20,1)+'%'],['Tham chiếu phiên tới',vn(s.ref)],['Trần · Sàn',s.ceil?vn(s.ceil)+' · '+vn(s.floor):'–'],['Điểm',s.score+'/100']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>
- ${s.why&&s.why.length?`<h3 style="margin:16px 0 6px;font-size:15px">Lý do lọt bộ lọc${ip>=0?' (#'+(ip+1)+')':''}</h3><ul class="thesis" style="margin-left:18px;color:#cfd6e6;font-size:13.5px">${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+ ${AIP[s.s]?`<div class="risk ai-note"><b>Claude thẩm định: ${esc(AIP[s.s].verdict)}.</b> ${esc(AIP[s.s].note||'')}${(AIP[s.s].src||[]).map(x=>` <a href="${esc(x.u)}" target="_blank" rel="noopener">[${esc(x.t||'nguồn')}]</a>`).join('')}</div>`:''}${s.why&&s.why.length?`<h3 style="margin:16px 0 6px;font-size:15px">Lý do lọt bộ lọc${ip>=0?' (#'+(ip+1)+')':''}</h3><ul class="thesis" style="margin-left:18px;color:#cfd6e6;font-size:13.5px">${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
  ${s.fair?`<div class="risk" style="margin-bottom:8px">Giá hợp lý theo P/E ngành: <b>${vn(s.fair)}</b> (EPS 4 quý × P/E trung vị ngành).</div>`:''}${s.zone?`<div class="risk">Vùng theo dõi ${vn(s.zone[0])}–${vn(s.zone[1])} · mục tiêu ${vn(s.target)} (${sgn((s.target/s.p-1)*100,1)}%) · cắt lỗ ${vn(s.stop)} (${sgn((s.stop/s.p-1)*100,1)}%). Chỉ là mốc kỹ thuật tham khảo.</div>`:''}</div></div>`;
  $('#scrim').classList.add('on');$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
  setTimeout(()=>{if(charts.chDrawer){charts.chDrawer.dispose();delete charts.chDrawer;}const sp=s.spark,m=maArr(sp,20);
