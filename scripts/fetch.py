@@ -335,12 +335,18 @@ def main():
     except Exception as e:
         errors.append(f"danh sách mã HOSE: {e}")
     syms = sorted(set(syms) | {s["symbol"] for s in uni["stocks"]})
+    vn30 = []
+    try:
+        p_ = call("/market/instruments", {"indexName": "VN30", "limit": 50})
+        vn30 = sorted({r.get("symbol") for r in records(p_) if r.get("symbol")})
+    except Exception as e:
+        errors.append(f"danh sách VN30: {e}")
     print(f"Số mã: {len(syms)}", flush=True)
 
     # 2) Chỉ số: OHLC ngày + tổng hợp phiên + nến 1 phút trong phiên
     out = {"fetchedAt": datetime.now(VN).isoformat(timespec="seconds"), "session": session, "source": "DNSE OpenAPI",
            "indices": {}, "marketIndex": {}, "intraday": {}, "stocks": {}, "foreign": {}, "vp": {}, "secdef": {},
-           "deriv": {}, "events": [], "errors": errors}
+           "deriv": {}, "events": [], "vn30": vn30, "errors": errors}
     f, t = day_range(session)
     for name in uni["indices"]:
         try:

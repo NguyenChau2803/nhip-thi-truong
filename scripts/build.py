@@ -168,6 +168,8 @@ for sym, rows in raw["stocks"].items():
         "fnet": rnd(fnet, 1), "f20": rnd(sum(f20), 1) if f20 else None,
         "fdays": sum(1 for x in f20 if x > 0), "fn": len(f20),
         "spark": [rnd(x, 0) for x in c[-60:]],
+        "fb": rnd(ty(fval(f, "b")), 1) if f and fval(f, "b") is not None else 0,
+        "fs": rnd(ty(fval(f, "s")), 1) if f and fval(f, "s") is not None else 0,
         "act": rnd(act, 1), "actv": rnd(actv, 1), "act20": rnd(act20, 1), "an": len(a20), "flag": flag,
         "ref": rnd(sd["ref"] * scale, 0) if sd.get("ref") else None,
         "ceil": rnd(sd["ceil"] * scale, 0) if sd.get("ceil") else None,
@@ -302,7 +304,7 @@ adaily = []
 _sets = [set(k for k, v in fhist[d].items() if v.get("ab") is not None) for d in sorted(fhist)[-30:]]
 _sets = [x for x in _sets if len(x) >= 20]
 _core = set.intersection(*_sets) if _sets else set()
-for d in sorted(fhist)[-30:]:
+for d in sorted(fhist)[-60:]:
     xs = [x for x in fhist[d].values() if x.get("b") is not None]
     if xs:
         fdaily.append([d, rnd(sum(ty(x["b"] - x["s"]) for x in xs), 1), len(xs)])
@@ -514,6 +516,126 @@ brief = {
 }
 (DATA / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
+# ---------- dữ liệu cho bố cục kiểu báo cáo (v3) ----------
+def dm(d):
+    return d[8:10] + "/" + d[5:7]
+
+
+def fmt(x, k=2):
+    return f2(x, k)
+
+
+# độ rộng theo nhóm
+groups = []
+for nm, key in (("HOSE", "VNINDEX"), ("HNX", "HNX")):
+    b_ = (indices.get(key) or {}).get("breadth")
+    if b_:
+        groups.append([nm, b_["up"], b_["flat"], b_["down"]])
+_vn30 = set(raw.get("vn30") or [])
+if _vn30:
+    xs = [x for x in stocks if x["s"] in _vn30]
+    if xs:
+        groups.append(["VN30", sum(1 for x in xs if (x["pct"] or 0) > 0), sum(1 for x in xs if (x["pct"] or 0) == 0),
+                       sum(1 for x in xs if (x["pct"] or 0) < 0)])
+
+# hiệu suất theo tháng
+monthly = []
+_last = {}
+for r in vni:
+    _last[r[0][:7]] = r[4]
+_ms = sorted(_last)
+for i in range(1, len(_ms)):
+    monthly.append([_ms[i][5:7] + "/" + _ms[i][2:4], rnd((_last[_ms[i]] / _last[_ms[i - 1]] - 1) * 100, 2)])
+monthly = monthly[-13:]
+if monthly and session[:7] == _ms[-1] and int(session[8:10]) < 25:
+    monthly[-1][0] += "*"
+
+levels = _lv(vni)
+lo40 = min(vni[-40:], key=lambda r: r[4])
+
+# khối ngoại theo sàn (trong rổ theo dõi)
+fx_ex = []
+for exn in ("HOSE", "HNX", "UPCOM"):
+    xs = [x for x in stocks if x["ex"] == exn and (x["fb"] or x["fs"])]
+    if xs:
+        fx_ex.append([exn, rnd(sum(x["fb"] - x["fs"] for x in xs), 1)])
+fx_ex.append(["Tổng rổ theo dõi", foreign["net"]])
+
+# 10 mã: trường chi tiết cho thẻ + ngăn kéo
+_by = {x["s"]: x for x in stocks}
+picksX = []
+for x in picks:
+    rows = raw["stocks"][x["s"]]
+    sc = 1000 if st.median(r[4] for r in rows[-20:]) < 1000 else 1
+    hist = []
+    for r in rows[-60:]:
+        fh = (fhist.get(r[0]) or {}).get(x["s"]) or {}
+        fn = ty(fh["b"] - fh["s"]) if fh.get("b") is not None else 0
+        hist.append([dm(r[0]), rnd(r[4] * sc, 0), rnd(r[4] * sc * r[5] / 1e9, 1), rnd(fn, 1)])
+    up_ = (x["target"] / x["p"] - 1) * 100
+    inzone = x["zone"][0] <= x["p"] <= x["zone"][1] * 1.01
+    if x["p"] >= x["ma20"] >= x["ma50"] and inzone:
+        v_, vt_ = "a", "Vùng mua"
+    elif (x["f20"] or 0) > 0 and x["p"] >= x["ma20"]:
+        v_, vt_ = "a", "Vùng mua theo dòng tiền"
+    elif x["vScore"] >= 20:
+        v_, vt_ = "b", "Tích lũy giá trị"
+    else:
+        v_, vt_ = "b", "Mua dần, chờ xác nhận"
+    risks = []
+    if x["p"] < x["ma50"]:
+        risks.append(f"giá dưới MA50 ({fmt(x['ma50'], 0)})")
+    if x["rsi"] and x["rsi"] < 40:
+        risks.append(f"RSI {fmt(x['rsi'], 0)} – xu hướng còn yếu")
+    if x["f20"] is not None and x["f20"] < 0:
+        risks.append(f"khối ngoại bán ròng {fmt(-x['f20'], 0)} tỷ trong {x['fn']} phiên")
+    if x.get("de") and x["de"] > 2 and x["sec"] not in FIN_SECTORS:
+        risks.append(f"nợ phải trả gấp {fmt(x['de'], 1)} lần vốn chủ")
+    if x["g"] is not None and x["g"] < 0:
+        risks.append(f"lợi nhuận 4 quý giảm {fmt(-x['g'], 0)}% so với hai quý trước")
+    if x["pe"] and x["peSec"] and x["pe"] >= x["peSec"]:
+        risks.append("P/E không còn rẻ hơn ngành")
+    picksX.append({
+        "sym": x["s"], "ex": x["ex"], "sector": x["sec"], "name": x["n"], "price": x["p"], "pe": x["pe"], "pb": x["pb"],
+        "pe_med": x["peSec"], "roe": x["roe"], "g": x["g"], "sv": x["vScore"], "sq": x["qScore"], "st": x["tScore"],
+        "sf": x["fScore"], "total": x["score"], "zone": x["zone"], "target": x["target"], "stop": x["stop"],
+        "up": rnd(up_, 1), "rsi": x["rsi"], "vs20": rnd((x["p"] / x["ma20"] - 1) * 100, 1),
+        "vs50": rnd((x["p"] / x["ma50"] - 1) * 100, 1), "f20": x["f20"], "fdays": x["fdays"], "fn": x["fn"],
+        "r1m": x["r1m"], "r3m": x["r3m"], "dd": rnd((x["p"] / x["hi3"] - 1) * 100, 1), "ma20": x["ma20"],
+        "ma50": x["ma50"], "hi3m": x["hi3"], "lo3m": x["lo3"], "act20": x["act20"], "hist": hist,
+        "auto": {"v": v_, "vt": vt_, "th": [w[0].upper() + w[1:] + "." for w in x["why"][:4]] or ["Điểm tổng hợp cao trong rổ theo dõi."],
+                 "rk": ("; ".join(risks[:3]) + ".").capitalize() if risks else "Theo dõi diễn biến chung của thị trường."},
+    })
+
+# lời bình tự động (Claude ghi đè bằng analysis.json "narr" khi có)
+V30 = indices.get("VN30") or {}
+_pos = ("dưới" if V["close"] < V["ma20"] else "trên") if V["ma20"] else ""
+_trend = ("Chỉ số nằm dưới cả MA20 và MA50" if V["ma20"] and V["close"] < V["ma20"] and V["close"] < V["ma50"]
+          else "Chỉ số nằm trên cả MA20 và MA50" if V["ma20"] and V["close"] > V["ma20"] and V["close"] > V["ma50"]
+          else "Chỉ số giằng co giữa MA20 và MA50")
+narr = {
+    "hero_lead": text[0]["p"] if text else "",
+    "breadth_note": (f"HOSE có <b>{groups[0][1]} mã tăng, {groups[0][3]} mã giảm</b>." if groups else "")
+                    + (f" Rổ VN30 có {groups[-1][1]} mã tăng, {groups[-1][3]} mã giảm." if groups and groups[-1][0] == "VN30" else ""),
+    "article": {"title": "Diễn biến phiên " + dm(session) + "/" + session[:4], "paras": [t["p"] for t in text]},
+    "index_title": f"VN-Index {pc(V.get('r3m') or 0, 1)} trong 3 tháng",
+    "index_lead": f"Biểu đồ nến ngày kèm MA20/MA50 và khối lượng. Vùng hỗ trợ gần: {', '.join(fmt(x, 0) for x in levels['support'][-2:]) or '–'}; kháng cự gần: {', '.join(fmt(x, 0) for x in levels['resistance'][:2]) or '–'}.",
+    "candle_note": f"{_trend} (MA20 {fmt(V['ma20'], 0)}, MA50 {fmt(V['ma50'], 0)}), RSI(14) {fmt(V['rsi'] or 0, 0)}. Đáy gần nhất trong 40 phiên là <b>{fmt(lo40[4], 0)}</b> ngày {dm(lo40[0])}.",
+    "compare_note": "Trong 3 tháng: " + ", ".join(f"{NAMES_} {pc(indices[k]['r3m'] or 0, 1)}" for k, NAMES_ in (("VNINDEX", "VN-Index"), ("VN30", "VN30"), ("HNX", "HNX-Index"), ("UPCOM", "UPCoM")) if k in indices) + ".",
+    "monthly_note": f"Tháng gần nhất đã kết thúc: {monthly[-2][0] if len(monthly) > 1 else '–'} {pc(monthly[-2][1], 1) if len(monthly) > 1 else ''}. Từ đầu năm: {pc((vni[-1][4] / next(r[4] for r in vni if r[0][:4] == session[:4]) - 1) * 100, 1)} (tính từ phiên đầu năm có dữ liệu).",
+    "sector_title": (f"{sectors[0]['name']} dẫn dắt, {sectors[-1]['name']} yếu nhất" if sectors else "Ngành & độ rộng"),
+    "sector_article": {"title": "Phân hóa giữa các nhóm ngành", "paras": [t["p"] for t in text if t["h"] == "Nhóm ngành"]},
+    "stocks_title": "Ai dẫn dắt, ai kéo lùi",
+    "flow_title": ("Khối ngoại mua ròng" if foreign["net"] >= 0 else "Khối ngoại bán ròng") + f" {fmt(abs(foreign['net']), 0)} tỷ" + (f", mua chủ động {fmt(flow['ratio'], 0)}%" if flow.get("ratio") else ""),
+    "flow_lead": "Khối ngoại theo mã và theo sàn trong rổ theo dõi, cùng dòng tiền chủ động tính từ khớp lệnh.",
+    "fflow_note": "",
+    "flow_article": {"title": "Đọc dòng tiền", "paras": [t["p"] for t in text if t["h"] in ("Khối ngoại", "Dòng tiền chủ động")]},
+    "world_title": "Thế giới & vĩ mô",
+    "world_lead": "Phần này do Claude cập nhật mỗi tối từ SSI và báo chí.",
+    "picks_lead": f"Quét {len(stocks)} mã, chấm điểm theo 4 trụ cột: <b>định giá, cơ bản, kỹ thuật, dòng tiền</b> (mỗi trụ tối đa 25 điểm). Dùng báo cáo tài chính {FUND.get('period', '')}. Bấm vào từng mã để xem chi tiết.",
+    "picks_note": "",
+}
+
 dash = {
     "session": session, "updated": raw.get("fetchedAt"), "demo": bool(raw.get("demo")), "source": raw.get("source"),
     "built": datetime.now(VN).isoformat(timespec="seconds"),
@@ -521,6 +643,8 @@ dash = {
     "foreign": foreign, "picks": [s["s"] for s in picks], "text": text,
     "counts": {"up": up_n, "down": dn_n, "flat": len(stocks) - up_n - dn_n, "n": len(stocks)},
     "fundPeriod": FUND.get("period"),
+    "groups": groups, "monthly": monthly, "levels": levels, "lo40": [dm(lo40[0]), lo40[4]], "fxEx": fx_ex,
+    "picksX": picksX, "narr": narr,
     "flow": flow, "intraday": intraday, "matching": matching, "deriv": deriv, "events": events[:60], "track": track,
     "errors": raw.get("errors", [])[:30],
     "debug": raw.get("debug"),
