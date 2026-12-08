@@ -66,6 +66,14 @@ def clip(x, a, b):
 
 
 # ---------- chỉ số ----------
+def _breadth(mi):
+    g = lambda k: int(mi.get(k) or 0)
+    ce, fl = g("fluctuationUpperLimitIssueCount"), g("fluctuationLowerLimitIssueCount")
+    # DNSE đếm mã trần/sàn riêng với mã tăng/giảm -> cộng gộp để "tăng" bao gồm cả trần
+    return {"up": g("fluctuationUpIssueCount") + ce, "down": g("fluctuationDownIssueCount") + fl,
+            "flat": g("fluctuationSteadinessIssueCount"), "ceil": ce, "floor": fl}
+
+
 vni = raw["indices"]["VNINDEX"]
 session = vni[-1][0]
 indices = {}
@@ -76,7 +84,11 @@ for name, rows in raw["indices"].items():
     mi = raw.get("marketIndex", {}).get(name, {})
     last, prev = c[-1], c[-2]
     if mi.get("valueIndexes") and str(rows[-1][0]) == session:
-        last = float(mi["valueIndexes"]); prev = float(mi.get("priorValueIndexes") or prev)
+        last = float(mi["valueIndexes"])
+        if mi.get("priorValueIndexes"):
+            prev = float(mi["priorValueIndexes"])
+        elif mi.get("changedValue") is not None:
+            prev = last - float(mi["changedValue"])
     vol = [r[5] for r in rows]
     indices[name] = {
         "close": rnd(last), "chg": rnd(last - prev), "pct": rnd((last / prev - 1) * 100),
@@ -85,9 +97,7 @@ for name, rows in raw["indices"].items():
         "hi52": rnd(max(r[2] for r in rows[-250:])), "lo52": rnd(min(r[3] for r in rows[-250:])),
         "volRatio": rnd(vol[-1] / (sum(vol[-21:-1]) / 20), 2) if len(vol) > 21 and sum(vol[-21:-1]) else None,
         "valueRaw": mi.get("grossTradeAmount"),
-        "breadth": {k: mi.get(f) for k, f in (("up", "fluctuationUpIssueCount"), ("down", "fluctuationDownIssueCount"),
-                                               ("flat", "fluctuationSteadinessIssueCount"), ("ceil", "fluctuationUpperLimitIssueCount"),
-                                               ("floor", "fluctuationLowerLimitIssueCount"))} if mi else None,
+        "breadth": _breadth(mi) if mi else None,
         "series": [[r[0], rnd(r[1]), rnd(r[4]), rnd(r[3]), rnd(r[2]), int(r[5])] for r in rows[-260:]],
         "date": rows[-1][0],
     }
@@ -96,11 +106,12 @@ for name, rows in raw["indices"].items():
 dates_f = sorted(fhist)[-20:]
 _univ_val = sum(r[-1][4] * (1000 if r[-1][4] < 1000 else 1) * r[-1][5] for r in raw["stocks"].values() if r and r[-1][0] == session)
 _fx_tot = sum((f.get("buyVal") or 0) + (f.get("sellVal") or 0) for f in raw.get("foreign", {}).values())
-FX_K = calib(_fx_tot, _univ_val, 0.15)
+FX_K = 1  # DNSE trả tiền khối ngoại theo đồng
 for _n, _x in indices.items():
     _v = _x.pop("valueRaw", None)
-    _x["value"] = rnd(_v * calib(_v, _univ_val, 1.0) / 1e9, 0) if _v and _n in ("VNINDEX", "VN30") else (
-        rnd(_v * calib(_v, _univ_val, 0.08) / 1e9, 0) if _v else None)
+    # DNSE trả grossTradeAmount của chỉ số theo đơn vị tỷ đồng (VD 20803,68); dữ liệu mẫu theo đồng
+    _x["value"] = rnd(_v if _v and _v < 1e7 else (_v / 1e9 if _v else None), 0)
+
 stocks = []
 for sym, rows in raw["stocks"].items():
     if len(rows) < 30 or rows[-1][0] != session:

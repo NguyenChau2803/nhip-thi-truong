@@ -126,7 +126,7 @@ def records(payload):
     if isinstance(payload, list):
         return [x for x in payload if isinstance(x, dict)]
     if isinstance(payload, dict):
-        for k in ("data", "items", "content", "records", "result", "foreignTradings",
+        for k in ("foreigners", "marketIndices", "prices", "data", "items", "content", "records", "result", "foreignTradings",
                   "marketIndexes", "marketIndex", "trades", "quotes"):
             v = payload.get(k)
             if isinstance(v, list):
@@ -157,49 +157,68 @@ def ohlc(kind, symbol, days=HISTORY_DAYS):
 
 
 def _ts(rec):
-    for k in ("transactTime", "time", "tradingDate", "date", "createdAt"):
+    for k in ("transactionTime", "transactTime", "time", "tradingDate", "date", "createdAt"):
         if rec.get(k):
             return str(rec[k])
     return ""
 
 
+def _today_range():
+    now = int(time.time())
+    d0 = int(datetime.now(VN).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    return d0, now
+
+
 def market_index(name):
-    for q in ({"limit": 20, "order": "DESC"}, {"limit": 20}, None):
-        try:
-            recs = records(call(f"/price/{name}/market-index", q))
-            if recs:
-                return max(recs, key=_ts)
-        except DnseError as e:
-            last = e
-    return None
+    """Bản ghi tổng hợp mới nhất trong ngày: điểm, thanh khoản (tỷ đồng), số mã tăng/giảm."""
+    d0, now = _today_range()
+    recs = records(call(f"/price/{name}/market-index", {"from": d0, "to": now}))
+    recs = [r for r in recs if r.get("valueIndexes")]
+    return max(recs, key=_ts) if recs else None
 
 
 def foreign(symbol):
-    for q in ({"boardId": "G1", "limit": 50, "order": "DESC"}, {"boardId": "G1", "limit": 50}, None):
-        try:
-            recs = records(call(f"/price/{symbol}/foreign-trading", q))
-        except DnseError:
-            continue
-        if not recs:
-            continue
-        # số liệu trong ngày là luỹ kế -> lấy bản ghi lớn nhất cho mỗi loại NĐT, rồi cộng lại
-        best = {}
-        for r in recs:
-            code = r.get("foreignInvestorTypeCode", "_")
-            tot = (r.get("totalBuyTradedAmount") or 0) + (r.get("totalSellTradedAmount") or 0)
-            if code not in best or tot > best[code][0] or (tot == best[code][0] and _ts(r) > _ts(best[code][1])):
-                best[code] = (tot, r)
-        rs = [v[1] for v in best.values()]
-        return {
-            "time": max(_ts(r) for r in rs),
-            "buyVol": sum(r.get("totalBuyVolume") or 0 for r in rs),
-            "sellVol": sum(r.get("totalSellVolume") or 0 for r in rs),
-            "buyVal": sum(r.get("totalBuyTradedAmount") or 0 for r in rs),
-            "sellVal": sum(r.get("totalSellTradedAmount") or 0 for r in rs),
-            "room": min((r.get("foreignerBuyPossibleQuantity") for r in rs
-                         if r.get("foreignerBuyPossibleQuantity") is not None), default=None),
-        }
-    return None
+    """Khối ngoại trong ngày: lấy số luỹ kế (total*) ở bản ghi mới nhất."""
+    d0, now = _today_range()
+    recs = records(call(f"/price/{symbol}/foreign-trading", {"from": d0, "to": now}))
+    recs = [r for r in recs if r.get("totalBuyTradedAmount") is not None]
+    if not recs:
+        return None
+    r = max(recs, key=lambda x: (_ts(x), (x.get("totalBuyTradedAmount") or 0) + (x.get("totalSellTradedAmount") or 0)))
+    return {"time": _ts(r), "buyVol": r.get("totalBuyVolume") or 0, "sellVol": r.get("totalSellVolume") or 0,
+            "buyVal": r.get("totalBuyTradedAmount") or 0, "sellVal": r.get("totalSellTradedAmount") or 0,
+            "room": r.get("foreignerBuyPossibleQuantity")}
+
+
+def latest_bar(symbol):
+    """Nến hôm nay dựng từ lệnh khớp cuối (DNSE chưa đưa nến ngày vào /price/ohlc ngay sau phiên)."""
+    recs = records(call(f"/price/{symbol}/trades/latest"))
+    recs = [r for r in recs if r.get("matchPrice")]
+    if not recs:
+        return None
+    g1 = [r for r in recs if r.get("boardId") == "G1"] or recs
+    r = max(g1, key=lambda x: x.get("totalVolumeTraded") or 0)
+    day = _ts(r)[:10]
+    if len(day) != 10:
+        return None
+    c = float(r["matchPrice"])
+    vol = float(r.get("totalVolumeTraded") or 0)
+    if r.get("grossTradeAmount") and r.get("avgPrice"):      # tỷ đồng / nghìn đồng -> cổ phiếu
+        vol = float(r["grossTradeAmount"]) * 1e9 / (float(r["avgPrice"]) * 1000)
+    return [day, float(r.get("openPrice") or c), float(r.get("highestPrice") or c), float(r.get("lowestPrice") or c),
+            c, vol]
+
+
+def append_today(rows, bar):
+    if bar and rows and bar[0] > rows[-1][0]:
+        import math, statistics
+        ref = statistics.median([r[5] for r in rows[-20:] if r[5]] or [0])
+        if ref and bar[5]:
+            k = round(math.log10(ref / bar[5]))           # khớp đơn vị khối lượng với nến lịch sử
+            if abs(k) >= 1:
+                bar[5] *= 10 ** k
+        rows.append(bar)
+    return rows
 
 
 def shape(x, depth=0):
@@ -250,6 +269,11 @@ def main():
             mi = market_index(name)
             if mi:
                 out["marketIndex"][name] = mi
+                rows = out["indices"].get(name)
+                if rows:
+                    v = float(mi["valueIndexes"])
+                    append_today(rows, [_ts(mi)[:10], rows[-1][4], float(mi.get("highestValueIndexes") or v),
+                                        float(mi.get("lowestValueIndexes") or v), v, float(mi.get("totalVolumeTraded") or 0)])
         except Exception as e:
             out["errors"].append(f"{name} market-index: {e}")
 
@@ -260,6 +284,11 @@ def main():
         except Exception as e:
             out["errors"].append(f"{sym} OHLC: {e}")
         try:
+            if out["stocks"].get(sym):
+                append_today(out["stocks"][sym], latest_bar(sym))
+        except Exception as e:
+            out["errors"].append(f"{sym} giá cuối phiên: {e}")
+        try:
             f = foreign(sym)
             if f:
                 out["foreign"][sym] = f
@@ -268,10 +297,11 @@ def main():
         if i % 10 == 0:
             print(f"  … {i}/{len(syms)} mã", flush=True)
 
-    try:
-        out["debug"] = diagnose()
-    except Exception as e:
-        out["debug"] = {"error": str(e)[:300]}
+    if os.getenv("DNSE_DIAG"):
+        try:
+            out["debug"] = diagnose()
+        except Exception as e:
+            out["debug"] = {"error": str(e)[:300]}
 
     if not out["indices"].get("VNINDEX"):
         sys.exit("Không lấy được VNINDEX – dừng để không ghi đè dữ liệu cũ.\n" + "\n".join(out["errors"][:10]))
