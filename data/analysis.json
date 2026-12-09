@@ -1,132 +1,168 @@
 {
- "session": "2026-12-08",
- "written_at": "2026-12-09T20:55:00+07:00",
+ "session": "2026-12-09",
+ "written_at": "2026-12-09T22:30:00+07:00",
  "mode": "daily",
- "headline": "Bên bán áp đảo, VN-Index rơi về 1.642,96 điểm; MCH và nhóm tài chính kéo thị trường đi xuống trước phiên Fed",
- "summary": "VN-Index mất 14,84 điểm (−0,90%) xuống <b>1.642,96</b>, đóng cửa dưới cả MA20 (1.689) và MA50 (1.717), RSI còn 36,7. Thanh khoản HOSE đạt 20.804 tỷ đồng nhưng gần một nửa (10.083 tỷ) là giao dịch thoả thuận, chủ yếu ở MCH; khớp lệnh khoảng 10.720 tỷ. Độ rộng nghiêng hẳn về bên bán với 239 mã giảm so với 82 mã tăng. Nhóm ngân hàng và chứng khoán là áp lực chính, trong khi FPT, GAS, MSB đi ngược dòng. Tỷ lệ mua chủ động của rổ 150 mã chỉ còn 37%, thấp nhất 10 phiên, cho thấy bên bán đang chủ động hơn hẳn.",
+ "headline": "VN-Index bật tăng 29 điểm lên 1.671,98 nhờ nhóm Vingroup, chứng khoán và ngân hàng; khối ngoại quay lại mua ròng",
+ "summary": "VN-Index tăng 29,02 điểm (<b>+1,77%</b>) lên 1.671,98, lấy lại toàn bộ mức giảm của phiên trước, dù trong phiên có lúc lùi về quanh 1.632. Lực mua tập trung vào buổi chiều, độ rộng nghiêng hẳn về bên mua với 214 mã tăng, 113 mã giảm. Giá trị giao dịch HOSE 14.372 tỷ, trong đó khớp lệnh khoảng 10.650 tỷ, gần bằng phiên trước. Tỷ lệ mua chủ động của rổ 150 mã hồi lên 53,7% từ mức 37%, và khối ngoại mua ròng khoảng 437 tỷ trên toàn thị trường. Tuy vậy, chỉ số vẫn nằm dưới MA20 (1.685) và MA50 (1.715), nên đây mới là nhịp hồi trong xu hướng giảm.",
  "sections": [
   {
    "h": "Dòng tiền",
-   "p": "Dòng tiền chủ động bị rút ròng khoảng <b>2.464 tỷ đồng</b>, tập trung ở SSI, VCB, VIX, HPG, VHM, GEX. Ngành Dịch vụ tài chính giảm 3,08% và bị bán chủ động ròng khoảng 810 tỷ; Tài nguyên cơ bản giảm 2,74%. Công nghệ thông tin là ngành duy nhất tăng rõ (+1,27%) nhờ FPT."
+   "p": "Dòng tiền chủ động vào ròng khoảng <b>780 tỷ đồng</b>, tập trung ở VIC, VHM, VIX, SHS, ORS, SHB. Dịch vụ tài chính tăng 4,76% và Bất động sản tăng 3,1%, hút ròng chủ động lần lượt 444 tỷ và 425 tỷ. Ngược lại, Dầu khí (−1,09%) và Công nghệ (−1,05%) bị bán chủ động ròng."
   },
   {
    "h": "Khối ngoại và tự doanh",
-   "p": "Khối ngoại bán ròng khoảng 1.990 tỷ đồng trên HOSE, trong đó riêng MCH bị bán ròng 1.881 tỷ qua thoả thuận; bỏ MCH ra thì lực bán của khối ngoại không lớn. Tự doanh CTCK bán ròng khoảng 1.870 tỷ trên HOSE, phần lớn ở GEE, MCH, GEX qua thoả thuận. Đây chủ yếu là các giao dịch tái cơ cấu sở hữu nhưng vẫn làm tâm lý nặng nề hơn."
+   "p": "Khối ngoại mua ròng khoảng 437 tỷ đồng toàn thị trường, trong đó HOSE khoảng 405 tỷ, HNX khoảng 30 tỷ. Mua mạnh nhất là VIC (167 tỷ), FPT (101 tỷ), VHM (43 tỷ); bán ròng nhiều nhất là HDB (59 tỷ), CTG (40 tỷ), BSR (35 tỷ). Theo Vietstock, tự doanh CTCK cũng đảo chiều mua ròng, nhưng tôi chưa xác minh được số liệu chi tiết."
   },
   {
    "h": "Bối cảnh bên ngoài",
-   "p": "Phố Wall giảm mạnh ngày 7/12 (S&P 500 −1,0%, Nasdaq −1,5%) vì Nvidia và Tesla, rồi hồi nhẹ ngày 8/12 (S&P 500 khoảng +0,5%). Thị trường Mỹ gần như chắc chắn Fed <b>tăng 0,25 điểm %</b> lãi suất trong quyết định đêm 9/12 (giờ Mỹ). Tỷ giá USD bán ra tại Vietcombank hạ về 26.200 đồng ngày 9/12."
+   "p": "Phố Wall hồi nhẹ ngày 8/12 (S&P 500 +0,5%, Nasdaq +0,8%, Dow +0,6%), nhưng chứng khoán châu Á ngày 9/12 chủ yếu giảm (Nikkei −1,1%, KOSPI −1,3%) vì lo ngại cổ phiếu AI. Fed được dự báo <b>tăng lãi suất 0,25 điểm %</b> trong đêm 9/12 (giờ Việt Nam là rạng sáng 10/12). VN-Index đi ngược khu vực."
   },
   {
    "h": "Đánh giá",
-   "p": "Xu hướng ngắn hạn tiêu cực: chỉ số đã thủng vùng 1.650–1.660 và chỉ còn cách vùng hỗ trợ 1.630–1.634 một khoảng ngắn. Thanh khoản khớp lệnh tăng khi giảm điểm là dấu hiệu bán thật. Trước quyết định của Fed, người mới nên giữ tỷ trọng thấp, không bắt đáy diện rộng và chỉ theo dõi nhóm còn dòng tiền chủ động dương."
+   "p": "Phiên hồi có chất lượng khá: độ rộng tốt, mua chủ động trở lại trên 50%, khối ngoại mua ròng. Tuy vậy, thanh khoản khớp lệnh không tăng so với phiên giảm trước đó, và kháng cự 1.685–1.700 (MA20) ở rất gần. Người mới nên chờ kết quả họp Fed và phản ứng của thị trường ở vùng 1.685–1.700 trước khi tăng tỷ trọng."
   }
  ],
  "narr": {
-  "hero_lead": "VN-Index giảm 0,90% và đóng cửa dưới cả MA20 lẫn MA50. Thanh khoản phình to vì thoả thuận MCH, nhưng khớp lệnh cũng tăng trong khi bên bán chủ động áp đảo.",
+  "hero_lead": "VN-Index tăng 1,77%, xoá trọn mức giảm của phiên 8/12 nhờ VIC, VHM, VCB và VPL. Chỉ số vẫn dưới MA20, nên đây là nhịp hồi cần được xác nhận thêm.",
   "highlights": [
    [
-    "📉",
-    "rgba(255,90,103,.14)",
-    "Thủng MA20 và MA50",
-    "VN-Index đóng cửa 1.642,96, thấp hơn MA20 (1.689) và MA50 (1.717); RSI 36,7 nghiêng về vùng yếu."
-   ],
-   [
-    "🏦",
-    "rgba(255,90,103,.14)",
-    "Tài chính đè chỉ số",
-    "VCB giảm 3,9%, VCI giảm 4,4%, SSI và VIX giảm khoảng 3%; ngành Dịch vụ tài chính giảm 3,08%."
-   ],
-   [
-    "🔁",
-    "rgba(152,135,239,.16)",
-    "MCH sang tay lớn",
-    "MCH giảm sàn 6,99%, khối ngoại bán ròng 1.881 tỷ qua thoả thuận — gần như toàn bộ lượng bán ròng của khối ngoại trên HOSE."
-   ],
-   [
-    "💻",
+    "🚀",
     "rgba(47,210,122,.14)",
-    "FPT ngược dòng",
-    "FPT tăng 1,27%, được khối ngoại mua ròng 223 tỷ và là mã giao dịch nhiều nhất thị trường."
+    "Hồi phục mạnh",
+    "VN-Index +29,02 điểm lên 1.671,98; 214 mã tăng so với 113 mã giảm trên HOSE."
+   ],
+   [
+    "🏢",
+    "rgba(47,210,122,.14)",
+    "Vingroup dẫn dắt",
+    "VHM +5,77%, VIC +2,73%; nhóm VIC, VHM, VCB, VPL đóng góp hơn 20 điểm cho chỉ số."
+   ],
+   [
+    "📈",
+    "rgba(47,210,122,.14)",
+    "Chứng khoán bứt phá",
+    "CTS, ORS +6,77%, VIX +6,14%, SHS +5,93%, VND +5,79%; ngành Dịch vụ tài chính +4,76%."
+   ],
+   [
+    "🌏",
+    "rgba(51,140,237,.16)",
+    "Khối ngoại quay lại",
+    "Mua ròng khoảng 437 tỷ toàn thị trường, tập trung VIC và FPT, sau phiên bán ròng hơn 2.100 tỷ."
+   ],
+   [
+    "⛽",
+    "rgba(255,90,103,.14)",
+    "Dầu khí đi lùi",
+    "GAS −2,47%, PVD −2,33%, BSR −1,78%; ngành Dầu khí giảm 1,09%."
    ],
    [
     "🧭",
-    "rgba(51,140,237,.16)",
+    "rgba(245,179,1,.14)",
     "Chờ Fed",
-    "Thị trường Mỹ định giá gần như chắc chắn Fed tăng lãi suất 0,25 điểm % ngày 9/12."
+    "Fed được dự báo tăng lãi suất 0,25 điểm % trong đêm 9/12 (giờ Mỹ)."
    ]
   ],
-  "breadth_note": "Trên HOSE có 239 mã giảm, 82 mã tăng, 43 mã đứng giá; số mã giảm gần gấp 3 số mã tăng. 9 mã tăng trần, 8 mã giảm sàn.",
-  "index_title": "VN-Index thủng hai đường trung bình",
-  "index_lead": "Chỉ số giảm 14,84 điểm, mất 4,78% trong 1 tháng. Thanh khoản cao hơn trung bình khoảng 25% trong phiên giảm là tín hiệu bất lợi.",
-  "candle_note": "VN-Index nằm dưới MA20 (1.689,07) và MA50 (1.717,45); RSI 36,7 chưa vào vùng quá bán (dưới 30). Hỗ trợ gần là <b>1.634,4</b> và <b>1.629,7</b>; kháng cự 1.689,2 rồi 1.706,2. Hợp đồng phái sinh tháng đóng cửa 1.749,9, gần sát VN30 (basis +0,2), cho thấy bên phái sinh chưa kỳ vọng hồi mạnh.",
-  "compare_note": "HNX giảm mạnh nhất (−1,38%) với RSI chỉ 21,8, vùng quá bán sâu. VN30 −0,99%, VN-Index −0,90%, UPCoM −0,62%. Áp lực tập trung ở nhóm vốn hoá lớn và cổ phiếu HNX.",
-  "monthly_note": "Trong 1 tháng, HNX mất 12,99%, VN30 mất 5,24%, VN-Index mất 4,78%, UPCoM chỉ mất 1,89%. Nhịp điều chỉnh đã kéo dài và lan rộng, nhưng chưa có dấu hiệu tạo đáy.",
-  "sector_title": "Tài chính bị bán, công nghệ giữ nhịp",
+  "breadth_note": "HOSE có 214 mã tăng, 113 mã giảm, 51 mã đứng giá; 13 mã tăng trần, 5 mã giảm sàn. Độ rộng đảo ngược hoàn toàn so với phiên 8/12 (82 tăng, 239 giảm).",
+  "index_title": "Nhịp hồi chạm gần MA20",
+  "index_lead": "VN-Index lấy lại 1.670 nhưng vẫn dưới MA20 (1.685,5) và MA50 (1.715,3). Thanh khoản cao hơn trung bình khoảng 17%.",
+  "candle_note": "Nến tăng dài xoá trọn phiên giảm trước, RSI hồi từ 36,7 lên 45,5. Kháng cự gần là <b>1.685–1.689</b> (MA20), tiếp theo 1.706 và MA50 quanh 1.715. Hỗ trợ gần 1.666, sau đó 1.634 và 1.630. Hợp đồng phái sinh đóng cửa 1.770, thấp hơn VN30 3,1 điểm, cho thấy bên phái sinh vẫn còn thận trọng.",
+  "compare_note": "VN-Index (+1,77%) và HNX (+1,75%) tăng mạnh nhất; VN30 +1,33%; UPCoM gần như đứng yên (−0,10%) với thanh khoản thấp. Dòng tiền tập trung vào nhóm vốn hoá lớn và cổ phiếu chứng khoán.",
+  "monthly_note": "Trong 1 tháng, VN-Index còn giảm 2,47%, VN30 −3,12%, HNX −10,95%, UPCoM −1,75%. Phiên hồi giúp thu hẹp đáng kể mức giảm, nhưng xu hướng tháng vẫn âm.",
+  "sector_title": "Tài chính và bất động sản dẫn sóng",
   "sector_article": {
-   "title": "Ngành nào chịu áp lực?",
+   "title": "Dòng tiền quay về nhóm nào?",
    "paras": [
-    "Dịch vụ tài chính giảm 3,08% và bị rút chủ động khoảng 810 tỷ đồng — lớn nhất thị trường. Tài nguyên cơ bản (−2,74%, rút 191,5 tỷ) và Hàng cá nhân & gia dụng (−2,6%) cũng giảm sâu, trong đó PNJ giảm 6,33%.",
-    "Ở chiều ngược lại, Công nghệ thông tin tăng 1,27% và hút ròng 120,9 tỷ chủ động nhờ FPT. Bán lẻ, Du lịch, Điện – khí đốt chỉ giảm nhẹ dưới 0,4%, đóng vai trò phòng thủ tương đối."
+    "Dịch vụ tài chính tăng 4,76% và hút ròng chủ động 444 tỷ đồng, đảo chiều hoàn toàn so với phiên bị bán 810 tỷ hôm trước. Bất động sản tăng 3,1% với 425 tỷ mua chủ động ròng, chủ yếu nhờ VHM và VIC. Hàng & Dịch vụ công nghiệp (+3,19%) và Du lịch – Giải trí (+2,45%) cũng tăng tốt.",
+    "Chiều ngược lại, Dầu khí (−1,09%) và Công nghệ (−1,05%) bị chốt lời; FPT giảm dù vẫn được khối ngoại mua ròng 101 tỷ. Bảo hiểm (−1,36%) yếu nhất."
    ]
   },
-  "stocks_title": "MCH, PNJ, NKG dẫn nhóm giảm",
+  "stocks_title": "Nhóm chứng khoán và Vingroup bứt phá",
   "callout": {
-   "big": "−6,99%",
-   "title": "MCH giảm sàn sau thương vụ thoả thuận khủng",
-   "text": "MCH có khoảng 4.170 tỷ cổ phiếu sang tay qua 13 lệnh thoả thuận; khối ngoại bán ròng 1.881 tỷ và tự doanh bán ròng hơn 700 tỷ ở mã này (Người Quan sát, Báo Đầu tư). Đây chủ yếu là giao dịch tái cơ cấu sở hữu, chưa có công bố thông tin doanh nghiệp đi kèm trên HOSE."
+   "big": "+5,77%",
+   "title": "VHM dẫn dắt nhịp hồi của VN-Index",
+   "text": "VHM tăng 5,77% với giá trị giao dịch khoảng 634 tỷ, được khối ngoại mua ròng 43 tỷ; cùng VIC, VCB, VPL đóng góp hơn 20 điểm cho chỉ số (Vietnam+, Index.vn). Các bài tổng hợp chưa nêu tin doanh nghiệp cụ thể đứng sau mức tăng này."
   },
-  "flow_title": "Bên bán chủ động áp đảo",
-  "flow_lead": "Tỷ lệ mua chủ động toàn thị trường còn 42,7%, bán chủ động ròng khoảng 2.464 tỷ. Với rổ 150 mã, tỷ lệ này chỉ 37% — thấp nhất 10 phiên.",
-  "fflow_note": "Trong 10 phiên gần nhất, khối ngoại bán ròng 6 phiên, tổng cộng khoảng 9.070 tỷ đồng; hai phiên bán mạnh nhất là 25/11 (−5.185 tỷ) và 8/12 (−2.174 tỷ). Cả hai phiên đều mang tính đột biến do giao dịch lớn ở một vài mã.",
+  "flow_title": "Bên mua chủ động trở lại",
+  "flow_lead": "Tỷ lệ mua chủ động toàn thị trường đạt 53,3%, mua chủ động ròng khoảng 780 tỷ. Với rổ 150 mã, tỷ lệ hồi lên 53,7% từ 37% phiên trước.",
+  "fflow_note": "Trong 10 phiên gần nhất, khối ngoại bán ròng 5 phiên và mua ròng 5 phiên. Phiên 9/12 mua ròng khoảng 455 tỷ (dữ liệu rổ theo dõi), sau phiên bán ròng 2.168 tỷ ngày 8/12 vốn chủ yếu do thoả thuận MCH.",
   "flow_article": {
    "title": "Đọc dòng tiền",
    "paras": [
-    "Thanh khoản tổng 20.804 tỷ nghe có vẻ lớn, nhưng 10.083 tỷ là thoả thuận. Phần khớp lệnh khoảng 10.720 tỷ vẫn tăng so với trung bình, và đi kèm giá giảm — nghĩa là có người bán thật chứ không chỉ là thị trường vắng người mua.",
-    "Bán chủ động tập trung ở nhóm chứng khoán và ngân hàng (SSI, VCB, VIX), vốn nhạy với kỳ vọng thanh khoản. Mua chủ động còn ở FPT, VPI, HDB, DMX, GAS — chưa đủ rộng để đảo chiều chỉ số."
+    "Thanh khoản HOSE giảm xuống 14.372 tỷ vì thoả thuận chỉ còn 3.725 tỷ, nhưng khớp lệnh khoảng 10.650 tỷ vẫn ngang phiên trước. Điều này cho thấy dòng tiền bắt đáy có thật, nhưng chưa phải dòng tiền mới ồ ạt.",
+    "Mua chủ động tập trung ở VIC, VHM và cổ phiếu chứng khoán (VIX, SHS, ORS) — nhóm nhạy với tâm lý. Bán chủ động ở HDB, HPG, BSR, VPB, PVD, FRT cho thấy một phần nhà đầu tư tranh thủ hạ tỷ trọng khi giá hồi."
    ]
   },
-  "world_title": "Phố Wall chờ Fed tăng lãi suất",
-  "world_lead": "Phố Wall giảm mạnh ngày 7/12 rồi hồi nhẹ ngày 8/12. Tâm điểm là quyết định lãi suất của Fed đêm 9/12 giờ Mỹ.",
-  "us_note": "Ngày 7/12, S&P 500 −1,0% về 7.223, Nasdaq −1,5%, VIX tăng 7,3% lên 23,25 do Nvidia trễ nộp báo cáo quý và Tesla giảm 10,4% khi đàm phán sáp nhập SpaceX đổ vỡ. Ngày 8/12 thị trường hồi nhẹ: S&P 500 khoảng +0,5%, Nasdaq +0,8%, Dow +0,6%.",
-  "rate_note": "Lãi suất tiền gửi Vietcombank giữ nguyên: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5%/năm (SSI, cập nhật 9/12). Ở Mỹ, thị trường kỳ vọng Fed nâng lãi suất lên 4,00–4,25%; lợi suất trái phiếu 10 năm Mỹ quanh 5%.",
-  "fx_note": "USD bán ra tại Vietcombank ngày 9/12 là 26.200 đồng, giảm 30 đồng so với 8/12 và thấp hơn mức 26.490 đồng ngày 3/12. Tỷ giá hạ nhiệt giảm bớt một phần áp lực lên dòng vốn ngoại.",
+  "world_title": "Châu Á giảm, Việt Nam đi ngược",
+  "world_lead": "Phố Wall hồi nhẹ ngày 8/12 nhưng châu Á giảm ngày 9/12 vì lo ngại cổ phiếu AI. Mọi sự chú ý dồn vào quyết định của Fed.",
+  "us_note": "Ngày 8/12, S&P 500 tăng khoảng 0,5% lên 7.257, Nasdaq +0,8%, Dow +0,6%, nhờ Microsoft hồi phục; Nvidia và Tesla tiếp tục yếu. Hợp đồng tương lai S&P 500 sáng 9/12 giảm khoảng 0,5% trước giờ Fed công bố.",
+  "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5%/năm (SSI, cập nhật 9/12). Ở Mỹ, lợi suất trái phiếu 10 năm 5,02%, 2 năm 4,83%; thị trường kỳ vọng Fed nâng lãi suất lên 4,00–4,25%.",
+  "fx_note": "USD bán ra tại Vietcombank ngày 9/12 là 26.200 đồng, giảm 30 đồng so với 8/12. Trên thế giới, USD tăng so với yen lên khoảng 161,2 và EUR/USD quanh 1,086, mức thấp nhất khoảng 20 tháng.",
   "world_article": {
    "title": "Tác động tới thị trường Việt Nam",
    "paras": [
-    "Nếu Fed tăng lãi suất đúng như dự kiến và không phát tín hiệu thắt chặt thêm, rủi ro này coi như đã được phản ánh, thị trường có thể bớt căng thẳng. Ngược lại, giọng điệu cứng rắn hơn có thể đẩy USD và lợi suất Mỹ lên, gây áp lực lên tỷ giá và dòng vốn ngoại.",
-    "Giá dầu Brent tăng lên 90,75 USD/thùng ngày 8/12 hỗ trợ nhóm dầu khí (GAS +1,96%, PVD được khối ngoại mua ròng), nhưng là rủi ro cho lạm phát và chi phí đầu vào."
+    "Nếu Fed tăng đúng 0,25 điểm % và không phát tín hiệu thắt chặt mạnh trong năm 2027, rủi ro này coi như đã phản ánh vào giá. Nếu biểu đồ dự báo lãi suất cứng rắn hơn, USD và lợi suất Mỹ có thể tăng tiếp, gây áp lực lên tỷ giá và dòng vốn ngoại.",
+    "Giá dầu Brent quanh 89–91 USD/thùng sau các vụ tấn công của Houthi vào Ả Rập Xê Út, là rủi ro lạm phát nhưng hỗ trợ lợi nhuận nhóm thượng nguồn dầu khí trong trung hạn."
    ]
   },
-  "picks_lead": "Danh sách 10 mã được chấm điểm theo định giá, chất lượng, kỹ thuật và dòng tiền (số liệu đến phiên 8/12, BCTC Q3/2026). Đánh giá dưới đây có tính đến bối cảnh thị trường đang yếu.",
-  "picks_note": "Không có mã nào trong danh sách có tin doanh nghiệp mới trong tháng qua trên SSI, nên nhận định chủ yếu dựa vào số liệu. Nhóm ngân hàng (ABB, TPB, CTG) rẻ nhưng đang chịu áp lực bán chung; nên ưu tiên mã giữ giá tốt và còn dòng tiền vào như IDC, POW, VNM."
+  "picks_lead": "Danh sách 10 mã được chấm điểm theo định giá, chất lượng, kỹ thuật và dòng tiền (số liệu đến phiên 9/12, BCTC Q3/2026). MWG, HPG, HAH vào danh sách thay cho ABB, PC1, CTG.",
+  "picks_note": "SSI không có tin doanh nghiệp mới trong tháng cho các mã đã tra, nên nhận định chủ yếu dựa vào số liệu. Danh sách nghiêng về định giá rẻ; HPG và HAH rẻ nhưng dòng tiền yếu, nên ưu tiên các mã vừa rẻ vừa còn dòng tiền như POW, IDC, TPB."
  },
  "us": [
   [
-   "S&P 500 (7/12)",
-   7222.54,
-   -1.02
+   "S&P 500 (8/12)",
+   7257.08,
+   0.48
   ],
   [
-   "Nasdaq (7/12)",
-   23826.04,
-   -1.49
+   "Nasdaq (8/12)",
+   "—",
+   0.8
   ],
   [
-   "Dow Jones (7/12)",
-   50420.61,
-   -0.67
-  ],
-  [
-   "VIX (7/12)",
-   23.25,
-   7.3
+   "Dow Jones (8/12)",
+   "—",
+   0.6
   ]
  ],
+ "asia": [
+  [
+   "Nikkei 225",
+   -1.1
+  ],
+  [
+   "KOSPI",
+   -1.3
+  ],
+  [
+   "Hang Seng",
+   -0.5
+  ],
+  [
+   "Thượng Hải",
+   -0.1
+  ],
+  [
+   "VN-Index",
+   1.77
+  ]
+ ],
+ "asia_sub": "% thay đổi trong phiên 9/12 (châu Á: số giữa phiên theo AP, chưa phải giá đóng cửa)",
  "fxEx": [
   [
    "HOSE",
-   -1990
+   404.75
+  ],
+  [
+   "HNX",
+   30.14
+  ],
+  [
+   "UPCoM",
+   1
+  ],
+  [
+   "Toàn thị trường",
+   437
   ]
  ],
  "macro": [
@@ -138,9 +174,15 @@
   },
   {
    "name": "Giá dầu Brent",
-   "value": "90,75 USD",
-   "chg_pct": 0.96,
-   "note": "Hợp đồng tháng 2, chốt phiên 8/12 (Eurasia Business News)"
+   "value": "≈ 89–91 USD",
+   "chg_pct": null,
+   "note": "Sáng 9/12, các nguồn AP cho số khác nhau (88,70–90,84 USD)"
+  },
+  {
+   "name": "Lợi suất TPCP Mỹ 10 năm",
+   "value": "5,02%",
+   "chg_pct": null,
+   "note": "Sáng 9/12, từ 5,01% (AP)"
   },
   {
    "name": "Lãi suất 12 tháng – Vietcombank",
@@ -152,100 +194,90 @@
    "name": "Fed",
    "value": "Quyết định 9/12 (giờ Mỹ)",
    "chg_pct": null,
-   "note": "Kỳ vọng tăng 0,25 điểm % lên 4,00–4,25%"
+   "note": "Dự báo tăng 0,25 điểm % lên 4,00–4,25%"
   }
  ],
  "prop": {
-  "text": "Tự doanh CTCK bán ròng khoảng 1.870 tỷ đồng trên HOSE, gấp hơn hai lần phiên trước. Bán mạnh nhất là GEE (khoảng 850 tỷ), MCH (708 tỷ), GEX (616 tỷ), chủ yếu qua thoả thuận; chiều mua nổi bật là KBC (hơn 500 tỷ). Nguồn: Người Quan sát."
+  "text": "Theo tổng hợp của Vietstock, tự doanh CTCK đảo chiều mua ròng trong phiên 9/12 cùng với khối ngoại. Tôi chưa đọc được bài gốc nên chưa có số liệu chi tiết."
  },
  "movers": [
   {
-   "s": "MCH",
-   "why": "Giảm sàn 6,99% sau 13 lệnh thoả thuận khoảng 4.170 tỷ; khối ngoại bán ròng 1.881 tỷ, tự doanh bán ròng hơn 700 tỷ.",
+   "s": "VHM",
+   "why": "Tăng 5,77%, là trụ chính của nhịp hồi; được khối ngoại mua ròng 43 tỷ và mua chủ động ròng mạnh.",
    "src": [
     {
-     "t": "Thời báo Tài chính – khối ngoại bán ròng MCH",
-     "u": "https://thoibaotaichinhvietnam.vn/khoi-ngoai-ban-rong-co-phieu-masan-consumer-thu-ve-gan-1-900-ty-dong-208174.html"
+     "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+     "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
     },
     {
-     "t": "Người Quan sát – MCH 13 lệnh thoả thuận",
-     "u": "https://nguoiquansat.vn/hose-giao-dich-gan-31-000-ty-mot-ma-vn30-giam-san-voi-13-lenh-thoa-thuan-khung-332374.html"
-    },
-    {
-     "t": "Báo Đầu tư – Chứng khoán phiên 8/12",
-     "u": "https://baodautu.vn/chung-khoan-phien-812-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so-d756736.html"
+     "t": "Index.vn – Khối ngoại mua ròng 437 tỷ đồng",
+     "u": "https://index.vn/tin-tuc/khoi-ngoai-mua-rong-437-ty-dong-tap-trung-vao-vic-va-fpt"
     }
    ]
   },
   {
-   "s": "PNJ",
-   "why": "Giảm 6,33% giữa đợt tái cơ cấu: 7 nhân sự cấp cao xin rời vị trí trong chưa đầy một tuần, lợi nhuận 9 tháng giảm gần 71% và công ty dự kiến lỗ cả năm do dự phòng 7.071 tỷ cho chính sách thu đổi. Ngày 8/12 HĐQT bổ nhiệm Phó TGĐ và điều chỉnh sơ đồ tổ chức.",
+   "s": "VIC",
+   "why": "Tăng 2,73%, dẫn đầu danh sách khối ngoại mua ròng (khoảng 167 tỷ); cùng VHM đóng góp khoảng 16 điểm cho VN-Index.",
    "src": [
     {
-     "t": "Tin nhanh Chứng khoán – PNJ triệu tập ĐHCĐ bất thường",
-     "u": "https://www.tinnhanhchungkhoan.vn/pnj-trieu-tap-dai-hoi-co-dong-bat-thuong-dau-nam-2027-post402385.html"
+     "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+     "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
     },
     {
-     "t": "HOSE – PNJ bổ nhiệm Phó TGĐ (8/12)",
-     "u": "https://www.hsx.vn/vi/tin-tuc/pnj-thong-bao-thay-doi-nhan-su--bo-nhiem-pho-tong-giam-doc-kem-nghi-quyet-hdqt/2519712"
-    }
-   ]
-  },
-  {
-   "s": "NKG",
-   "why": "Giảm 6,19%. Nhà máy Phú Mỹ (6.200 tỷ) vừa vận hành nhưng Vietcap dự báo lợi nhuận 2027 giảm 37% do khấu hao và lãi vay; nợ vay bằng 111% vốn chủ sở hữu.",
-   "src": [
-    {
-     "t": "Tin nhanh Chứng khoán – NKG: nhà máy mới chưa kéo được giá",
-     "u": "https://www.tinnhanhchungkhoan.vn/thep-nam-kim-nkg-nha-may-moi-chua-keo-duoc-gia-co-phieu-post402714.html"
+     "t": "Vietnam+ – VN-Index bật tăng gần 30 điểm",
+     "u": "https://www.vietnamplus.vn/vn-index-bat-tang-gan-30-diem-nhom-bat-dong-san-dan-dat-thi-truong-post1153533.vnp"
     }
    ]
   },
   {
    "s": "VCB",
-   "why": "Giảm 3,9%, mã đè chỉ số mạnh nhất; nằm trong nhóm bị bán chủ động ròng lớn nhất và khối ngoại bán ròng 60 tỷ.",
+   "why": "Tăng 3,46% sau phiên giảm 3,9%, góp phần kéo chỉ số cùng nhóm ngân hàng (VPB +2,54%).",
    "src": [
     {
-     "t": "Báo Đầu tư – Chứng khoán phiên 8/12",
-     "u": "https://baodautu.vn/chung-khoan-phien-812-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so-d756736.html"
+     "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+     "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
     },
     {
-     "t": "Công luận – Chứng khoán hôm nay 8/12/2026",
-     "u": "https://congluan.vn/chung-khoan-hom-nay-8122026-ap-luc-ban-tang-manh-vn-index-giam-gan-15-diem-post370378.html"
+     "t": "Vietnam+ – VN-Index bật tăng gần 30 điểm",
+     "u": "https://www.vietnamplus.vn/vn-index-bat-tang-gan-30-diem-nhom-bat-dong-san-dan-dat-thi-truong-post1153533.vnp"
     }
    ]
   },
   {
-   "s": "VCI",
-   "why": "Giảm 4,4%, dẫn đầu nhịp giảm nhóm chứng khoán cùng SSI, VIX, VND khi bên bán chủ động áp đảo.",
+   "s": "VIX",
+   "why": "Tăng 6,14% với thanh khoản 544 tỷ, dẫn đầu nhóm chứng khoán (SHS +5,93%, VND +5,79%) khi tâm lý cải thiện.",
    "src": [
     {
-     "t": "Báo Đầu tư – Chứng khoán phiên 8/12",
-     "u": "https://baodautu.vn/chung-khoan-phien-812-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so-d756736.html"
+     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
+     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
     }
    ]
   },
   {
-   "s": "FPT",
-   "why": "Tăng 1,27%, giao dịch hơn 1.000 tỷ, được khối ngoại mua ròng 223 tỷ — điểm tựa hiếm hoi của thị trường.",
+   "s": "GAS",
+   "why": "Giảm 2,47% và bị khối ngoại bán ròng 23 tỷ; nhóm năng lượng (PVD −2,33%, BSR −1,78%) giảm mạnh nhất phiên.",
    "src": [
     {
-     "t": "Báo Đầu tư – Chứng khoán phiên 8/12",
-     "u": "https://baodautu.vn/chung-khoan-phien-812-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so-d756736.html"
+     "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+     "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
     },
     {
-     "t": "Vietstock – Theo dấu dòng tiền cá mập 08/12",
-     "u": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-0812-tu-doanh-va-khoi-ngoai-ban-rong-hon-4-ngan-ty-dong-830-1522040.htm"
+     "t": "Vietnam+ – VN-Index bật tăng gần 30 điểm",
+     "u": "https://www.vietnamplus.vn/vn-index-bat-tang-gan-30-diem-nhom-bat-dong-san-dan-dat-thi-truong-post1153533.vnp"
     }
    ]
   },
   {
-   "s": "KLB",
-   "why": "Tăng trần 6,97%, phiên thứ 9 liên tiếp; mức tăng mang tính đầu cơ, rủi ro đảo chiều cao.",
+   "s": "MCH",
+   "why": "Giảm thêm 3,07% sau phiên giảm sàn với thoả thuận lớn, bị khối ngoại bán ròng 16 tỷ.",
    "src": [
     {
-     "t": "Tiền Phong – Hơn 20.000 tỷ đồng đổ vào thị trường",
-     "u": "https://tienphong.vn/hon-20000-ty-dong-do-vao-thi-truong-chung-khoan-post1901242.tpo"
+     "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+     "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
+    },
+    {
+     "t": "Index.vn – Khối ngoại mua ròng 437 tỷ đồng",
+     "u": "https://index.vn/tin-tuc/khoi-ngoai-mua-rong-437-ty-dong-tap-trung-vao-vic-va-fpt"
     }
    ]
   }
@@ -254,13 +286,13 @@
   {
    "s": "IDC",
    "verdict": "Giữ",
-   "note": "Đứng giá 36.000 trong phiên giảm, P/E 8,2 rẻ hơn nhiều so với ngành (14,1), khối ngoại mua ròng 129,7 tỷ trong 20 phiên. Không có tin mới trong tháng.",
+   "note": "Giảm 1,11% về 35.600, vẫn trong vùng theo dõi; P/E 8,2 so với 14,1 của ngành, khối ngoại mua ròng 126 tỷ/20 phiên.",
    "th": [
-    "P/E 8,2 so với 14,1 của ngành",
+    "Điểm định giá tối đa (25/25)",
     "ROE 26,8%",
-    "Khối ngoại mua ròng 20 phiên, mua chủ động 50,7%"
+    "Kỹ thuật tốt (24/25)"
    ],
-   "rk": "Lợi nhuận giảm nhẹ (−2%); bất động sản KCN nhạy với lãi suất và dòng vốn FDI.",
+   "rk": "Lợi nhuận giảm nhẹ (−2%); mua chủ động 20 phiên dưới 50%.",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -271,13 +303,30 @@
   {
    "s": "POW",
    "verdict": "Giữ",
-   "note": "P/E 5,5, lợi nhuận tăng 109,8%, khối ngoại mua ròng 367,9 tỷ trong 20 phiên; chỉ giảm 0,77% trong phiên.",
+   "note": "Tăng 0,78%; P/E 5,5, lợi nhuận tăng 109,8%, khối ngoại mua ròng 531 tỷ/20 phiên — mạnh nhất danh sách.",
    "th": [
-    "Định giá rẻ (P/E 5,5 so với 7,8)",
+    "Định giá rẻ",
     "Lợi nhuận tăng mạnh",
-    "Khối ngoại mua ròng đều"
+    "Khối ngoại tích luỹ, mua chủ động 54,2%"
    ],
-   "rk": "Biên lợi nhuận phụ thuộc giá khí đầu vào khi dầu tăng.",
+   "rk": "Biên lợi nhuận nhạy với giá khí đầu vào khi dầu tăng.",
+   "src": [
+    {
+     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
+     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
+    }
+   ]
+  },
+  {
+   "s": "MWG",
+   "verdict": "Giữ",
+   "note": "Mới vào danh sách: tăng 2,46%, P/E 9,4 chỉ bằng nửa ngành, ROE 29,6%, lợi nhuận +36,1%.",
+   "th": [
+    "Chất lượng tối đa (25/25)",
+    "Định giá rẻ so với ngành bán lẻ",
+    "Tăng trưởng lợi nhuận 36%"
+   ],
+   "rk": "Mua chủ động 20 phiên chỉ 42,8%, khối ngoại gần như đứng ngoài.",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -288,13 +337,30 @@
   {
    "s": "FRT",
    "verdict": "Cảnh báo",
-   "note": "Cơ bản tốt (ROE 29,1%, lợi nhuận +48,6%) nhưng giảm 3,16% và P/E đã ngang ngành; chờ giá về đáy vùng theo dõi 146.750.",
+   "note": "Tăng nhẹ 0,65% nhưng P/E 20,3 đã ngang ngành và nằm trong nhóm bị bán chủ động; chờ giá về đáy vùng 147.120.",
    "th": [
-    "Tăng trưởng lợi nhuận 48,6%",
-    "Kỹ thuật tốt nhất nhóm (25/25)",
-    "Mua chủ động 20 phiên 56,5%"
+    "Lợi nhuận +48,6%",
+    "Kỹ thuật 25/25",
+    "Khối ngoại mua ròng 131 tỷ/20 phiên"
    ],
-   "rk": "Định giá không còn rẻ, dễ bị chốt lời khi thị trường yếu.",
+   "rk": "Định giá không còn rẻ.",
+   "src": [
+    {
+     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
+     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
+    }
+   ]
+  },
+  {
+   "s": "HPG",
+   "verdict": "Cảnh báo",
+   "note": "Mới vào danh sách: P/E 6,2 bằng nửa ngành, lợi nhuận +30%, nhưng kỹ thuật yếu (10/25) và bị bán chủ động trong phiên.",
+   "th": [
+    "Định giá rẻ",
+    "ROE 19,7%",
+    "Khối ngoại mua ròng 138 tỷ/20 phiên"
+   ],
+   "rk": "Mua chủ động 20 phiên chỉ 38,2%; RSI 43,5 chưa xác nhận xu hướng.",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -305,30 +371,13 @@
   {
    "s": "VNM",
    "verdict": "Giữ",
-   "note": "P/E 10,1 thấp hơn ngành, ROE 35,1%, khối ngoại mua ròng 316,7 tỷ trong 20 phiên; chỉ giảm 0,72%.",
+   "note": "Tăng 0,55%, RSI 57; P/E 10,1, ROE 35,1%, khối ngoại mua ròng 288 tỷ/20 phiên.",
    "th": [
-    "ROE cao 35,1%",
+    "ROE cao",
     "Khối ngoại tích luỹ",
-    "Phòng thủ trong thị trường giảm"
+    "Phòng thủ tốt"
    ],
-   "rk": "Nhóm tiêu dùng chịu áp lực tâm lý từ MCH; mua chủ động 20 phiên chỉ 44,7%.",
-   "src": [
-    {
-     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
-     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
-    }
-   ]
-  },
-  {
-   "s": "ABB",
-   "verdict": "Cảnh báo",
-   "note": "P/E 5,0 và lợi nhuận tăng 69,2%, nhưng khối ngoại gần như không tham gia (0,6 tỷ/20 phiên) và ngân hàng đang bị bán.",
-   "th": [
-    "Định giá rẻ",
-    "Lợi nhuận tăng mạnh",
-    "ROE 21,8%"
-   ],
-   "rk": "Thanh khoản mỏng, ngành ngân hàng bị bán chủ động.",
+   "rk": "Mua chủ động 20 phiên 43%.",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -338,14 +387,48 @@
   },
   {
    "s": "TPB",
-   "verdict": "Cảnh báo",
-   "note": "P/E 4,6 rất rẻ, nhưng nằm trong nhóm ngân hàng đang chịu áp lực; nên chờ ngân hàng ngừng giảm.",
+   "verdict": "Giữ",
+   "note": "Tăng 0,82%; P/E 4,7, mua chủ động 20 phiên 56,7% và khối ngoại mua ròng 103 tỷ — dòng tiền cải thiện so với phiên trước.",
    "th": [
-    "P/E 4,6 thấp nhất danh sách",
-    "Lợi nhuận +14,6%",
-    "Khối ngoại mua ròng 48,6 tỷ/20 phiên"
+    "P/E thấp nhất danh sách",
+    "Dòng tiền chủ động dương",
+    "Ngân hàng hồi phục"
    ],
-   "rk": "Áp lực bán chung ở ngân hàng; RSI 45,8 chưa có tín hiệu tăng.",
+   "rk": "Ngân hàng vẫn có mã bị khối ngoại bán (HDB, CTG, BID).",
+   "src": [
+    {
+     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
+     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
+    }
+   ]
+  },
+  {
+   "s": "HDG",
+   "verdict": "Cảnh báo",
+   "note": "Tăng 6,75% lên 16.600, đã vượt lên đầu vùng theo dõi sau phiên giảm 4%; biến động mạnh, không nên đuổi giá.",
+   "th": [
+    "Kỹ thuật cải thiện (24/25)",
+    "Lợi nhuận +22,3%",
+    "Khối ngoại mua ròng 71 tỷ/20 phiên"
+   ],
+   "rk": "Mục tiêu 17.930 chỉ còn cách khoảng 8%; ROE thấp (11,7%).",
+   "src": [
+    {
+     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
+     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
+    }
+   ]
+  },
+  {
+   "s": "HAH",
+   "verdict": "Cảnh báo",
+   "note": "Mới vào danh sách: P/E 6,4 so với 13,4 của ngành, ROE 25,9%, nhưng dòng tiền yếu.",
+   "th": [
+    "Định giá tối đa (25/25)",
+    "ROE cao",
+    "Giá đi ngang ổn định"
+   ],
+   "rk": "Mua chủ động 20 phiên chỉ 37,6%; lợi nhuận đi ngang (−1%).",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -356,64 +439,13 @@
   {
    "s": "SAB",
    "verdict": "Giữ",
-   "note": "Kỹ thuật tốt (24/25), RSI 56,5, chỉ giảm 0,34% trong phiên; phù hợp vai trò phòng thủ.",
+   "note": "Đi ngang (−0,11%), kỹ thuật tốt (24/25), khối ngoại mua ròng 90 tỷ/20 phiên; vai trò phòng thủ.",
    "th": [
     "Xu hướng kỹ thuật tốt",
-    "Mua chủ động 51,8%",
-    "Khối ngoại mua ròng 79,3 tỷ/20 phiên"
+    "ROE 22,2%",
+    "Khối ngoại mua ròng"
    ],
-   "rk": "Lợi nhuận giảm 3,5%, tiềm năng tăng giới hạn (mục tiêu 47.630).",
-   "src": [
-    {
-     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
-     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
-    }
-   ]
-  },
-  {
-   "s": "PC1",
-   "verdict": "Cảnh báo",
-   "note": "Tăng 1,18% ngược thị trường, RSI 62,7, nhưng khối ngoại bán ròng 21 tỷ/20 phiên và lợi nhuận giảm 4,7%.",
-   "th": [
-    "Sức mạnh giá tương đối tốt",
-    "P/E 7,3 thấp hơn ngành",
-    "Hưởng lợi đầu tư lưới điện"
-   ],
-   "rk": "Điểm dòng tiền thấp (7/25), mua chủ động 45,2%.",
-   "src": [
-    {
-     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
-     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
-    }
-   ]
-  },
-  {
-   "s": "HDG",
-   "verdict": "Loại",
-   "note": "Giảm 4,01% về 15.550, sát đáy vùng theo dõi; điểm tổng thấp và mua chủ động 20 phiên chỉ 45,3%.",
-   "th": [
-    "P/E 7,8 bằng ngành",
-    "Lợi nhuận +22,3%",
-    "Khối ngoại mua ròng 57,8 tỷ/20 phiên"
-   ],
-   "rk": "Mất vùng 15.320 sẽ hướng về điểm cắt lỗ 14.240.",
-   "src": [
-    {
-     "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
-     "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
-    }
-   ]
-  },
-  {
-   "s": "CTG",
-   "verdict": "Loại",
-   "note": "Điểm kỹ thuật chỉ 9/25, RSI 41,7, mua chủ động 20 phiên 40,3% và khối ngoại bán ròng; chưa có điểm vào.",
-   "th": [
-    "P/E 5,4",
-    "ROE 21,9%",
-    "Ngân hàng quốc doanh lớn"
-   ],
-   "rk": "Nhóm ngân hàng bị bán mạnh, dòng tiền chủ động âm.",
+   "rk": "Lợi nhuận giảm 3,5%, dư địa tăng hạn chế (mục tiêu 47.570).",
    "src": [
     {
      "t": "Dữ liệu phiên (brief.json – Nhịp Thị Trường)",
@@ -425,60 +457,56 @@
  "scenario": {
   "levels": {
    "support": [
+    1666.4,
     1634.4,
-    1629.7,
-    1600
+    1629.7
    ],
    "resistance": [
-    1650,
     1689.2,
-    1706.2
+    1706.2,
+    1751.6
    ]
   },
-  "base": "Giằng co trong vùng 1.630–1.660 quanh quyết định của Fed, thanh khoản khớp lệnh giảm dần.",
-  "bull": "Fed tăng đúng 0,25 điểm % và không phát tín hiệu cứng rắn; VN-Index giữ 1.630, lấy lại 1.650 với mua chủ động trên 50% thì có thể hồi về MA20 quanh 1.689.",
-  "bear": "Fed cứng rắn hơn dự kiến, USD tăng; VN-Index thủng 1.630 kèm bán chủ động tiếp tục áp đảo thì rủi ro lùi về vùng 1.600."
+  "base": "Giằng co trong vùng 1.660–1.690 sau quyết định của Fed, kiểm định lại kháng cự MA20.",
+  "bull": "Fed tăng 0,25 điểm % và không phát tín hiệu cứng rắn; VN-Index vượt 1.689 với thanh khoản khớp lệnh trên 11.000 tỷ thì có thể hướng tới 1.706–1.715.",
+  "bear": "Fed cứng rắn hơn dự kiến, USD tăng; VN-Index thủng 1.666 thì có thể quay lại kiểm định vùng 1.630–1.634."
  },
  "sources": [
   {
-   "t": "Báo Đầu tư – Chứng khoán phiên 8/12",
-   "u": "https://baodautu.vn/chung-khoan-phien-812-ap-luc-ban-tang-manh-nhom-tai-chinh-de-chi-so-d756736.html"
+   "t": "Công luận – Chứng khoán hôm nay 9/12/2026",
+   "u": "https://congluan.vn/chung-khoan-hom-nay-9122026-vn-index-bat-tang-manh-nhom-vingroup-va-ngan-hang-toa-sang-post370513.html"
   },
   {
-   "t": "Vietstock – Theo dấu dòng tiền cá mập 08/12",
-   "u": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-0812-tu-doanh-va-khoi-ngoai-ban-rong-hon-4-ngan-ty-dong-830-1522040.htm"
+   "t": "Vietnam+ – VN-Index bật tăng gần 30 điểm",
+   "u": "https://www.vietnamplus.vn/vn-index-bat-tang-gan-30-diem-nhom-bat-dong-san-dan-dat-thi-truong-post1153533.vnp"
   },
   {
-   "t": "Người Quan sát – Tự doanh bán ròng gần 1.900 tỷ",
-   "u": "https://nguoiquansat.vn/tu-doanh-ban-rong-dot-bien-gan-1-900-ty-dong-trong-phien-8-12-tap-trung-vao-nhom-gelex-332407.html"
+   "t": "Nhịp sống kinh doanh – Khối ngoại mua mạnh",
+   "u": "https://nhipsongkinhdoanh.vn/tin-vui-kep--khoi-ngoai--xuong-tien--mua-manh-trong-ngay-vn-index-bat-tang-gan-30-diem-35917.htm"
   },
   {
-   "t": "Người Quan sát – MCH 13 lệnh thoả thuận",
-   "u": "https://nguoiquansat.vn/hose-giao-dich-gan-31-000-ty-mot-ma-vn30-giam-san-voi-13-lenh-thoa-thuan-khung-332374.html"
+   "t": "Index.vn – Khối ngoại mua ròng 437 tỷ đồng",
+   "u": "https://index.vn/tin-tuc/khoi-ngoai-mua-rong-437-ty-dong-tap-trung-vao-vic-va-fpt"
   },
   {
-   "t": "Công luận – Chứng khoán hôm nay 8/12/2026",
-   "u": "https://congluan.vn/chung-khoan-hom-nay-8122026-ap-luc-ban-tang-manh-vn-index-giam-gan-15-diem-post370378.html"
+   "t": "Vietstock (qua Investing) – Theo dấu dòng tiền cá mập 09/12",
+   "u": "https://vn.investing.com/news/stock-market-news/theo-dau-dong-tien-ca-map-0912-khoi-ngoai-va-tu-doanh-cung-dao-chieu-mua-rong-khi-vnindex-tang-vot-2782619"
   },
   {
-   "t": "Tin nhanh Chứng khoán – PNJ triệu tập ĐHCĐ bất thường",
-   "u": "https://www.tinnhanhchungkhoan.vn/pnj-trieu-tap-dai-hoi-co-dong-bat-thuong-dau-nam-2027-post402385.html"
+   "t": "AP (CP24) – Chứng khoán thế giới 9/12",
+   "u": "https://www.cp24.com/news/money/2026/12/09/world-stocks-are-mixed-after-a-rebound-on-wall-street-ahead-of-the-us-feds-rate-decision/"
   },
   {
-   "t": "Tin nhanh Chứng khoán – NKG: nhà máy mới chưa kéo được giá",
-   "u": "https://www.tinnhanhchungkhoan.vn/thep-nam-kim-nkg-nha-may-moi-chua-keo-duoc-gia-co-phieu-post402714.html"
+   "t": "AP (KSAT) – Chứng khoán châu Á 9/12",
+   "u": "https://www.ksat.com/business/2026/12/09/asian-stocks-mostly-fall-despite-a-rebound-in-technology-shares-on-wall-street/"
   },
   {
-   "t": "TheStreet Pro – phiên Mỹ 7/12",
-   "u": "https://pro.thestreet.com/market-commentary/ai-names-and-tesla-drag-sp-500-to-its-lowest-close-since-before-thanksgiving"
+   "t": "NordFX – Market Pulse 9/12/2026",
+   "u": "https://nordfx.com/market-news/market-pulse-december-09-2026"
   },
   {
    "t": "MarketScreener (Reuters) – phiên Mỹ 8/12",
    "u": "https://www.marketscreener.com/news/s-p-500-nasdaq-edge-higher-as-hyperscalers-lead-recovery-ahead-of-fed-meeting-ce7850dada8ff221"
-  },
-  {
-   "t": "Eurasia Business News – phiên Mỹ 8/12",
-   "u": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
   },
   {
    "t": "SSI iBoard – tỷ giá, lãi suất Vietcombank",
