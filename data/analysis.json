@@ -1,6 +1,6 @@
 {
  "session": "2026-12-09",
- "written_at": "2026-12-09T22:30:00+07:00",
+ "written_at": "2026-12-10T20:55:00+07:00",
  "mode": "daily",
  "headline": "VN-Index bật tăng 29 điểm lên 1.671,98 nhờ nhóm Vingroup, chứng khoán và ngân hàng; khối ngoại quay lại mua ròng",
  "summary": "VN-Index tăng 29,02 điểm (<b>+1,77%</b>) lên 1.671,98, lấy lại toàn bộ mức giảm của phiên trước, dù trong phiên có lúc lùi về quanh 1.632. Lực mua tập trung vào buổi chiều, độ rộng nghiêng hẳn về bên mua với 214 mã tăng, 113 mã giảm. Giá trị giao dịch HOSE 14.372 tỷ, trong đó khớp lệnh khoảng 10.650 tỷ, gần bằng phiên trước. Tỷ lệ mua chủ động của rổ 150 mã hồi lên 53,7% từ mức 37%, và khối ngoại mua ròng khoảng 437 tỷ trên toàn thị trường. Tuy vậy, chỉ số vẫn nằm dưới MA20 (1.685) và MA50 (1.715), nên đây mới là nhịp hồi trong xu hướng giảm.",
@@ -15,11 +15,11 @@
   },
   {
    "h": "Bối cảnh bên ngoài",
-   "p": "Phố Wall hồi nhẹ ngày 8/12 (S&P 500 +0,5%, Nasdaq +0,8%, Dow +0,6%), nhưng chứng khoán châu Á ngày 9/12 chủ yếu giảm (Nikkei −1,1%, KOSPI −1,3%) vì lo ngại cổ phiếu AI. Fed được dự báo <b>tăng lãi suất 0,25 điểm %</b> trong đêm 9/12 (giờ Việt Nam là rạng sáng 10/12). VN-Index đi ngược khu vực."
+   "p": "Đêm 9/12 (giờ Mỹ), Fed <b>tăng lãi suất 0,25 điểm %</b> lên 4,00–4,25% với sự nhất trí hoàn toàn, và báo hiệu thêm ít nhất hai lần tăng trong năm 2027. Phố Wall đóng cửa gần như đi ngang (S&P 500 +0,01%, Nasdaq +0,16%, Dow −0,01%) sau khi S&P 500 có lúc giảm 1,4%. Sáng 10/12, chứng khoán châu Á tăng: Nikkei +0,8%, KOSPI +1,7%, Thượng Hải +0,5%."
   },
   {
    "h": "Đánh giá",
-   "p": "Phiên hồi có chất lượng khá: độ rộng tốt, mua chủ động trở lại trên 50%, khối ngoại mua ròng. Tuy vậy, thanh khoản khớp lệnh không tăng so với phiên giảm trước đó, và kháng cự 1.685–1.700 (MA20) ở rất gần. Người mới nên chờ kết quả họp Fed và phản ứng của thị trường ở vùng 1.685–1.700 trước khi tăng tỷ trọng."
+   "p": "Phiên hồi 9/12 có chất lượng khá: độ rộng tốt, mua chủ động trở lại trên 50%, khối ngoại mua ròng. Quyết định của Fed đúng dự báo nên rủi ro bất ngờ đã qua, nhưng tín hiệu tăng tiếp năm 2027 khiến USD và lợi suất Mỹ khó hạ nhiệt. Kháng cự 1.685–1.700 (MA20) ở rất gần; người mới nên chờ chỉ số vượt vùng này với thanh khoản tốt trước khi tăng tỷ trọng."
   }
  ],
  "narr": {
@@ -56,10 +56,10 @@
     "GAS −2,47%, PVD −2,33%, BSR −1,78%; ngành Dầu khí giảm 1,09%."
    ],
    [
-    "🧭",
+    "🏦",
     "rgba(245,179,1,.14)",
-    "Chờ Fed",
-    "Fed được dự báo tăng lãi suất 0,25 điểm % trong đêm 9/12 (giờ Mỹ)."
+    "Fed tăng 0,25 điểm %",
+    "Lãi suất Fed lên 4,00–4,25%, báo hiệu thêm ít nhất hai lần tăng năm 2027; Phố Wall phản ứng bình thản."
    ]
   ],
   "breadth_note": "HOSE có 214 mã tăng, 113 mã giảm, 51 mã đứng giá; 13 mã tăng trần, 5 mã giảm sàn. Độ rộng đảo ngược hoàn toàn so với phiên 8/12 (82 tăng, 239 giảm).",
@@ -92,16 +92,16 @@
     "Mua chủ động tập trung ở VIC, VHM và cổ phiếu chứng khoán (VIX, SHS, ORS) — nhóm nhạy với tâm lý. Bán chủ động ở HDB, HPG, BSR, VPB, PVD, FRT cho thấy một phần nhà đầu tư tranh thủ hạ tỷ trọng khi giá hồi."
    ]
   },
-  "world_title": "Châu Á giảm, Việt Nam đi ngược",
-  "world_lead": "Phố Wall hồi nhẹ ngày 8/12 nhưng châu Á giảm ngày 9/12 vì lo ngại cổ phiếu AI. Mọi sự chú ý dồn vào quyết định của Fed.",
-  "us_note": "Ngày 8/12, S&P 500 tăng khoảng 0,5% lên 7.257, Nasdaq +0,8%, Dow +0,6%, nhờ Microsoft hồi phục; Nvidia và Tesla tiếp tục yếu. Hợp đồng tương lai S&P 500 sáng 9/12 giảm khoảng 0,5% trước giờ Fed công bố.",
-  "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5%/năm (SSI, cập nhật 9/12). Ở Mỹ, lợi suất trái phiếu 10 năm 5,02%, 2 năm 4,83%; thị trường kỳ vọng Fed nâng lãi suất lên 4,00–4,25%.",
-  "fx_note": "USD bán ra tại Vietcombank ngày 9/12 là 26.200 đồng, giảm 30 đồng so với 8/12. Trên thế giới, USD tăng so với yen lên khoảng 161,2 và EUR/USD quanh 1,086, mức thấp nhất khoảng 20 tháng.",
+  "world_title": "Fed tăng lãi suất, thị trường bình thản",
+  "world_lead": "Fed nâng lãi suất 0,25 điểm % đúng dự báo. Phố Wall đi ngang, châu Á tăng sáng 10/12 và USD/VND tại Vietcombank giảm tiếp.",
+  "us_note": "Ngày 9/12, S&P 500 +0,01%, Nasdaq +0,16%, Dow −0,01%. Ngay sau thông báo của Fed, S&P 500 có lúc giảm 1,4% rồi hồi lại toàn bộ. Lợi suất trái phiếu Mỹ 10 năm đóng cửa quanh 4,96%. Hợp đồng tương lai Mỹ sáng 10/12 giảm nhẹ.",
+  "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5%/năm (SSI, cập nhật 10/12). Fed đưa lãi suất điều hành lên <b>4,00–4,25%</b> và báo hiệu thêm ít nhất hai lần tăng trong 2027.",
+  "fx_note": "USD bán ra tại Vietcombank ngày 10/12 là <b>26.100 đồng</b>, giảm 100 đồng so với 9/12 và giảm 390 đồng so với 3/12. Trên thế giới, USD/JPY khoảng 160,98 và EUR/USD khoảng 1,088 sáng 10/12.",
   "world_article": {
    "title": "Tác động tới thị trường Việt Nam",
    "paras": [
-    "Nếu Fed tăng đúng 0,25 điểm % và không phát tín hiệu thắt chặt mạnh trong năm 2027, rủi ro này coi như đã phản ánh vào giá. Nếu biểu đồ dự báo lãi suất cứng rắn hơn, USD và lợi suất Mỹ có thể tăng tiếp, gây áp lực lên tỷ giá và dòng vốn ngoại.",
-    "Giá dầu Brent quanh 89–91 USD/thùng sau các vụ tấn công của Houthi vào Ả Rập Xê Út, là rủi ro lạm phát nhưng hỗ trợ lợi nhuận nhóm thượng nguồn dầu khí trong trung hạn."
+    "Fed tăng lãi suất đúng kỳ vọng nên không tạo cú sốc; phản ứng đi ngang của Phố Wall và nhịp tăng của châu Á cho thấy rủi ro này phần lớn đã được phản ánh. Tỷ giá USD/VND tại Vietcombank còn giảm, giúp bớt áp lực lên dòng vốn ngoại.",
+    "Rủi ro còn lại là lộ trình tăng tiếp năm 2027: lợi suất Mỹ 10 năm quanh 5% vẫn là lực hút vốn khỏi thị trường mới nổi. Giá dầu Brent quanh 90 USD/thùng là rủi ro lạm phát nhưng hỗ trợ nhóm dầu khí thượng nguồn."
    ]
   },
   "picks_lead": "Danh sách 10 mã được chấm điểm theo định giá, chất lượng, kỹ thuật và dòng tiền (số liệu đến phiên 9/12, BCTC Q3/2026). MWG, HPG, HAH vào danh sách thay cho ABB, PC1, CTG.",
@@ -109,44 +109,44 @@
  },
  "us": [
   [
-   "S&P 500 (8/12)",
-   7257.08,
-   0.48
+   "S&P 500 (9/12)",
+   "—",
+   0.01
   ],
   [
-   "Nasdaq (8/12)",
+   "Nasdaq (9/12)",
    "—",
-   0.8
+   0.16
   ],
   [
-   "Dow Jones (8/12)",
+   "Dow Jones (9/12)",
    "—",
-   0.6
+   -0.01
   ]
  ],
  "asia": [
   [
    "Nikkei 225",
-   -1.1
+   0.8
   ],
   [
    "KOSPI",
-   -1.3
+   1.7
   ],
   [
    "Hang Seng",
-   -0.5
+   0.1
   ],
   [
    "Thượng Hải",
-   -0.1
+   0.5
   ],
   [
    "VN-Index",
    1.77
   ]
  ],
- "asia_sub": "% thay đổi trong phiên 9/12 (châu Á: số giữa phiên theo AP, chưa phải giá đóng cửa)",
+ "asia_sub": "% thay đổi: châu Á phiên 10/12 (số theo AP, có thể chưa phải giá đóng cửa); VN-Index phiên 9/12",
  "fxEx": [
   [
    "HOSE",
@@ -168,33 +168,33 @@
  "macro": [
   {
    "name": "USD/VND bán ra – Vietcombank",
-   "value": "26.200",
-   "chg_pct": -0.11,
-   "note": "Ngày 9/12, giảm 30 đồng so với 8/12 (SSI)"
+   "value": "26.100",
+   "chg_pct": -0.38,
+   "note": "Ngày 10/12, giảm 100 đồng so với 9/12 (SSI)"
   },
   {
    "name": "Giá dầu Brent",
-   "value": "≈ 89–91 USD",
-   "chg_pct": null,
-   "note": "Sáng 9/12, các nguồn AP cho số khác nhau (88,70–90,84 USD)"
+   "value": "90,07 USD",
+   "chg_pct": 0.4,
+   "note": "Sáng 10/12 (AP)"
   },
   {
    "name": "Lợi suất TPCP Mỹ 10 năm",
-   "value": "5,02%",
+   "value": "4,96%",
    "chg_pct": null,
-   "note": "Sáng 9/12, từ 5,01% (AP)"
+   "note": "Đóng cửa 9/12 (ByteWire)"
   },
   {
    "name": "Lãi suất 12 tháng – Vietcombank",
    "value": "5,4%",
    "chg_pct": 0.0,
-   "note": "Không đổi, cập nhật 9/12 (SSI)"
+   "note": "Không đổi, cập nhật 10/12 (SSI)"
   },
   {
-   "name": "Fed",
-   "value": "Quyết định 9/12 (giờ Mỹ)",
+   "name": "Lãi suất Fed",
+   "value": "4,00–4,25%",
    "chg_pct": null,
-   "note": "Dự báo tăng 0,25 điểm % lên 4,00–4,25%"
+   "note": "Tăng 0,25 điểm % ngày 9/12, báo hiệu thêm ít nhất 2 lần tăng năm 2027"
   }
  ],
  "prop": {
@@ -467,9 +467,9 @@
     1751.6
    ]
   },
-  "base": "Giằng co trong vùng 1.660–1.690 sau quyết định của Fed, kiểm định lại kháng cự MA20.",
-  "bull": "Fed tăng 0,25 điểm % và không phát tín hiệu cứng rắn; VN-Index vượt 1.689 với thanh khoản khớp lệnh trên 11.000 tỷ thì có thể hướng tới 1.706–1.715.",
-  "bear": "Fed cứng rắn hơn dự kiến, USD tăng; VN-Index thủng 1.666 thì có thể quay lại kiểm định vùng 1.630–1.634."
+  "base": "Fed đã tăng lãi suất đúng dự báo; VN-Index giằng co trong vùng 1.660–1.690, kiểm định lại kháng cự MA20.",
+  "bull": "Châu Á giữ đà tăng, tỷ giá tiếp tục hạ nhiệt; VN-Index vượt 1.689 với thanh khoản khớp lệnh trên 11.000 tỷ thì có thể hướng tới 1.706–1.715.",
+  "bear": "Lo ngại lộ trình tăng lãi suất 2027 đẩy USD và lợi suất Mỹ lên; VN-Index thủng 1.666 thì có thể quay lại kiểm định vùng 1.630–1.634."
  },
  "sources": [
   {
@@ -493,24 +493,24 @@
    "u": "https://vn.investing.com/news/stock-market-news/theo-dau-dong-tien-ca-map-0912-khoi-ngoai-va-tu-doanh-cung-dao-chieu-mua-rong-khi-vnindex-tang-vot-2782619"
   },
   {
-   "t": "AP (CP24) – Chứng khoán thế giới 9/12",
-   "u": "https://www.cp24.com/news/money/2026/12/09/world-stocks-are-mixed-after-a-rebound-on-wall-street-ahead-of-the-us-feds-rate-decision/"
-  },
-  {
-   "t": "AP (KSAT) – Chứng khoán châu Á 9/12",
-   "u": "https://www.ksat.com/business/2026/12/09/asian-stocks-mostly-fall-despite-a-rebound-in-technology-shares-on-wall-street/"
-  },
-  {
-   "t": "NordFX – Market Pulse 9/12/2026",
-   "u": "https://nordfx.com/market-news/market-pulse-december-09-2026"
-  },
-  {
    "t": "MarketScreener (Reuters) – phiên Mỹ 8/12",
    "u": "https://www.marketscreener.com/news/s-p-500-nasdaq-edge-higher-as-hyperscalers-lead-recovery-ahead-of-fed-meeting-ce7850dada8ff221"
   },
   {
    "t": "SSI iBoard – tỷ giá, lãi suất Vietcombank",
    "u": "https://iboard.ssi.com.vn/analysis/market-overview"
+  },
+  {
+   "t": "AP (KSAT) – Châu Á tăng sau khi Fed nâng lãi suất, 10/12",
+   "u": "https://www.ksat.com/business/2026/12/10/asian-stocks-climb-and-us-futures-fall-after-the-fed-hikes-rates/"
+  },
+  {
+   "t": "ByteWire – Fed hikes rates, signals 2027 increases",
+   "u": "https://bytewire.news/fed-hikes-rates-signals-2027-increases-stocks-swing-to-finish-near-flat/"
+  },
+  {
+   "t": "Doanh nhân (Báo Pháp luật) – Phiên 10/12 sau quyết định của Fed",
+   "u": "https://doanhnhan.baophapluat.vn/vn-index-dao-chieu-tang-0-05-diem-phien-10-12-nho-nhom-cong-nghe-thep-va-dau-khi.html"
   }
  ]
 }
