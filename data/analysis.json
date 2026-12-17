@@ -1,6 +1,6 @@
 {
  "session": "2026-12-16",
- "written_at": "2026-12-17T10:45:00+07:00",
+ "written_at": "2026-12-17T20:58:00+07:00",
  "mode": "daily",
  "headline": "VN-Index giằng co, mất nhẹ 1,58 điểm về 1.657,60 dù số mã tăng áp đảo; HNX bật 1,98%, khối ngoại bán ròng 577 tỷ",
  "summary": "Phiên 16/12, VN-Index đóng cửa tại <b>1.657,60</b> điểm, giảm 1,58 điểm (−0,10%), trong khi VN30 mất 0,63% do áp lực ở FPT, VHM, VIC, VJC. Ngược lại, độ rộng trên HOSE khá tích cực với 202 mã tăng, 122 mã giảm, và HNX-Index tăng mạnh 1,98%. Thanh khoản khớp lệnh HOSE khoảng 8.093 tỷ, thấp hơn trung bình (bằng 0,88 lần), cho thấy dòng tiền vẫn thận trọng. Khối ngoại bán ròng 577 tỷ, là phiên bán ròng thứ 4 trong 5 phiên gần nhất. Chỉ số vẫn nằm dưới MA20 và MA50, xu hướng ngắn hạn chưa cải thiện.",
@@ -15,7 +15,7 @@
   },
   {
    "h": "Bối cảnh bên ngoài",
-   "p": "Số liệu Phố Wall mới nhất tìm được là phiên 14/12: S&P 500 giảm 1,2% về 6.984,58, Nasdaq −1,2%, Dow −1% do lo ngại lãi suất cao làm chậm kinh tế sau khi Fed tăng lãi suất tuần trước. Trong nước, tỷ giá USD bán ra tại Vietcombank sáng 17/12 lên <b>26.270</b> đồng, tăng 50 đồng so với hôm qua và tăng 170 đồng so với 10/12."
+   "p": "Phố Wall phiên 15/12 tiếp tục giảm: S&P 500 <b>−1,3%</b> về 6.893,46, Dow −1,62%, Nasdaq −0,87%, do lo ngại lạm phát và khả năng Fed tăng lãi suất tiếp vào tháng 1 (CME FedWatch: 82,7%). Trong nước, tỷ giá USD bán ra tại Vietcombank sáng 17/12 lên <b>26.270</b> đồng, tăng 50 đồng so với hôm qua và tăng 170 đồng so với 10/12."
   },
   {
    "h": "Đánh giá",
@@ -94,7 +94,7 @@
   },
   "world_title": "Phố Wall chịu áp lực lãi suất, tỷ giá nhích lên",
   "world_lead": "Lo ngại lãi suất Mỹ ở mức cao tiếp tục chi phối thị trường toàn cầu; USD/VND tại Vietcombank tăng trở lại.",
-  "us_note": "Phiên 14/12 (số liệu mới nhất tìm được), S&P 500 giảm 1,2% về 6.984,58, Nasdaq −1,2% về 23.308,75, Dow −1% về 48.499,55; đà tăng đầu phiên bị đảo chiều khi nhóm ngân hàng bị bán vì lo lãi suất cao làm chậm kinh tế (AP). Chưa có số liệu phiên 15–16/12 và VIX từ nguồn kiểm chứng được.",
+  "us_note": "Phiên 15/12, Phố Wall giảm phiên thứ hai liên tiếp: S&P 500 −1,3% về 6.893,46, Dow −1,62% (−786 điểm) về 47.713,51, Nasdaq −0,87% về 23.106,43; cả 11 nhóm ngành S&P 500 đều giảm, năng lượng yếu nhất (−2,4%) khi giá dầu về đáy 4 tháng (Reuters). Xác suất Fed tăng tiếp ít nhất 0,25 điểm % trong tháng 1 lên 82,7% theo CME FedWatch, gây thêm áp lực lên dòng vốn vào thị trường mới nổi. Chưa có số liệu VIX từ nguồn kiểm chứng được.",
   "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5% (cập nhật 17/12, SSI). Mặt bằng lãi suất ổn định giúp giảm áp lực lên định giá cổ phiếu.",
   "fx_note": "USD bán ra tại Vietcombank sáng 17/12 là 26.270 đồng, chuyển khoản 25.890 đồng; tăng 50 đồng so với 16/12 và 170 đồng so với 10/12 (SSI). Tỷ giá đi lên là một lý do khiến khối ngoại tiếp tục bán ròng.",
   "world_article": {
@@ -109,19 +109,19 @@
  },
  "us": [
   [
-   "S&P 500 (14/12)",
-   6984.58,
-   -1.2
+   "S&P 500 (15/12)",
+   6893.46,
+   -1.3
   ],
   [
-   "Nasdaq (14/12)",
-   23308.75,
-   -1.2
+   "Nasdaq (15/12)",
+   23106.43,
+   -0.87
   ],
   [
-   "Dow Jones (14/12)",
-   48499.55,
-   -1.0
+   "Dow Jones (15/12)",
+   47713.51,
+   -1.62
   ]
  ],
  "macro": [
@@ -443,8 +443,12 @@
    "u": "https://www.tinnhanhchungkhoan.vn/10-thang-loi-nhuan-truoc-thue-cua-fpt-tang-168-post401650.html"
   },
   {
-   "t": "La Nación/AP – How major US stock indexes fared Monday 12/14/2026",
-   "u": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
+   "t": "La Nación/AP – How major US stock indexes fared Tuesday 12/15/2026",
+   "u": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-12152026-nid15122026/"
+  },
+  {
+   "t": "Honolulu Star-Advertiser/Reuters – Dow drops 786 points as energy shares weigh (15/12/2026)",
+   "u": "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
   }
  ]
 }
