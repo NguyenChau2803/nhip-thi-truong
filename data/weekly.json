@@ -1,50 +1,54 @@
 {
- "week_end": "2026-12-09",
- "written_at": "2026-12-13T09:45:00+07:00",
- "headline": "VN-Index đi ngang quanh 1.660–1.670, khối ngoại bán ròng mạnh trong tuần Fed tăng lãi suất",
- "summary": "Trong 5 phiên đến 9/12 (dữ liệu bảng điều khiển), VN-Index chỉ nhích 0,13% từ 1.669,74 lên 1.671,98 điểm, dao động trong biên 1.632–1.672; VN30 gần như đứng yên (+0,03%), HNX-Index +0,86%. Khối lượng khớp lệnh bình quân 5 phiên cao hơn 5 phiên trước khoảng 9% và cao hơn trung bình 20 phiên khoảng 5%, chủ yếu nhờ hai phiên 8–9/12. Khối ngoại trong rổ theo dõi bán ròng khoảng 2.306 tỷ đồng qua 5 phiên (riêng 8/12 -2.168 tỷ), gấp đôi mức -1.109 tỷ của 5 phiên trước; tỷ lệ mua chủ động bình quân 45,8%, gần như không đổi so với 46,3% trước đó. Theo hiệu suất 1 tuần bình quân theo thanh khoản, Công nghệ thông tin (+5,3%) và Bán lẻ (+2,6%) dẫn đầu, trong khi Dầu khí (-3,7%), Ô tô và phụ tùng (-2,5%) và Xây dựng & Vật liệu (-1,4%) yếu nhất. Theo báo chí, hai phiên cuối tuần thị trường quay lại giảm: phiên 11/12 VN-Index mất 11,93 điểm về 1.660,10, cả tuần 7–11/12 chỉ tăng 0,6 điểm.",
+ "week_end": "2026-12-18",
+ "written_at": "2026-12-20T09:45:00+07:00",
+ "headline": "VN-Index mất 1% trong tuần đáo hạn phái sinh, thủng 1.650 và lùi về sát vùng hỗ trợ 1.630",
+ "summary": "Tuần 14–18/12, VN-Index giảm 1,01% từ 1.660,10 xuống 1.643,33 điểm, giảm 4 phiên liên tiếp sau khi chạm đỉnh tuần 1.679,17 ngày 14/12; VN30 giảm 1,15%, trong khi HNX-Index tăng mạnh 5,70% lên 239,75 và UPCoM tăng 1,56%. Khối lượng khớp lệnh bình quân của VN-Index đạt khoảng 585 triệu cổ phiếu/phiên, thấp hơn khoảng 10% so với tuần trước (648 triệu) và dưới trung bình 20 phiên (613 triệu), cho thấy lực cầu vẫn thận trọng. Khối ngoại bán ròng khoảng 1.527 tỷ đồng trong 5 phiên (3/5 phiên bán ròng, nặng nhất 17/12 với -736 tỷ), giảm so với mức -2.264 tỷ của tuần trước; tỷ lệ mua chủ động bình quân 46,9%, gần như không đổi (46,5% tuần trước) nhưng giảm dần từ 51,7% (16/12) xuống 40,2% phiên 18/12. Về ngành (hiệu suất 1 tuần bình quân theo thanh khoản), Hàng & Dịch vụ Công nghiệp (+2,5%), Dầu khí (+1,5%) và Điện, nước & xăng dầu khí đốt (+1,1%) dẫn dắt; Du lịch & Giải trí (-2,6%), Xây dựng & Vật liệu (-2,0%), Tài nguyên cơ bản, Công nghệ thông tin, Dịch vụ tài chính và Thực phẩm đồ uống (đều khoảng -1,1 đến -1,2%) yếu nhất — dòng tiền nghiêng về nhóm năng lượng, phòng thủ thay vì nhóm dẫn dắt truyền thống ngân hàng, chứng khoán.",
  "sections": [
   {
    "h": "Tuần qua",
-   "p": "Bảng điều khiển chỉ có dữ liệu đến phiên 9/12. Trong 5 phiên 3–9/12, VN-Index tăng 0,13%, vẫn nằm dưới MA20 (1.685,51) và MA50 (1.715,33), RSI(14) 45,5; so với một tháng trước chỉ số giảm 2,47%. Điểm sáng là phiên 9/12 tăng 29,02 điểm (+1,77%) với 214 mã tăng/113 mã giảm trên HOSE, dẫn dắt bởi Dịch vụ tài chính (+4,8%) và Bất động sản (+3,1%). Tuy vậy theo Thời báo Tài chính Việt Nam, phiên 11/12 nhóm vốn hóa lớn gây sức ép, VN-Index giảm 0,71% về 1.660,10 điểm, VN30 giảm 16,93 điểm, HOSE có 192 mã giảm; Dầu khí giảm hơn 3%. Cả tuần 7–11/12 chỉ số chỉ tăng 0,6 điểm, hai lần thử 1.670 đều thất bại. Trên thế giới, Fed tăng lãi suất 25 điểm cơ bản ngày 9/12 và phát tín hiệu còn tăng tiếp; ngày 10/12 S&P 500 giảm 2,9% xuống 7.046,57, Nasdaq giảm 3%, Dow Jones giảm 3,1%."
+   "p": "VN-Index mở tuần tích cực, phiên 14/12 có lúc lên 1.679,17 điểm (sát kháng cự MA20) nhưng không giữ được và giảm liên tục bốn phiên còn lại, đóng cửa tuần tại 1.643,33 — thấp nhất tuần, dưới MA20 (1.662,02) và MA50 (1.702,18), RSI(14) 38,4; so với một tháng trước chỉ số giảm 3,5%. Phiên 17/12 (đáo hạn hợp đồng tương lai tháng 12) VN-Index giảm 8,97 điểm (-0,54%) với áp lực từ VHM, VPL, TCB và nhóm ngân hàng, bất động sản (Công Luận). Phiên 18/12 (ngày các quỹ ETF cơ cấu danh mục) giảm thêm 5,30 điểm (-0,32%), độ rộng HOSE nghiêng về bên bán với 127 mã tăng/199 mã giảm. Theo dữ liệu bảng điều khiển, các mã thanh khoản lớn giảm mạnh nhất tuần gồm VPL (-9,9%), MCH (-7,1%), EIB (-5,1%), TCB (-3,8%); tăng tốt gồm GEE (+5,6%), LPB (+4,0%), PVS (+2,7%), POW (+2,4%). Điểm tương phản là HNX-Index +5,7%, cho thấy dòng tiền đầu cơ chuyển sang nhóm vốn hóa nhỏ, sàn HNX. Bối cảnh quốc tế: tuần trước đó Fed tăng lãi suất 0,25 điểm phần trăm lên 4,00–4,25% và dự báo thêm hai lần tăng trong 2027, S&P 500 giảm 3,2% tuần kết thúc 11/12 trong lo ngại rủi ro tài chính cho hạ tầng AI (Wealth Professional) — mặt bằng lãi suất USD cao là lực cản với dòng vốn ngoại. Lưu ý: chưa có nguồn đã đọc cho diễn biến chứng khoán Mỹ tuần 14–18/12."
   },
   {
    "h": "Dòng tiền và khối ngoại",
-   "p": "Khối ngoại (rổ 241 mã theo dõi) bán ròng 4 trên 10 phiên gần nhất với quy mô lớn: -979 tỷ (3/12), -2.168 tỷ (8/12), xen giữa các phiên mua ròng nhỏ và +455 tỷ ngày 9/12. Báo chí ghi nhận khối ngoại bán ròng khoảng 2.300 tỷ cả tuần 7–11/12, trong đó MCH chiếm khoảng 1.935 tỷ (chủ yếu thỏa thuận ngày 8/12) và HDB bị bán ròng 521 tỷ riêng phiên 11/12; ngược lại FPT được mua ròng cả 5 phiên, khoảng 585 tỷ. Dòng tiền chủ động trong nước không có xu hướng rõ: tỷ lệ mua chủ động dao động 37,0–53,7%, bình quân 5 phiên 45,8%; phiên 9/12 mua chủ động ròng +780 tỷ tập trung vào VIC, VHM, VIX, SHS. Thanh khoản cải thiện nhẹ nhưng theo báo chí chỉ 2/5 phiên vượt trung bình 20 phiên. Trên thị trường tiền tệ, NHNN hút ròng 25.139 tỷ đồng qua OMO trong tuần, tuần thứ hai liên tiếp hút ròng; lãi suất liên ngân hàng kỳ hạn 1 tháng tăng lên 7,28%."
+   "p": "Khối ngoại (rổ theo dõi) bán ròng tổng cộng khoảng 1.527 tỷ đồng trong tuần: -429 tỷ (14/12), +99 tỷ (15/12), -574 tỷ (16/12), -736 tỷ (17/12) và +114 tỷ (18/12). Phiên cuối tuần, khối ngoại mua ròng ACB (92,8 tỷ), VHM (84,0 tỷ), HPG (76,2 tỷ), BID (75,1 tỷ), FPT (66,4 tỷ) và bán ròng VIC (-141,6 tỷ), MBB (-82,9 tỷ), TCB (-72,1 tỷ), SHB (-51,2 tỷ) — khớp với kỳ vọng VanEck Vietnam ETF giảm tỷ trọng VIC và mua VHM, MSB trong đợt cơ cấu 18/12 (Mekong ASEAN). Theo báo chí, khối ngoại đã bán ròng lũy kế khoảng 138.000 tỷ đồng từ đầu năm 2026, nên các phiên mua ròng lẻ tẻ chưa đủ để coi là đảo chiều xu hướng. Dòng tiền chủ động trong nước yếu dần cuối tuần: tỷ lệ mua chủ động giảm từ 51,7% (16/12) xuống 40,2% (18/12); riêng phiên 18/12 giá trị mua chủ động ròng toàn thị trường khoảng -1.666 tỷ đồng (tỷ lệ 41,6%), bị bán chủ động mạnh nhất ở VIC, FPT, MBB, VIX, TCB, SSI, trong khi VHM, DCL, BSR, SHS, PVD được mua chủ động. Ngành Dầu khí là điểm sáng phiên cuối tuần (+4,1%, mua chủ động ròng 189 tỷ, khối ngoại mua ròng 54 tỷ)."
   },
   {
    "h": "Thành tích bộ lọc",
-   "p": "Bộ lọc mới có lịch sử 2 ngày (8/12 và 9/12) nên chưa đủ dữ liệu để tính lợi nhuận trung bình 5 phiên, 20 phiên hay tỷ lệ thắng; các chỉ số h5/h20 đang để trống. Kết quả duy nhất đo được là 10 mã chọn ngày 8/12 sau 1 phiên: bình quân +1,02%, 8/10 mã tăng, nhưng thấp hơn mức tăng 1,77% của VN-Index phiên 9/12 và chỉ 1/10 mã vượt chỉ số. Tốt nhất là HDG (+6,8%), kém nhất là IDC (-1,1%) và SAB (-0,1%). Nói thẳng: phiên hồi phục 9/12 do cổ phiếu chứng khoán và bất động sản lớn kéo, trong khi bộ lọc nghiêng về các mã định giá thấp, phòng thủ nên tụt lại so với chỉ số. Cần ít nhất 5–20 phiên nữa mới đánh giá được bộ lọc."
+   "p": "Theo dõi lợi nhuận 5 phiên (h5) trên 20 lượt khuyến nghị đã đủ kỳ hạn: lợi nhuận bình quân +0,16% so với +0,06% của VN-Index cùng kỳ, nhưng tỷ lệ thắng chỉ 35% và tỷ lệ vượt chỉ số 45% — tức là mức vượt bình quân phụ thuộc vào vài mã tăng mạnh (chủ yếu ABB) chứ chưa phải lợi thế ổn định; chưa có dữ liệu 20 phiên (h20). Trong tuần, cả ba rổ khuyến nghị đều giảm nhưng ít hơn chỉ số tính đến phiên 18/12: rổ 15/12 -0,19% (VN-Index -0,96%), rổ 16/12 -0,62% (VN-Index -0,86%), rổ 17/12 -0,21% (VN-Index -0,32%); tuy vậy rổ 16/12 chỉ có 1/10 mã tăng. Mã tốt nhất tuần là ABB (+6,4% từ giá 15/12, +4,2% từ giá 16/12) và HAH (+2,5% từ 15/12), POW (+1,6%). Mã kém nhất là VNM (-4,9% từ 15/12, -3,3% từ 16/12), IDC (-3,0%) và HDG (-2,1% đến -3,0%). Đánh giá thẳng: bộ lọc có tính phòng thủ tương đối trong tuần giảm, nhưng tỷ lệ thắng thấp; mẫu còn quá nhỏ (20 lượt, chủ yếu các mã lặp lại như IDC, POW, VNM, FRT) để kết luận bộ lọc có hiệu quả."
   },
   {
    "h": "Tuần tới",
-   "p": "Mốc kỹ thuật từ bảng điều khiển: hỗ trợ 1.666, 1.634 và 1.630 (đáy 40 phiên ngày 26/11); kháng cự 1.689, 1.706 và 1.752. Sau phiên 11/12 chỉ số đóng cửa 1.660,10, tức đã thủng nhẹ hỗ trợ 1.666, nên vùng 1.630–1.634 là điểm cần giữ. Theo Pinetree, biên dao động tuần 14–18/12 là 1.600–1.700; chỉ khi vượt 1.700 với thanh khoản trên trung bình 20 phiên mới có dư địa lên 1.770–1.780. Sự kiện cần theo dõi: hợp đồng tương lai VN30 tháng 12 đáo hạn giữa tuần; BoJ dự kiến tăng 25 điểm cơ bản lên 1,5%, ECB và BoE họp chính sách; Mỹ công bố doanh số bán lẻ, PPI, sản xuất công nghiệp; cuộc gặp Trump–Tập bên lề G20; diễn biến kết quả đàm phán thương mại Việt–Mỹ. Lịch doanh nghiệp trong dữ liệu chỉ phủ đến 11/12 (VHC, DRL, CNC chốt quyền cổ tức tiền; DPR thưởng 1:1; FOX thưởng 100:15), sẽ được cập nhật khi bản tin phiên mới chạy."
+   "p": "Mức kỹ thuật từ bảng điều khiển: hỗ trợ 1.634,4 – 1.632,2 – 1.629,7 (đáy 26/11); kháng cự 1.679,2 – 1.689,2 – 1.706,2. Nếu thủng 1.630, Vietstock nhắc tới vùng đáy tháng 3/2026 khoảng 1.590–1.620 là hỗ trợ quan trọng tiếp theo, và nhận định MACD, Stochastic vẫn suy yếu; TPS cảnh báo đóng cửa dưới 1.626 có thể mở ra vùng 1.578–1.590. Chiều ngược lại, cần vượt lại MA20 (khoảng 1.662) và 1.689 kèm thanh khoản trên trung bình 20 phiên mới cải thiện xu hướng. Sau khi đáo hạn phái sinh và ETF cơ cấu đã qua, tuần 21–25/12 không có sự kiện vĩ mô có ngày cụ thể nào được xác nhận trong các nguồn đã đọc; cần theo dõi lãi suất liên ngân hàng, tỷ giá và đàm phán thương mại Việt–Mỹ (Tiền Phong/CafeF). Sự kiện doanh nghiệp: ngày GDKHQ 21/12 với STB và HSG lấy ý kiến cổ đông bằng văn bản, TCI quyền mua tỷ lệ 2:1 giá 10.000 đồng, VTZ thưởng cổ phiếu 100:10, cổ tức tiền mặt IDV và HPP (1.000 đồng/CP), THG (700 đồng), DHP (500 đồng), IRC (350 đồng); 22/12 với EME (700 đồng), BMI (500 đồng), POS họp ĐHCĐ bất thường; 23/12 với DM7 (1.500 đồng), CCI (600 đồng)."
   }
  ],
  "sources": [
   {
-   "t": "Dữ liệu Nhịp Thị Trường (DNSE OpenAPI, SSI) – phiên 09/12/2026",
+   "t": "Dữ liệu Nhịp Thị Trường (dashboard.json, brief.json, picks_log.json) – phiên 18/12/2026",
    "u": "https://nguyenchau2803.github.io/nhip-thi-truong/"
   },
   {
-   "t": "Chứng khoán ngày 11/12: Cổ phiếu vốn hóa lớn gây sức ép, VN-Index lùi sát mốc 1.660 điểm",
-   "u": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-11-12-co-phieu-von-hoa-lon-gay-suc-ep-vn-index-lui-sat-moc-1-660-diem-208422.html"
+   "t": "Vietstock – Phân tích kỹ thuật chứng khoán Việt Nam: Tuần 21-25/12/2026 (20/12/2026)",
+   "u": "https://vietstock.vn/2026/12/phan-tich-ky-thuat-chung-khoan-viet-nam-tuan-21-25122026-585-1525570.htm"
   },
   {
-   "t": "Chứng khoán tuần mới (14/12-20/12): Mốc 1.700 điểm trước tuần nhiều biến số",
-   "u": "https://thoibaotaichinhvietnam.vn/chung-khoan-tuan-moi-14-12-20-12-moc-1-700-diem-truoc-tuan-nhieu-bien-so-208439.html"
+   "t": "Công Luận – Chứng khoán hôm nay 17/12/2026: VN-Index giảm trong phiên đáo hạn phái sinh",
+   "u": "https://congluan.vn/chung-khoan-hom-nay-17122026-vn-index-giam-trong-phien-dao-han-phai-sinh-post371529.html"
   },
   {
-   "t": "Thị trường tiền tệ tuần 7-11/12: Fed tăng lãi suất, NHNN hút ròng hơn 25.000 tỷ đồng",
-   "u": "https://thoibaotaichinhvietnam.vn/thi-truong-tien-te-tuan-7-11-12-fed-tang-lai-suat-song-usd-giam-ngan-hang-nha-nuoc-hut-rong-hon-25-000-ty-dong-208428.html"
+   "t": "Mekong ASEAN – Chứng khoán tuần mới: Chờ cơ hội đảo chiều (14/12/2026)",
+   "u": "https://mekongasean.vn/chung-khoan-tuan-moi-cho-co-hoi-dao-chieu-62884.html"
   },
   {
-   "t": "AP: Wall Street swings sharply on worries about interest rates (09/12/2026)",
-   "u": "https://www.timesfreepress.com/news/2026/dec/09/wall-street-swings-sharply-on-worries-about-interest-rates-but-ends-nearly-exactly-where-it-began/"
+   "t": "Thương Gia Online – VN-Index tích lũy trước loạt sự kiện lớn (13/12/2026)",
+   "u": "https://thuonggiaonline.vn/vn-index-tich-luy-truoc-loat-su-kien-lon-co-hoi-but-pha-van-can-kiem-chung-post575059.html"
   },
   {
-   "t": "How major US stock indexes fared Thursday 12/10/2026",
-   "u": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12102026-nid10122026/"
+   "t": "CafeF/Tiền Phong – Dòng tiền hờ hững, chứng khoán cán đích năm 2026 ra sao? (13/12/2026)",
+   "u": "https://cafef.vn/dong-tien-ho-hung-chung-khoan-can-dich-nam-2026-ra-sao-188261213214303589.chn"
+  },
+  {
+   "t": "Wealth Professional – Fed rate hike and AI financing risks leave US stocks lower for the week (14/12/2026)",
+   "u": "https://www.wealthprofessional.ca/investments/equity-markets/fed-rate-hike-and-ai-financing-risks-leave-us-stocks-lower-for-the-week/394243"
   }
  ]
 }
