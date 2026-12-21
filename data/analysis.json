@@ -1,6 +1,6 @@
 {
  "session": "2026-12-18",
- "written_at": "2026-12-20T10:35:00+07:00",
+ "written_at": "2026-12-21T20:55:00+07:00",
  "mode": "daily",
  "headline": "VN-Index lùi 0,32% về 1.643,33 điểm do VN30 bị bán, dầu khí và y tế ngược dòng; khối ngoại mua ròng nhẹ 113,9 tỷ",
  "summary": "Phiên 18/12, VN-Index giảm 5,30 điểm (−0,32%) xuống <b>1.643,33</b> điểm, thấp hơn cả MA20 (1.662) và MA50 (1.702). Áp lực chủ yếu nằm ở nhóm vốn hoá lớn: VN30 giảm 0,48%, trong khi HNX-Index tăng mạnh 1,42% và UPCoM tăng 0,57%. Độ rộng trên HOSE nghiêng về bên bán với 199 mã giảm so với 127 mã tăng. Dòng tiền tìm đến <b>dầu khí (+4,08%)</b> và <b>y tế (+6,85%)</b>, còn chứng khoán và công nghệ bị bán. Điểm sáng là khối ngoại mua ròng nhẹ 113,9 tỷ đồng sau hai phiên bán ròng hơn 570 tỷ mỗi phiên.",
@@ -95,8 +95,8 @@
   "world_title": "Phố Wall tăng 3 phiên, lợi suất Mỹ gần 5%",
   "world_lead": "Chứng khoán Mỹ và phần lớn châu Á tăng phiên 18/12. Tỷ giá và lãi suất trong nước ổn định.",
   "us_note": "S&P 500 tăng 1,46% lên 7.301,33, Nasdaq +1,92% lên 24.888,18, Dow Jones +1,23% lên 49.574,63; cả tuần S&P 500 tăng khoảng 3,3% (AP, CEO Economy). VIX giảm 14,7% về 17,39, cho thấy tâm lý rủi ro giảm. Đây là yếu tố hỗ trợ phiên đầu tuần tại Việt Nam.",
-  "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5% (SSI, cập nhật 20/12). Lợi suất TPCP Mỹ 10 năm ở 4,98%, tăng từ 4,88% một tuần trước.",
-  "fx_note": "Tỷ giá USD bán ra tại Vietcombank 26.260 đồng, chuyển khoản 25.880 đồng (ngày 17/12, dữ liệu mới nhất trên SSI), đi ngang so với 16/12.",
+  "rate_note": "Lãi suất tiền gửi Vietcombank không đổi: 6 tháng 3,0%, 12 tháng 5,4%, 24 tháng 5,5% (SSI, cập nhật 21/12). Lợi suất TPCP Mỹ 10 năm ở 4,98%, tăng từ 4,88% một tuần trước.",
+  "fx_note": "Tỷ giá USD bán ra tại Vietcombank lên <b>26.300 đồng</b> ngày 21/12, chuyển khoản 25.920 đồng (SSI), tăng khoảng 0,19% so với 26.250 đồng phiên 18/12. Đây là mức cao nhất trong tuần qua, áp lực tỷ giá cần tiếp tục theo dõi khi khối ngoại vẫn bán ròng.",
   "world_article": {
    "title": "Tác động tới thị trường Việt Nam",
    "paras": [
@@ -155,21 +155,21 @@
  "macro": [
   {
    "name": "USD/VND bán ra – Vietcombank",
-   "value": "26.260",
-   "chg_pct": 0.0,
-   "note": "Ngày 17/12 (mới nhất trên SSI), đi ngang so với 16/12"
+   "value": "26.300",
+   "chg_pct": 0.19,
+   "note": "Ngày 21/12 (SSI), tăng 50 đồng so với 18/12 (26.250)"
   },
   {
    "name": "USD/VND chuyển khoản – Vietcombank",
-   "value": "25.880",
-   "chg_pct": 0.0,
-   "note": "Ngày 17/12 (SSI)"
+   "value": "25.920",
+   "chg_pct": 0.19,
+   "note": "Ngày 21/12 (SSI), từ 25.870 ngày 18/12"
   },
   {
    "name": "Lãi suất 12 tháng – Vietcombank",
    "value": "5,4%",
    "chg_pct": 0.0,
-   "note": "Không đổi, cập nhật 20/12 (SSI)"
+   "note": "Không đổi, cập nhật 21/12 (SSI)"
   },
   {
    "name": "Giá dầu WTI (HĐ tháng 1)",
